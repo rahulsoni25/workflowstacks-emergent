@@ -133,6 +133,21 @@ unmeasured), WebP exports, and the generator's palette or font swaps.
   injected by script. Same visual result, readable without JavaScript.
 - **FAQ** grew from four to ten entries; the same `<details>` rows, so the
   44px summary rows and the +/– marker are unchanged.
+- **How it works as a four-step timeline** (`.journey`): Discover, Capture,
+  Build, Publish. Each step is an `<li>` with a lucide-style icon in a 44px
+  tile, a one-sentence description and a *You give / You get* pair
+  (`.give-get`, a `<dl>`), joined by hairline arrows drawn with the step's
+  `::before` and `::after` (across the row from 900px, down the left below
+  it). Under the steps: a four-item trust strip (`.trust`, the `.facts`
+  hairline grid at 1 → 2 → 4 columns from 720 and 1100px), a result box
+  (`.outcome`, amber border like the recommended plan) and one
+  lower-commitment call to action, *Talk it through on WhatsApp*, whose
+  `data-need` pre-selects "Not sure yet — talk it through" in the form and
+  changes the first line of the prepared message. Every line restates a
+  claim made elsewhere on the page (same-working-day reply, 45-minute
+  capture, seven days, approval, ownership, consent and deletion); nothing
+  new is promised. Checked with Playwright at 390, 820 and 1280px: no
+  horizontal overflow, no console errors.
 
 ## Re-checking
 
