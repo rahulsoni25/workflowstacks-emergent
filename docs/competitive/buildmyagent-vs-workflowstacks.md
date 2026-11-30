@@ -287,3 +287,121 @@ Could not be verified from this session: buildmyagent.io robots.txt, sitemap,
 llms.txt, schema, framework, Lighthouse; Wayback first-capture dates; Product
 Hunt dates and votes for the WorkflowStacks listing; Google Ads activity;
 Instagram follower counts (HTTP 429); any WorkflowStacks revenue figure.
+
+## 10. Building features, rated out of 10
+
+Added 2026-11-30. Scores are judgments made from the evidence named in each
+row; the tier tag says how solid the evidence is ([V] verified in this repo or
+live site, [I] indexed snippet of the competitor's own page, [T] third party).
+Where no source describes a BuildMyAgent capability the cell says **n/e** (not
+evidenced) and the row is excluded from that product's average rather than
+guessed. "Building" means everything a person does to go from an idea to an
+agent or automation that works somewhere.
+
+| # | Dimension | BuildMyAgent.io | WorkflowStacks | Evidence |
+|---|---|---|---|---|
+| 1 | Build method and authoring UX | **8** — chat-to-build ("deploy AIs in minutes by chatting with AI"), prompt-based builder with personas and templates, hosted editor | **4** — three steps: goal → Groq `llama-3.3-70b-versatile` recommends 4–7 skills (OpenRouter fallback) → blueprint. The blueprint itself is string concatenation of skill name, category, description and README preview plus four generic rules; no model composes it | BMA [I home], [T aistartmeup]; WFS [V `app/api/recommend-skills/route.js`, `app/api/[[...path]]/route.js` ~L3306–3380] |
+| 2 | Templates and starting points | **6** — pre-built templates for appointment booking, lead qualification, customer support; count unknown | **7** — 12 complete n8n workflow JSONs (5–6 min setup), 17 outcome pages, 4 packs, 4 playbooks, 4 personas, 7 verified slash commands, finishing kits | BMA [T aistartmeup]; WFS [V `lib/templates.js`, `lib/outcomes.js`, `lib/collections.js`, `lib/commands.js`] |
+| 3 | Component library the builder draws from | **8** — 600+/750+/800+ hosted connectors (Gmail, Slack, Stripe, Shopify, Google Calendar; Zapier and Make per ToolMage); counts inconsistent | **7** — 2,630+ scored open-source skills, MCP servers and agents behind an 8/10 gate; the user's own AI tool runs them, the site does not | BMA [I integrations, pricing, home], [T ToolMage]; WFS [I live home], [V `lib/skill-gate.js`] |
+| 4 | Deployment channels | **8** — embeddable web widget (branding, language, layout), SMS, WhatsApp, Instagram, Messenger, share link, custom domain on higher tiers | **6** — paste into Claude, ChatGPT or Gemini; SKILL.md zip for Claude apps and Claude Code; MCP connector with OAuth library; CLI; Claude Code plugin marketplace; n8n import; 9 install targets. No customer-facing channel (no widget, no WhatsApp) | BMA [T aistartmeup, ToolMage], [I integrations]; WFS [V `lib/claude-skill.js`, `app/api/mcp/route.js`, `lib/install-targets.js`, README] |
+| 5 | Hosting and runtime | **8** — hosted execution metered in credits (500/3,000/10,000 per tier), bring-your-own OpenAI key | **2** — hosts and executes nothing, by design; agents run in the user's tool or n8n instance | BMA [I pricing, privacy], [T credits]; WFS [V llms.txt] |
+| 6 | Testing and QA | **7** — "unlimited testing" on pricing; TestMyPrompt heritage ("test our AI prompts with 1000s of conversations at a time"); shareable interactive demos. Current depth unverified | **5** — strong on components: weekly CI-verified installs, install-readiness levels, deterministic Codeflow repo analysis, prompt-injection scan, nightly security monitor, `/api/did-it-work` feedback. Nothing tests the agent the builder produced | BMA [I pricing], [T co-founder LinkedIn post, ToolMage]; WFS [V `.github/workflows/verify-installs.yml`, `lib/install-readiness.js`, `lib/codeflow.js`, `lib/content-safety.js`, `vercel.json` crons] |
+| 7 | Knowledge, memory, RAG | **n/e** — no source describes document upload, website training or memory | **3** — only inside templates (the AI Support Agent template has conversation memory) and via catalog tools the user installs | WFS [V llms.txt template list] |
+| 8 | Agency and multi-client features | **9** — sub-accounts 1 / 5 / unlimited, basic → advanced → white-label demos, custom domain, client share-link to connect their own accounts, marketplace to find clients | **3** — enterprise page promises white-label agents and private skills at a custom quote; "My Library" shared between site and MCP; no sub-accounts, no branded demo | BMA [I pricing, terms, marketplace], [T aistartmeup]; WFS [V `app/enterprise/page.js`, `lib/library.js`] |
+| 9 | Monetisation for the builder | **6** — marketplace where businesses post projects and builders apply (operator "solely a connection tool"); 40% affiliate share | **7** — sell agents at a set price: Stripe Checkout, HMAC unlock tokens, 300-char public preview, 85% payout via Stripe Connect; creator profiles; deals listing. No evidence of sales volume | BMA [I terms, marketplace, Rewardful]; WFS [V `lib/agent-access.js`, `lib/stripe.js`, `app/earnings/page.js`] |
+| 10 | Openness and portability | **3** — closed, hosted, credit-metered, not open source (GitHub discussion, Jul 2025) | **10** — MIT repo; every output is a file the user keeps (prompt, SKILL.md zip, n8n JSON); every listing links to its upstream source | BMA [T github.com/orgs/community/discussions/165628]; WFS [V README, `lib/claude-skill.js`] |
+| 11 | Curation and trust signals on components | **5** — first-party connectors, no public quality or security report found | **9** — 8/10 rewrite-score gate, live GitHub stars/forks/recency, dead-repo detection, install-verified badge, injection scan | WFS [V `lib/skill-gate.js`, `lib/skill-relevance.js`, verify-installs] |
+| 12 | Developer and automation surface | **5** — API-key integration (BYOK), Zapier/Make via ToolMage, embeddable widget; no public API found; "not designed for custom API calls outside its integration library" | **9** — public MCP server (tools: search, get, install, uninstall, list, subscribe) with OAuth, REST catalog API, per-skill `claude-skill` endpoints, CLI, plugin marketplace, `llms-full.txt` | BMA [I pricing], [T ToolMage, aistartmeup]; WFS [V `app/api/mcp/route.js`, `app/llms-full.txt`, `cli/`] |
+| 13 | Observability of built agents | **n/e** — an "Analytics" heading appears in a directory listing with no detail | **3** — install, copy and remix counts and creator revenue; no run data because nothing runs here | BMA [T topaitoolsreview]; WFS [V `lib/track-install-server.js`, agent_templates fields] |
+| 14 | Onboarding, education, community | **9** — multi-hour free YouTube courses, tutorial videos praised in reviews, $97/mo Skool, free 10,000+ community, founder support | **5** — plain-English guide per listing, `/learn`, `/docs`, `/help`, blog (stalled since 2026-10-18), Monday newsletter; no video, no community | BMA [T CreatorDB, Trustpilot], [I community, Skool]; WFS [V sitemap, report 2026-11-23] |
+| 15 | Cost to build | **5** — $25–$297/mo plus credits plus the user's model key; 75% off first month on Growth | **10** — $0; the user pays only their own LLM key or n8n instance | BMA [I pricing]; WFS [V pricing page] |
+
+**Averages.** On the 13 dimensions both products have evidence for (1–6,
+8–12, 14, 15): BuildMyAgent **6.7**, WorkflowStacks **6.5**. WorkflowStacks on
+all 15: **6.0**.
+
+**By buyer, same scores re-cut:**
+
+| Buyer | Dimensions | BuildMyAgent | WorkflowStacks |
+|---|---|---|---|
+| Non-technical agency owner shipping a client-facing chat agent | 1, 2, 3, 4, 5, 6, 8, 14 | **7.9** | **4.9** |
+| Operator or developer assembling an agent inside Claude, ChatGPT, Cursor or n8n | 2, 3, 4, 9, 10, 11, 12, 15 | **5.8** | **8.1** |
+
+Reading: the totals are close, the shapes are opposite. BuildMyAgent scores
+on the eight things an agency owner touches (author, channel, host, test,
+demo, sub-account, learn). WorkflowStacks scores on openness, cost, curation,
+developer surface and monetisation plumbing, and is weakest exactly where the
+builder meets a customer: a concatenated prompt, no customer-facing channel,
+no agent test, no client workspace.
+
+## 11. Suggestions for the building features
+
+Ordered by score gained per unit of work, and constrained by the position
+WorkflowStacks already holds (free, open, hosts nothing). Dimension numbers
+refer to §10. Items marked **owner** are decisions, not code.
+
+1. **Make the blueprint a real agent spec (dim 1: 4 → 7).** Replace the
+   concatenation in the `/agent-templates` handler with one model call on the
+   providers already wired for recommendations (Groq, OpenRouter fallback):
+   role, objective, when to use each skill, step plan, guardrails, two example
+   exchanges, and a "what to install first" list from `installReadiness()`.
+   Keep the raw README excerpts as an appendix so nothing is lost. Files:
+   `app/api/[[...path]]/route.js` (~L3306), `app/api/recommend-skills/route.js`
+   for the provider code, `lib/install-readiness.js`.
+2. **Test the agent, not only the component (dim 6: 5 → 7).** A "Try it" step
+   after generation that runs the blueprint against three sample prompts with
+   the user's own API key (BYOK, never stored) and shows the transcript. This
+   mirrors the competitor's "unlimited testing" without hosting anything
+   persistent. Files: new `app/api/try-blueprint/route.js` with
+   `fetchCache = 'default-no-store'` (COSTS.md rule 4), `app/builder/page.js`.
+3. **Export the blueprint as an n8n workflow (dim 4: 6 → 8).** The compiler
+   already builds valid workflows from a spec (`lib/n8n-compiler/compile.js`:
+   form trigger, `ai`, `gmail`, `sheet*`, `http`, `ifBranch`), but
+   `/api/compile-workflow` is admin-only. Expose a gated path that maps a
+   blueprint to a chat-form or webhook-triggered n8n workflow the user imports
+   into their own n8n, which gives a customer-facing channel (n8n Chat Trigger,
+   Telegram, WhatsApp via Twilio nodes) while staying "runs on your instance".
+   Files: `app/api/compile-workflow/route.js`, `lib/n8n-compiler/nodes.js`
+   (add chat and messaging triggers), `app/builder/page.js`.
+4. **Client workspaces and branded demos without hosting (dim 8: 3 → 6).**
+   Named libraries per client in `lib/library.js` (today one anonymous
+   library per cookie), a share link per stack page (`/s/<slug>` already
+   exists with HowTo schema), and a white-label handover export (HTML/PDF with
+   the agency's name and logo, the blueprint, install steps and the n8n file).
+   Files: `lib/library.js`, `app/s/[slug]/StackDetailClient.js`, new export
+   route.
+5. **Knowledge packs (dim 7: 3 → 6).** Let the builder accept pasted text or
+   uploaded files and bundle them as resources inside the SKILL.md zip (Claude
+   Skills support bundled files) and as a pre-filled vector-store step in the
+   AI Support Agent template. Files: `lib/claude-skill.js`,
+   `templates/ai-support-agent.json`, `lib/n8n-compiler/nodes.js`.
+6. **Grow templates with the compiler, not by hand (dim 2: 7 → 8).** The
+   competitor's three headline templates are appointment booking, lead
+   qualification and customer support; WorkflowStacks ships the last two
+   (ICP Fit Checker, AI Support Agent) and not the first. Generate booking,
+   FAQ-deflection and review-request workflows from specs through
+   `scripts/compiler-demo.mjs`, keep the import check, publish under
+   `/templates` and `/automate`.
+7. **Education and community (dim 14: 5 → 7) — owner.** One 10-minute video
+   per `/for/*` hub and per template with `VideoObject` schema (the pattern is
+   on `/ai-avatar`), a five-day email course as the hero CTA, and a free
+   community space linked from `/community` and `/members`. The YouTube skills
+   in `.claude/skills/yt-*` are already in the repo for scripting and
+   packaging.
+8. **Usage observability through the MCP connector (dim 13: 3 → 5).** Count
+   `get_skill` and `install_skill` calls per skill and per library as
+   first-party usage, show them to creators on `/earnings` and on skill pages
+   next to installs. Files: `app/api/mcp/route.js`, `lib/track-install-server.js`.
+9. **Keep the 10s loud (dims 10, 11, 12, 15).** These are the dimensions the
+   competitor cannot match without changing its business. Put them on the
+   homepage proof strip and in the `/vs/<slug>` comparison pages proposed in
+   §8, with the honest caveats (no hosting, no customer channel yet).
+10. **Do not chase hosting (dim 5).** Running agents for customers means
+    credits, uptime, abuse handling and a Vercel plan the site does not have.
+    Items 2 and 3 cover the user's need (see it work, put it in front of a
+    customer) without taking on the runtime.
+
+If items 1–6 land, the agency-buyer re-cut in §10 moves WorkflowStacks from
+4.9 to roughly 6.8 on the same evidence standard, while the developer re-cut
+stays above 8. Items 1, 2 and 3 are the ones that change what the builder
+produces; the rest change who can use it.
