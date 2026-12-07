@@ -69,16 +69,16 @@ const CARDS = [
     who: 'AST', whoSub: 'Dubai', dur: '0:30', wave: wave('ast01-wave.json'),
     does: 'Watch · Save contact · WhatsApp',
     // Logo: astuae.com's footer logo (white letters, made for this indigo).
-    // Name, title and photo: from the owner (2026-12-07). Tagline: AST's
-    // film. Phone, email and address: astuae.com header and footer
+    // Name, title, email and photo: from the owner (2026-12-07). Tagline:
+    // AST's film. Phone and address: astuae.com header and footer
     // ("Shop No : 01, Arcade Building, Near Al Garhoud Metro Station").
     front: `
       <img class="astlogo" src="${img(`${SRC}/ast-logo-white.png`)}" alt="AST">
-      <div class="face"><img src="${img(`${SRC}/ast01-rajasekhar.jpg`)}" alt=""></div>
+      <div class="face"><img src="${img(`${SRC}/ast01-rajasekar.jpg`)}" alt=""></div>
       <div class="cmy"><i></i><i></i><i></i></div>
       <div class="who">
-        <div class="nm">Rajasekhar</div>
-        <div class="ti">Sales Manager</div>
+        <div class="nm">Rajasekar</div>
+        <div class="ti">Business Development Manager</div>
       </div>
       <div class="tag">
         <div class="t1">WE PRINT YOUR <span class="t2">DREAMS</span></div>
@@ -86,7 +86,7 @@ const CARDS = [
       </div>
       <div class="lines">
         <div>+971 55 508 3438</div>
-        <div>info@astuae.com · astuae.com</div>
+        <div>rajasekar@astuae.com · astuae.com</div>
         <div class="addr">Shop No. 01, Arcade Building,<br>Near Al Garhoud Metro Station, Dubai</div>
       </div>`,
     extraCss: `
