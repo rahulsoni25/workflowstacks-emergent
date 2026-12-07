@@ -31,6 +31,9 @@ really made for.
 | `certificate` | Talking Certificates | Dr. Anil Sureen birthday greeting | Format only |
 | `seasonal` | Seasonal Greeting Cards | Bougie Bloom festive film | Festive, not a greeting |
 
+Scripts and specs for purpose-made samples are in
+`docs/print-that-talks-samples.md`.
+
 To swap in a purpose-made sample, add the `.mp4` and `.jpg` poster, then change
 `video`, `dur`, `tall` and `origin` for that slug in `SAMPLES` in
 `sample.html`, and the "Sample plays" line on `index.html`. The QR codes do not
