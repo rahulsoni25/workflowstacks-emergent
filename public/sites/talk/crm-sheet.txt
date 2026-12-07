@@ -1,0 +1,108 @@
+// Print That Talks CRM sheet (Google Apps Script)
+//
+// Adds a row to this Google Sheet for every scan, video play, button tap and
+// lead from the Talking Code player (workflowstacks.com/t/<CODE>).
+//   Activity  one row per event: scans, plays, taps, leads (anonymous)
+//   Leads     name, mobile, email, message: only what the visitor sent
+//   Summary   counts per code and per event, updating by itself
+//
+// Setup:
+//  1. In the sheet: Extensions > Apps Script. Delete what is there, paste
+//     this whole file, and put your key between the quotes below.
+//  2. Choose setupSheet in the toolbar and press Run once. Google asks you
+//     to allow the script to edit this sheet; allow it. The tabs appear.
+//  3. Deploy > New deployment > type Web app. Execute as: Me.
+//     Who has access: Anyone. Deploy, and copy the Web app URL.
+//  4. Give that URL to the site: TALK_SHEET_URL in Vercel for the master
+//     sheet (with TALK_SHEET_KEY = the same key), or "Client's own Google
+//     Sheet" on one code in the admin page.
+// After editing this script, deploy again (Manage deployments > Edit >
+// New version) or the web app keeps running the old code.
+
+const KEY = 'PASTE_KEY_HERE';
+
+const ACTIVITY = ['Time', 'Event', 'Code', 'Card', 'Client', 'City', 'Region', 'Country', 'Device', 'Language', 'Source', 'Visitor (anonymous, changes daily)'];
+const LEADS = ['Time', 'Code', 'Card', 'Name', 'Mobile', 'Email', 'Message', 'City', 'Country', 'Device', 'Language', 'Source', 'Status', 'Notes'];
+const LABELS = {
+  scan: 'Scanned', play: 'Pressed play', watched: 'Watched to the end',
+  save: 'Saved contact', whatsapp: 'WhatsApp', website: 'Website', cta: 'Main button',
+  instagram: 'Instagram', linkedin: 'LinkedIn', facebook: 'Facebook', youtube: 'YouTube', tiktok: 'TikTok', x: 'X',
+  lead: 'Left details',
+};
+
+function doPost(e) {
+  let d;
+  try {
+    d = JSON.parse(e.postData.contents);
+  } catch (err) {
+    return reply({ ok: false, error: 'not JSON' });
+  }
+  if (!KEY || KEY === 'PASTE_KEY_HERE' || d.key !== KEY) return reply({ ok: false, error: 'wrong key' });
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    setup(ss);
+    const when = d.at ? new Date(d.at) : new Date();
+    ss.getSheetByName('Activity').appendRow([
+      when, LABELS[d.action] || d.action, d.code, d.card, d.client, d.city, d.region, d.country,
+      d.device, d.lang, d.src, d.vid,
+    ].map(safe));
+    if (d.type === 'lead') {
+      ss.getSheetByName('Leads').appendRow([
+        when, d.code, d.card, d.name, d.phone ? "'" + d.phone : '', d.email, d.message,
+        d.city, d.country, d.device, d.lang, d.src, 'New', '',
+      ].map(safe));
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  return reply({ ok: true });
+}
+
+// Opening the web app URL in a browser shows this, to check it is deployed.
+function doGet() {
+  return reply({ ok: true, app: 'Print That Talks CRM sheet' });
+}
+
+// Run once from the editor: asks for permission and creates the tabs.
+function setupSheet() {
+  setup(SpreadsheetApp.getActiveSpreadsheet());
+}
+
+function setup(ss) {
+  tab(ss, 'Activity', ACTIVITY);
+  tab(ss, 'Leads', LEADS);
+  if (!ss.getSheetByName('Summary')) {
+    const s = ss.insertSheet('Summary', 0);
+    s.getRange('A1').setValue('All codes, by event').setFontWeight('bold');
+    s.getRange('A2').setFormula('=QUERY(Activity!A:L, "select B, count(A) where B is not null group by B order by count(A) desc label count(A) \'Count\'", 1)');
+    s.getRange('A20').setValue('Per code (one row per code, one column per event)').setFontWeight('bold');
+    s.getRange('A21').setFormula('=QUERY(Activity!A:L, "select C, count(A) where C is not null group by C pivot B", 1)');
+  }
+}
+
+function tab(ss, name, headers) {
+  let s = ss.getSheetByName(name);
+  if (!s) s = ss.insertSheet(name);
+  if (s.getLastRow() === 0) {
+    s.appendRow(headers);
+    s.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+    s.setFrozenRows(1);
+    s.getRange('A:A').setNumberFormat('yyyy-mm-dd hh:mm');
+  }
+  return s;
+}
+
+// Text that starts with = + - or @ would run as a formula; keep it as text.
+function safe(v) {
+  if (v === null || v === undefined) return '';
+  if (v instanceof Date) return v;
+  const s = String(v);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+function reply(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}

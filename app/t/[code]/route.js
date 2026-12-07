@@ -2,15 +2,24 @@ import { getDb } from '../../../lib/mongo'
 import {
   CODES, SCANS, CODE_RE, normCode, isBot, deviceOf, locationOf, visitorId,
   prefersArabic, sendScanAlert, whatsappConfigured, findCard,
+  SOCIALS, cardActions, cleanSrc, wantsSheet, sendToSheets, afterResponse,
 } from '../../../lib/talk'
 
 // The page behind every Print That Talks QR: workflowstacks.com/t/<CODE>.
 // Looks up which video the code plays now, logs the scan and returns a small
 // self-contained player. Runs per request (each scan has to be counted), so
 // it is force-dynamic and sends Cache-Control: no-store. No ISR output.
+//
+// CRM: under the video the card can show Save contact, WhatsApp, Website,
+// social links and a "leave your details" form. Buttons go through
+// /t/<CODE>/go/<action> (app/t/[code]/go/[action]/route.js), which counts the
+// tap; the form posts to /api/talk/lead. The scan is also copied to the
+// Google Sheet, after the response (lib/talk.js: sendToSheets).
 export const dynamic = 'force-dynamic'
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+// For values placed inside the inline <script>.
+const js = (v) => JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
 
 const HEADERS = {
   'Content-Type': 'text/html; charset=utf-8',
@@ -18,6 +27,14 @@ const HEADERS = {
   'X-Robots-Tag': 'noindex, nofollow',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
 }
+
+// Generic line icons (not brand logos), 24×24, drawn with currentColor.
+const ICONS = {
+  save: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M19 8v6M16 11h6"/>',
+  whatsapp: '<path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.5-4.9a8.5 8.5 0 1 1 16-4.1z"/><path d="M8.5 10.5c.5 2 2 3.5 4 4"/>',
+  website: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/>',
+}
+const icon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`
 
 function notFound() {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -35,12 +52,50 @@ function place({ city, country }) {
   return `${where} · ${when} (Dubai time)`
 }
 
+const STRINGS = {
+  en: {
+    play: 'Tap to play with sound', hi: 'Hi', switchTo: 'عربي', made: 'Made with Print That Talks',
+    privacy: 'Scans and button taps are counted anonymously (city and device only).',
+    privacyLead: 'Your name and number are saved only if you send them.',
+    save: 'Save contact', whatsapp: 'WhatsApp', website: 'Website', follow: 'Follow',
+    thanksWatching: 'Thanks for watching', again: 'Watch again',
+    leadOpen: 'Leave your details for a call back',
+    fName: 'Your name', fPhone: 'Mobile / WhatsApp', fEmail: 'Email (optional)', fMessage: 'Message (optional)',
+    consent: (who) => `I agree that ${who} may contact me about this.`,
+    send: 'Send', sending: 'Sending…',
+    thanks: (who) => `Thank you. ${who} will be in touch.`,
+    preview: 'Preview: nothing was saved. Open the link without ?preview=1 to test for real.',
+    errName: 'Please add your name.', errContact: 'Please add a mobile number or an email.',
+    errEmail: 'That email looks off.', errPhone: 'That number looks off.',
+    errConsent: 'Please tick the box to agree.', errFail: 'Could not send. Please try again.',
+  },
+  // Arabic: to be checked by a native speaker before client use.
+  ar: {
+    play: 'اضغط للتشغيل مع الصوت', hi: 'مرحباً', switchTo: 'English', made: 'صُنع بواسطة Print That Talks',
+    privacy: 'نحسب المشاهدات والنقرات بشكل مجهول (المدينة ونوع الجهاز فقط).',
+    privacyLead: 'لا نحفظ اسمك أو رقمك إلا إذا أرسلتهما بنفسك.',
+    save: 'حفظ جهة الاتصال', whatsapp: 'واتساب', website: 'الموقع', follow: 'تابعنا',
+    thanksWatching: 'شكراً للمشاهدة', again: 'إعادة المشاهدة',
+    leadOpen: 'اترك بياناتك وسنتواصل معك',
+    fName: 'اسمك', fPhone: 'الجوال / واتساب', fEmail: 'البريد الإلكتروني (اختياري)', fMessage: 'رسالة (اختياري)',
+    consent: (who) => `أوافق على أن يتواصل معي ${who} بخصوص هذا.`,
+    send: 'إرسال', sending: 'جارٍ الإرسال…',
+    thanks: (who) => `شكراً لك. سيتواصل معك ${who} قريباً.`,
+    preview: 'معاينة: لم يُحفظ شيء.',
+    errName: 'يرجى كتابة اسمك.', errContact: 'يرجى إضافة رقم جوال أو بريد إلكتروني.',
+    errEmail: 'البريد الإلكتروني غير صحيح.', errPhone: 'رقم الجوال غير صحيح.',
+    errConsent: 'يرجى وضع علامة في المربع للموافقة.', errFail: 'تعذّر الإرسال. حاول مرة أخرى.',
+  },
+}
+
 export async function GET(request, { params }) {
   const code = normCode(params.code)
   if (!CODE_RE.test(code)) return notFound()
 
   const db = await getDb()
-  const card = await findCard(db, code, { _id: 0, reportKey: 0 })
+  // reportKey is read only to sign rows for the client's own sheet; it is
+  // never put in the page.
+  const card = await findCard(db, code, { _id: 0 })
   if (!card || card.active === false || !(card.videos?.en || card.videos?.ar)) return notFound()
 
   const url = new URL(request.url)
@@ -51,13 +106,12 @@ export async function GET(request, { params }) {
   const asked = url.searchParams.get('l')
   let lang = asked === 'ar' || asked === 'en' ? asked : (prefersArabic(request) ? 'ar' : 'en')
   if (!card.videos?.[lang]) lang = lang === 'ar' ? 'en' : 'ar'
+  const src = cleanSrc(url.searchParams.get('src'))
 
   if (!preview && !switched && !isBot(ua)) {
     const loc = locationOf(request)
-    const src = (url.searchParams.get('src') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 30)
-    await db.collection(SCANS).insertOne({
-      code, at: new Date(), ...loc, device: deviceOf(ua), lang, src, vid: visitorId(request),
-    })
+    const scan = { code, at: new Date(), ...loc, device: deviceOf(ua), lang, src, vid: visitorId(request) }
+    await db.collection(SCANS).insertOne({ ...scan })
     if (!card.builtin) await db.collection(CODES).updateOne({ code }, { $inc: { scans: 1 } })
 
     // WhatsApp alert, at most one per card every `alertMinutes` (default 10).
@@ -69,22 +123,37 @@ export async function GET(request, { params }) {
       )
       if (claimed) await sendScanAlert({ to: card.alertPhone, cardName: card.name || code, place: place(loc) })
     }
+
+    if (wantsSheet(card)) await afterResponse(() => sendToSheets(card, { type: 'event', action: 'scan', ...scan }))
   }
 
   const other = lang === 'en' ? 'ar' : 'en'
   const hasOther = Boolean(card.videos?.[other])
   const rtl = lang === 'ar'
-  const t = rtl
-    ? { play: 'اضغط للتشغيل مع الصوت', hi: 'مرحباً', switchTo: 'English', privacy: 'نحسب المشاهدات بشكل مجهول (المدينة ونوع الجهاز فقط).', made: 'صُنع بواسطة Print That Talks' }
-    : { play: 'Tap to play with sound', hi: 'Hi', switchTo: 'عربي', privacy: 'Scans are counted anonymously (city and device only).', made: 'Made with Print That Talks' }
+  const t = STRINGS[lang]
   const keep = new URLSearchParams()
-  if (url.searchParams.get('src')) keep.set('src', url.searchParams.get('src'))
+  if (src) keep.set('src', src)
   if (preview) keep.set('preview', '1')
   keep.set('l', other)
   keep.set('sw', '1')
   const switchHref = `/t/${encodeURIComponent(code)}?${keep.toString()}`
   const cta = card.cta?.url && card.cta?.label ? card.cta : null
   const title = card.title || card.name || 'A message for you'
+
+  // Every button goes through /go/ so the tap is counted (not in preview).
+  const goBase = `/t/${encodeURIComponent(code)}/go/`
+  const goQuery = new URLSearchParams({ l: lang })
+  if (src) goQuery.set('src', src)
+  if (preview) goQuery.set('preview', '1')
+  const goQs = `?${goQuery.toString()}`
+  const go = (action) => `${goBase}${action}${goQs}`
+
+  const actions = cardActions(card)
+  const socials = Object.keys(SOCIALS).filter((k) => card.socials?.[k])
+  const owner = card.contact?.company || card.contact?.name || card.name || ''
+  const lead = Boolean(card.leadForm)
+  const tile = (a) => `<a class="act" href="${esc(go(a))}" rel="noopener"${a === 'save' ? '' : ' target="_blank"'}>${icon(a)}<span>${esc(t[a])}</span></a>`
+  const tiles = actions.length ? `<nav class="acts" style="--n:${actions.length}" aria-label="${esc(title)}">${actions.map(tile).join('')}</nav>` : ''
 
   const html = `<!doctype html>
 <html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">
@@ -94,21 +163,51 @@ export async function GET(request, { params }) {
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="A video message. Tap to play.">
 ${card.poster ? `<meta property="og:image" content="${esc(card.poster)}">` : ''}
 <style>
-:root{--bg:#0c0c0e;--ink:#f4f4f6;--soft:#a9a9b2;--acc:#2ce5d4;--panel:#17171b}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
+:root{--bg:#0c0c0e;--ink:#f4f4f6;--soft:#a9a9b2;--acc:#2ce5d4;--panel:#17171b;--line:#2a2a31}
+*{box-sizing:border-box}html,body{margin:0}
+[hidden]{display:none!important}
+body>*{flex-shrink:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100dvh;padding:max(14px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
 header{width:100%;max-width:460px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 h1{font-size:17px;font-weight:700;margin:0;overflow-wrap:anywhere}
-.lang{color:var(--ink);background:var(--panel);border:1px solid #2a2a31;border-radius:999px;padding:8px 14px;font-weight:700;text-decoration:none;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
-.stage{position:relative;width:100%;max-width:460px;aspect-ratio:9/16;max-height:calc(100dvh - 190px);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #24242a,0 20px 60px rgba(0,0,0,.5)}
+.lang{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;text-decoration:none;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+.stage{position:relative;width:100%;max-width:460px;aspect-ratio:9/16;max-height:calc(100dvh - ${actions.length ? 260 : 190}px);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #24242a,0 20px 60px rgba(0,0,0,.5)}
 video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .over{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:16px;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55));border:0;color:#fff;cursor:pointer;font:inherit;width:100%;padding:24px;text-align:center}
 .hi{font-size:30px;font-weight:800;letter-spacing:-.01em}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#05201d;font-weight:800;border-radius:999px;padding:14px 22px;font-size:17px}
 .tri{width:0;height:0;border-left:14px solid #05201d;border-top:9px solid transparent;border-bottom:9px solid transparent}
 [dir=rtl] .tri{transform:scaleX(-1)}
-.over:focus-visible,.lang:focus-visible,.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.cta{margin-top:14px;width:100%;max-width:460px;display:flex;justify-content:center;background:#fff;color:#0c0c0e;font-weight:800;border-radius:16px;padding:15px;text-decoration:none;font-size:17px;min-height:52px}
+.acts{width:100%;max-width:460px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;margin-top:12px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:68px;padding:10px 6px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;line-height:1.2;text-align:center}
+.act svg{width:24px;height:24px;color:var(--acc);flex:0 0 auto}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:24px;background:rgba(8,8,10,.88);text-align:center}
+.end h2{margin:0 0 4px;font-size:22px}
+.end .acts{grid-template-columns:1fr;max-width:260px;margin:0}
+.end .act{flex-direction:row;min-height:52px;gap:10px}
+.again{background:none;border:0;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;min-height:44px;padding:8px 12px}
+.cta{margin-top:12px;width:100%;max-width:460px;display:flex;justify-content:center;background:#fff;color:#0c0c0e;font-weight:800;border-radius:16px;padding:15px;text-decoration:none;font-size:17px;min-height:52px}
+.socials{width:100%;max-width:460px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:14px}
+.socials span{color:var(--soft);font-size:14px}
+.soc{color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.lead{width:100%;max-width:460px;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.lead summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px}
+.lead summary::-webkit-details-marker{display:none}
+.lead summary::after{content:"+";font-size:24px;line-height:1;color:var(--acc)}
+.lead[open] summary::after{content:"−"}
+.lead form{display:grid;gap:12px;padding:0 16px 16px}
+.lead label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--soft)}
+.lead input:not([type=checkbox]),.lead textarea{font:16px system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:12px;border-radius:12px;border:1px solid #3a3a44;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.lead textarea{min-height:84px;resize:vertical}
+.lead .agree{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-weight:500}
+.lead .agree input{width:22px;height:22px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--acc)}
+.send{background:var(--acc);color:#05201d;font:800 17px system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;border:0;border-radius:999px;padding:14px;min-height:52px;cursor:pointer}
+.send:disabled{opacity:.6;cursor:wait}
+.msg{margin:0;padding:0 16px 14px;font-weight:600}
+.msg:empty{display:none}
+.msg.err{color:#ff8a80}.msg.done{color:var(--acc);padding-top:4px}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.over:focus-visible,.lang:focus-visible,.cta:focus-visible,.act:focus-visible,.soc:focus-visible,.again:focus-visible,.lead summary:focus-visible,.send:focus-visible,.lead input:focus-visible,.lead textarea:focus-visible{outline:3px solid #fff;outline-offset:3px}
 footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--soft);font-size:12.5px;max-width:460px}
 footer a{color:var(--soft)}
 @media (prefers-reduced-motion:no-preference){.btn{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.04)}}}
@@ -120,13 +219,44 @@ footer a{color:var(--soft)}
 ${card.greeting ? `<span class="hi">${esc(t.hi)} ${esc(card.greeting)} 👋</span>` : ''}
 <span class="btn"><span class="tri" aria-hidden="true"></span>${esc(t.play)}</span>
 </button>
+${actions.length ? `<div class="end" id="end" hidden><h2>${esc(t.thanksWatching)}</h2><nav class="acts" aria-label="${esc(title)}">${actions.map(tile).join('')}</nav><button class="again" id="again" type="button">${esc(t.again)}</button></div>` : ''}
 </div>
-${cta ? `<a class="cta" href="${esc(cta.url)}" rel="noopener">${esc(cta.label)}</a>` : ''}
-<footer><p>${esc(t.privacy)}</p><p><a href="/print-that-talks?src=player">${esc(t.made)}</a></p></footer>
+${tiles}
+${cta ? `<a class="cta" href="${esc(go('cta'))}" rel="noopener">${esc(cta.label)}</a>` : ''}
+${socials.length ? `<div class="socials"><span>${esc(t.follow)}</span>${socials.map((k) => `<a class="soc" href="${esc(go(k))}" target="_blank" rel="noopener">${esc(SOCIALS[k].label)}</a>`).join('')}</div>` : ''}
+${lead ? `<details class="lead" id="lead"><summary>${esc(t.leadOpen)}</summary>
+<form id="lf" novalidate>
+<label>${esc(t.fName)}<input name="fullname" autocomplete="name" maxlength="80" required></label>
+<label>${esc(t.fPhone)}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" dir="ltr"></label>
+<label>${esc(t.fEmail)}<input name="email" type="email" autocomplete="email" maxlength="120" dir="ltr"></label>
+<label>${esc(t.fMessage)}<textarea name="message" maxlength="500"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="agree"><input name="consent" type="checkbox"><span>${esc(t.consent(owner))}</span></label>
+<button class="send" type="submit">${esc(t.send)}</button>
+</form><p class="msg" id="lm" role="status" aria-live="polite"></p></details>` : ''}
+<footer><p>${esc(t.privacy)}${lead ? ` ${esc(t.privacyLead)}` : ''}</p><p><a href="/print-that-talks?src=player">${esc(t.made)}</a></p></footer>
 <script>
-(function(){var v=document.getElementById('v'),o=document.getElementById('o');
+(function(){var v=document.getElementById('v'),o=document.getElementById('o'),e=document.getElementById('end');
+var GO=${js(goBase)},Q=${js(goQs)},TRACK=${!preview},played=false,watched=false;
+function ping(a){if(!TRACK||!navigator.sendBeacon)return;try{navigator.sendBeacon(GO+a+Q)}catch(x){}}
 o.addEventListener('click',function(){o.hidden=true;v.controls=true;v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){o.hidden=false})});
-v.addEventListener('ended',function(){v.controls=true});})();
+v.addEventListener('play',function(){if(e)e.hidden=true;if(!played){played=true;ping('play')}});
+v.addEventListener('ended',function(){v.controls=true;if(!watched){watched=true;ping('watched')}if(e){e.hidden=false;var f=e.querySelector('a');if(f)f.focus()}});
+var ag=document.getElementById('again');if(ag)ag.addEventListener('click',function(){e.hidden=true;v.currentTime=0;v.play()});
+var f=document.getElementById('lf');if(!f)return;
+var T=${js({ sending: t.sending, thanks: t.thanks(owner), preview: t.preview, name: t.errName, contact: t.errContact, email: t.errEmail, phone: t.errPhone, consent: t.errConsent, fail: t.errFail })};
+var D=${js({ code, l: lang, src, preview })};
+f.addEventListener('submit',function(ev){ev.preventDefault();var m=document.getElementById('lm'),b=f.querySelector('.send'),x=f.elements;
+ function say(c,s){m.className='msg'+(c?' '+c:'');m.textContent=s}
+ if(!x.fullname.value.trim()){say('err',T.name);x.fullname.focus();return}
+ if(!x.consent.checked){say('err',T.consent);x.consent.focus();return}
+ b.disabled=true;say('',T.sending);
+ var body={code:D.code,l:D.l,src:D.src,preview:D.preview,name:x.fullname.value,phone:x.phone.value,email:x.email.value,message:x.message.value,consent:x.consent.checked,website:x.website.value};
+ fetch('/api/talk/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok&&j.ok,j:j}})})
+ .then(function(r){if(r.ok){f.hidden=true;say('done',r.j.preview?T.preview:T.thanks)}else{b.disabled=false;say('err',T[r.j.error]||T.fail)}})
+ .catch(function(){b.disabled=false;say('err',T.fail)});
+});})();
 </script>
 </body></html>`
   return new Response(html, { status: 200, headers: HEADERS })

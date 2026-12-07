@@ -3,15 +3,20 @@
 Every printed QR points at `workflowstacks.com/t/<CODE>`, never at a video
 file. The code is a record that says which video plays now, so a client's
 video can be swapped without reprinting. Every scan is counted (city and
-device only) and can send the card's owner a WhatsApp alert.
+device only) and can send the card's owner a WhatsApp alert. Under the video
+the player can show CRM buttons (Save contact, WhatsApp, Website, social
+links) and a "leave your details" form; taps, plays and leads are counted and
+can be copied to a Google Sheet (see **CRM** below).
 
 ## Pages and routes
 
 | URL | Who | What |
 |---|---|---|
-| `/t/<CODE>` | Anyone who scans | The player: greeting, EN/AR switch, button, privacy line. Logs the scan. |
+| `/t/<CODE>` | Anyone who scans | The player: greeting, EN/AR switch, buttons, details form, privacy line. Logs the scan. |
+| `/t/<CODE>/go/<action>` | The player's buttons | Counts the tap, then opens it: `save` (vCard), `whatsapp`, `website`, `cta`, `instagram`, `linkedin`, `facebook`, `youtube`, `tiktok`, `x`. POST `play` / `watched` are the player's own beacons. |
+| `/api/talk/lead` | The details form | Saves a lead (name, mobile, email, message, consent) |
 | `/sites/talk/admin.html` | You (admin secret) | Create codes, swap videos, upload, batch personal greetings, download QRs |
-| `/sites/talk/report.html?code=<CODE>&key=<key>` | The client | Their own scan report (no secret needed; the key is per code) |
+| `/sites/talk/report.html?code=<CODE>&key=<key>` | The client | Their own report: scans, plays, taps, leads (no secret needed; the key is per code) |
 | `/sites/talk/report.html` | You (admin secret) | All codes |
 | `/api/talk/qr/<CODE>?src=card` | Anyone | Print QR as SVG; add `&format=png` for a 1200 px PNG |
 
@@ -29,6 +34,64 @@ and the language switch (it reloads with `?sw=1`).
 - `talk_scans`: code, at, city, region, country, device, lang, src, vid.
   `vid` is a salted hash of IP + browser + day, used only to count unique
   scanners; it rotates daily and the IP is never stored.
+- `talk_codes` CRM fields: contact {name, company, role, phone, email,
+  website}, whatsapp, waText, socials {instagram, linkedin, facebook, youtube,
+  tiktok, x}, leadForm, sheetUrl; counters taps, leads.
+- `talk_events`: code, action, at, city, region, country, device, lang, src,
+  vid. One row per tap or video beacon (`play`, `watched`). Anonymous, like
+  scans.
+- `talk_leads`: the same fields plus name, phone, email, message, consent.
+  Only what the visitor typed and chose to send.
+
+## CRM
+
+A scan tells us only the approximate city and the device. It never reveals
+who scanned: no name, number or email. A person is identified only when they
+choose to:
+
+- **WhatsApp**: opens a chat with the card owner with a first message typed in
+  (`waText`). When they send it, the owner has their number in WhatsApp.
+- **Leave your details**: the form (switch on with `leadForm`). Name, and a
+  mobile or an email, and a consent tick are required. Stored in `talk_leads`
+  and the sheet.
+- **Save contact**: downloads the owner's contact card (vCard). This gives the
+  visitor the owner's details, not the other way round.
+
+Each button shows only when its field is filled in. `FLUO01` (built in, in
+`lib/talk.js`) is the demo with everything on; `AST01` keeps its one button.
+
+A built-in code saved in the admin page keeps the built-in value of any field
+the saved record never set (`withBuiltinDefaults`). So `FLUO01` created on
+the current live admin page with only its video picks up the built-in buttons
+when this code is released. A field cleared in the admin page stays cleared.
+
+The Arabic button and form labels in `app/t/[code]/route.js` should be
+checked by a native speaker before a client card goes out in Arabic.
+
+### Google Sheet
+
+Every scan, play, tap and lead is appended to a Google Sheet by an Apps Script
+web app: `public/sites/talk/crm-sheet.txt` (the admin page copies it). The
+sheet gets three tabs: Activity (one row per event), Leads (with Status and
+Notes columns to work the list) and Summary (counts per code and per event,
+from QUERY formulas).
+
+1. Create a Google Sheet. Extensions → Apps Script. Paste the script and put a
+   long random key in `KEY`.
+2. Run `setupSheet` once and allow access.
+3. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.
+4. Master sheet, every code: Vercel env `TALK_SHEET_URL` (the web app URL) and
+   `TALK_SHEET_KEY` (the same key). The admin page shows "Google Sheet (all
+   codes): ready" once both are set.
+5. A client's own sheet, one code: "Copy client sheet script" on the code (its
+   key is that code's report key), then paste the client's web app URL into
+   "Client's own Google Sheet". Only `script.google.com/.../exec` URLs are
+   accepted.
+
+MongoDB stays the record. The sheet is a copy: if Google is slow or down, the
+row is still in the report and its CSVs. Rows are sent after the response
+(Vercel's `waitUntil`, `afterResponse` in `lib/talk.js`), so the sheet never
+delays the video.
 
 ## Hosting videos on workflowstacks.com (current setup)
 
@@ -91,6 +154,11 @@ turning alerts on for many cards.
 - `/t/<CODE>` and the admin routes are `force-dynamic` route handlers: no ISR
   output, so no ISR writes. Each scan is one short function call + 2–3 Mongo
   writes.
-- The only outbound call is the WhatsApp send in `lib/talk.js`, made with
-  `cache: 'no-store'` and a 2.5 s timeout, from a force-dynamic route.
+- Outbound calls: the WhatsApp send (2.5 s timeout) and the Google Sheet
+  rows (8 s timeout, after the response), both in `lib/talk.js` with
+  `cache: 'no-store'`, both from force-dynamic routes.
+- A visit is now up to three short function calls (page, `play`, `watched`)
+  plus one per tap or lead, each a Mongo insert. The sheet POST is mostly
+  waiting on Google. Check Fluid Active CPU on the Usage page after the
+  release (docs/COSTS.md).
 - Video bytes are served by R2 (or the static site), never by a function.
