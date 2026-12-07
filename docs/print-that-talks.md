@@ -56,9 +56,9 @@ three places: `SAMPLE_SLUGS` (next.config.js), `SLUGS`
 npm i --no-save qrcode@1.5.4 && node scripts/print-that-talks-qr.mjs
 ```
 
-## Not built yet
+## Delivering an order
 
-The page sells features that a customer order needs before it can be delivered:
-the scan report and swapping the video behind a live code. Those need either a
-dynamic-QR tool or an order system on this site (order form, per-order `/t/`
-codes, scan counts, renewals).
+Customer cards use Talking Codes (`docs/talking-codes.md`): a code per order,
+video swaps without reprinting, the scan report, and the CRM buttons, details
+form and Google Sheet. Two printed examples are in `docs/cards/`.
+Not built yet: an order form, payments and renewals.

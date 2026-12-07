@@ -2,6 +2,7 @@ import { getDb } from '../../../../lib/mongo'
 import {
   CODES, CODE_RE, ensureIndexes, normCode, randomCode, newReportKey, clip, cleanMediaUrl, cleanPhone, isAdmin, playableVideo,
   r2Configured, whatsappConfigured, BUILTIN_CODES,
+  cleanContact, cleanSocials, cleanSheetUrl, masterSheetConfigured, cleanWebUrl, SOCIALS,
 } from '../../../../lib/talk'
 
 // Admin API for Talking Codes (the QR codes behind Print That Talks).
@@ -36,6 +37,13 @@ function fieldsFrom(body) {
   if ('alertPhone' in body) f.alertPhone = cleanPhone(body.alertPhone)
   if ('alertMinutes' in body) f.alertMinutes = Math.min(1440, Math.max(1, Number(body.alertMinutes) || 10))
   if ('active' in body) f.active = Boolean(body.active)
+  // CRM buttons under the video, the details form and the client's own sheet.
+  if ('contact' in body) f.contact = cleanContact(body.contact)
+  if ('whatsapp' in body) f.whatsapp = cleanPhone(body.whatsapp)
+  if ('waText' in body) f.waText = clip(body.waText, 200)
+  if ('socials' in body) f.socials = cleanSocials(body.socials)
+  if ('leadForm' in body) f.leadForm = Boolean(body.leadForm)
+  if ('sheetUrl' in body) f.sheetUrl = cleanSheetUrl(body.sheetUrl)
   return f
 }
 
@@ -45,7 +53,7 @@ export async function GET(request) {
   const codes = await db.collection(CODES).find({}, { projection: { _id: 0 } }).sort({ updatedAt: -1 }).limit(2000).toArray()
   // Built-in demo cards not yet saved in the database, so the admin sees them.
   for (const b of Object.values(BUILTIN_CODES)) if (!codes.some((c) => c.code === b.code)) codes.push({ ...b, scans: null })
-  return Response.json({ codes, r2: r2Configured(), whatsapp: whatsappConfigured() }, { headers: { 'Cache-Control': 'no-store' } })
+  return Response.json({ codes, r2: r2Configured(), whatsapp: whatsappConfigured(), sheet: masterSheetConfigured() }, { headers: { 'Cache-Control': 'no-store' } })
 }
 
 export async function POST(request) {
@@ -56,6 +64,19 @@ export async function POST(request) {
   const coll = db.collection(CODES)
   const now = new Date()
   const fields = fieldsFrom(body)
+  // A link that doesn't clean is refused, not silently dropped, so the admin
+  // knows why a button is missing.
+  if (body.contact?.website && !cleanWebUrl(body.contact.website)) {
+    return Response.json({ ok: false, error: 'The website must be a web address, e.g. https://example.com' }, { status: 400 })
+  }
+  for (const [k, p] of Object.entries(SOCIALS)) {
+    if (body.socials?.[k] && !fields.socials?.[k]) {
+      return Response.json({ ok: false, error: `The ${p.label} link must be a profile on ${p.hosts[0]}${p.base ? ' or an @handle' : ''}.` }, { status: 400 })
+    }
+  }
+  if (body.sheetUrl && !fields.sheetUrl) {
+    return Response.json({ ok: false, error: 'The Google Sheet link must be the Apps Script web app URL (https://script.google.com/macros/s/…/exec).' }, { status: 400 })
+  }
   for (const [lang, raw] of [['English', body.videos?.en], ['Arabic', body.videos?.ar]]) {
     if (raw && (!cleanMediaUrl(raw) || !playableVideo(cleanMediaUrl(raw)))) {
       return Response.json({ ok: false, error: `The ${lang} video must be a direct video file (a link ending in .mp4). YouTube, Google Drive, Instagram and web page links won't play on the card.` }, { status: 400 })
