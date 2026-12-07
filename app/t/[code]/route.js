@@ -3,6 +3,7 @@ import {
   CODES, SCANS, CODE_RE, normCode, isBot, deviceOf, locationOf, visitorId,
   prefersArabic, sendScanAlert, whatsappConfigured, findCard,
   SOCIALS, cardActions, cleanSrc, wantsSheet, sendToSheets, afterResponse,
+  readVisit, visitCookie, todayKey,
 } from '../../../lib/talk'
 
 // The page behind every Print That Talks QR: workflowstacks.com/t/<CODE>.
@@ -15,6 +16,12 @@ import {
 // /t/<CODE>/go/<action> (app/t/[code]/go/[action]/route.js), which counts the
 // tap; the form posts to /api/talk/lead. The scan is also copied to the
 // Google Sheet, after the response (lib/talk.js: sendToSheets).
+//
+// Voice reply: the "Voice reply" button opens WhatsApp so the visitor can
+// answer with a voice note (lib/talk.js: replyHref). Welcome back: a cookie
+// on the visitor's phone (lib/talk.js: readVisit) lets a second scan greet
+// them and play the card's welcome-back video, if it has one. Both work
+// inside the requests the page already makes: no new calls, nothing stored.
 export const dynamic = 'force-dynamic'
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
@@ -33,6 +40,7 @@ const ICONS = {
   save: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M19 8v6M16 11h6"/>',
   whatsapp: '<path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.5-4.9a8.5 8.5 0 1 1 16-4.1z"/><path d="M8.5 10.5c.5 2 2 3.5 4 4"/>',
   website: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/>',
+  reply: '<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/>',
 }
 const icon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`
 
@@ -57,6 +65,11 @@ const STRINGS = {
     play: 'Tap to play with sound', hi: 'Hi', switchTo: 'عربي', made: 'Made with Print That Talks',
     privacy: 'Scans and button taps are counted anonymously (city and device only).',
     privacyLead: 'Your name and number are saved only if you send them.',
+    privacyVisit: 'Your phone keeps a small note of your visits so the card can welcome you back.',
+    welcome: (g) => (g ? `Welcome back, ${g} 👋` : 'Welcome back 👋'),
+    since: (d) => `First visit: ${d}`,
+    reply: 'Voice reply', replyAgain: 'Continue chat',
+    replyHint: 'Voice reply opens WhatsApp: hold 🎤 to record your answer.',
     save: 'Save contact', whatsapp: 'WhatsApp', website: 'Website', follow: 'Follow',
     thanksWatching: 'Thanks for watching', again: 'Watch again',
     leadOpen: 'Leave your details for a call back',
@@ -74,6 +87,11 @@ const STRINGS = {
     play: 'اضغط للتشغيل مع الصوت', hi: 'مرحباً', switchTo: 'English', made: 'صُنع بواسطة Print That Talks',
     privacy: 'نحسب المشاهدات والنقرات بشكل مجهول (المدينة ونوع الجهاز فقط).',
     privacyLead: 'لا نحفظ اسمك أو رقمك إلا إذا أرسلتهما بنفسك.',
+    privacyVisit: 'يحتفظ هاتفك بملاحظة صغيرة عن زياراتك لترحّب بك البطاقة عند عودتك.',
+    welcome: (g) => (g ? `أهلاً بعودتك يا ${g} 👋` : 'أهلاً بعودتك 👋'),
+    since: (d) => `أول زيارة: ${d}`,
+    reply: 'رد صوتي', replyAgain: 'تابع المحادثة',
+    replyHint: 'الرد الصوتي يفتح واتساب: اضغط مطولاً على 🎤 لتسجيل ردك.',
     save: 'حفظ جهة الاتصال', whatsapp: 'واتساب', website: 'الموقع', follow: 'تابعنا',
     thanksWatching: 'شكراً للمشاهدة', again: 'إعادة المشاهدة',
     leadOpen: 'اترك بياناتك وسنتواصل معك',
@@ -108,9 +126,17 @@ export async function GET(request, { params }) {
   if (!card.videos?.[lang]) lang = lang === 'ar' ? 'en' : 'ar'
   const src = cleanSrc(url.searchParams.get('src'))
 
+  // Welcome back. The language reload (?sw=1) is the same visit, so it
+  // neither counts nor turns a first visit into a return. ?preview=1&visit=2
+  // shows the welcome-back page without a cookie.
+  const seen = readVisit(request, code)
+  const returning = (preview && url.searchParams.get('visit') === '2') || (switched ? seen.visits > 1 : seen.visits > 0)
+  const visit = { visits: switched ? Math.max(1, seen.visits) : seen.visits + 1, first: seen.first || todayKey(), replied: seen.replied }
+  const setCookie = !preview && !isBot(ua) ? visitCookie(code, visit) : ''
+
   if (!preview && !switched && !isBot(ua)) {
     const loc = locationOf(request)
-    const scan = { code, at: new Date(), ...loc, device: deviceOf(ua), lang, src, vid: visitorId(request) }
+    const scan = { code, at: new Date(), ...loc, device: deviceOf(ua), lang, src, vid: visitorId(request), visit: visit.visits }
     await db.collection(SCANS).insertOne({ ...scan })
     if (!card.builtin) await db.collection(CODES).updateOne({ code }, { $inc: { scans: 1 } })
 
@@ -121,7 +147,7 @@ export async function GET(request, { params }) {
         { code, $or: [{ lastAlertAt: { $exists: false } }, { lastAlertAt: { $lt: new Date(Date.now() - gap) } }] },
         { $set: { lastAlertAt: new Date() } },
       )
-      if (claimed) await sendScanAlert({ to: card.alertPhone, cardName: card.name || code, place: place(loc) })
+      if (claimed) await sendScanAlert({ to: card.alertPhone, cardName: card.name || code, place: `${visit.visits > 1 ? `Came back (visit ${visit.visits}) · ` : ''}${place(loc)}` })
     }
 
     if (wantsSheet(card)) await afterResponse(() => sendToSheets(card, { type: 'event', action: 'scan', ...scan }))
@@ -152,8 +178,23 @@ export async function GET(request, { params }) {
   const socials = Object.keys(SOCIALS).filter((k) => card.socials?.[k])
   const owner = card.contact?.company || card.contact?.name || card.name || ''
   const lead = Boolean(card.leadForm)
-  const tile = (a) => `<a class="act" href="${esc(go(a))}" rel="noopener"${a === 'save' ? '' : ' target="_blank"'}>${icon(a)}<span>${esc(t[a])}</span></a>`
+  const label = (a) => (a === 'reply' && seen.replied ? t.replyAgain : t[a])
+  const tile = (a) => `<a class="act${a === 'reply' ? ' hot' : ''}" href="${esc(go(a))}" rel="noopener"${a === 'save' ? '' : ' target="_blank"'}>${icon(a)}<span>${esc(label(a))}</span></a>`
   const tiles = actions.length ? `<nav class="acts" style="--n:${actions.length}" aria-label="${esc(title)}">${actions.map(tile).join('')}</nav>` : ''
+  const replyHint = actions.includes('reply') ? `<p class="rhint">${esc(t.replyHint)}</p>` : ''
+
+  // A returning visitor gets the welcome-back video when the card has one.
+  const backVideo = returning ? card.returnVideos?.[lang] : ''
+  const videoSrc = backVideo || card.videos[lang]
+  const poster = backVideo ? '' : card.poster
+  const firstSeen = (() => {
+    const k = seen.first || todayKey()
+    const d = new Date(`${k.slice(0, 4)}-${k.slice(4, 6)}-${k.slice(6, 8)}T12:00:00Z`)
+    return Number.isNaN(d.getTime()) ? '' : new Intl.DateTimeFormat(lang === 'ar' ? 'ar-AE' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' }).format(d)
+  })()
+  const hello = returning
+    ? `<span class="hi">${esc(t.welcome(card.greeting))}</span>${firstSeen ? `<span class="since">${esc(t.since(firstSeen))}</span>` : ''}`
+    : card.greeting ? `<span class="hi">${esc(t.hi)} ${esc(card.greeting)} 👋</span>` : ''
 
   const html = `<!doctype html>
 <html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">
@@ -181,6 +222,9 @@ video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .acts{width:100%;max-width:460px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;margin-top:12px}
 .act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:68px;padding:10px 6px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;line-height:1.2;text-align:center}
 .act svg{width:24px;height:24px;color:var(--acc);flex:0 0 auto}
+.act.hot{background:var(--acc);border-color:var(--acc);color:#05201d}.act.hot svg{color:#05201d}
+.rhint{width:100%;max-width:460px;margin:8px 0 0;color:var(--soft);font-size:13px;text-align:center}
+.since{font-size:14px;font-weight:600;opacity:.85;margin-top:-8px}
 .end{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:24px;background:rgba(8,8,10,.88);text-align:center}
 .end h2{margin:0 0 4px;font-size:22px}
 .end .acts{grid-template-columns:1fr;max-width:260px;margin:0}
@@ -214,15 +258,16 @@ footer a{color:var(--soft)}
 </style></head><body>
 <header><h1>${esc(title)}</h1>${hasOther ? `<a class="lang" href="${esc(switchHref)}" lang="${other}">${esc(t.switchTo)}</a>` : ''}</header>
 <div class="stage">
-<video id="v" playsinline preload="metadata"${card.poster ? ` poster="${esc(card.poster)}"` : ''} src="${esc(card.videos[lang] + (card.poster || card.videos[lang].includes('#') ? '' : '#t=0.1'))}"></video>
+<video id="v" playsinline preload="metadata"${poster ? ` poster="${esc(poster)}"` : ''} src="${esc(videoSrc + (poster || videoSrc.includes('#') ? '' : '#t=0.1'))}"></video>
 <button class="over" id="o" type="button" aria-label="${esc(t.play)}">
-${card.greeting ? `<span class="hi">${esc(t.hi)} ${esc(card.greeting)} 👋</span>` : ''}
+${hello}
 <span class="btn"><span class="tri" aria-hidden="true"></span>${esc(t.play)}</span>
 </button>
 ${actions.length ? `<div class="end" id="end" hidden><h2>${esc(t.thanksWatching)}</h2><nav class="acts" aria-label="${esc(title)}">${actions.map(tile).join('')}</nav><button class="again" id="again" type="button">${esc(t.again)}</button></div>` : ''}
 </div>
 ${tiles}
-${cta ? `<a class="cta" href="${esc(go('cta'))}" rel="noopener">${esc(cta.label)}</a>` : ''}
+${replyHint}
+${cta ?`<a class="cta" href="${esc(go('cta'))}" rel="noopener">${esc(cta.label)}</a>` : ''}
 ${socials.length ? `<div class="socials"><span>${esc(t.follow)}</span>${socials.map((k) => `<a class="soc" href="${esc(go(k))}" target="_blank" rel="noopener">${esc(SOCIALS[k].label)}</a>`).join('')}</div>` : ''}
 ${lead ? `<details class="lead" id="lead"><summary>${esc(t.leadOpen)}</summary>
 <form id="lf" novalidate>
@@ -234,7 +279,7 @@ ${lead ? `<details class="lead" id="lead"><summary>${esc(t.leadOpen)}</summary>
 <label class="agree"><input name="consent" type="checkbox"><span>${esc(t.consent(owner))}</span></label>
 <button class="send" type="submit">${esc(t.send)}</button>
 </form><p class="msg" id="lm" role="status" aria-live="polite"></p></details>` : ''}
-<footer><p>${esc(t.privacy)}${lead ? ` ${esc(t.privacyLead)}` : ''}</p><p><a href="/print-that-talks?src=player">${esc(t.made)}</a></p></footer>
+<footer><p>${esc(t.privacy)} ${esc(t.privacyVisit)}${lead ? ` ${esc(t.privacyLead)}` : ''}</p><p><a href="/print-that-talks?src=player">${esc(t.made)}</a></p></footer>
 <script>
 (function(){var v=document.getElementById('v'),o=document.getElementById('o'),e=document.getElementById('end');
 var GO=${js(goBase)},Q=${js(goQs)},TRACK=${!preview},played=false,watched=false;
@@ -259,5 +304,5 @@ f.addEventListener('submit',function(ev){ev.preventDefault();var m=document.getE
 });})();
 </script>
 </body></html>`
-  return new Response(html, { status: 200, headers: HEADERS })
+  return new Response(html, { status: 200, headers: setCookie ? { ...HEADERS, 'Set-Cookie': setCookie } : HEADERS })
 }

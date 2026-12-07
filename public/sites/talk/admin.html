@@ -94,6 +94,9 @@ ol.steps{margin:8px 0 0;padding-inline-start:22px;display:grid;gap:6px}
 <label>TikTok <small>Link or @handle</small><input id="f-s-tiktok"></label>
 <label>X <small>Link or @handle</small><input id="f-s-x"></label>
 <label class="check"><input id="f-leadForm" type="checkbox"> “Leave your details” form (name, mobile, email, consent)</label>
+<label class="check"><input id="f-voiceReply" type="checkbox"> “Voice reply” button: takes the WhatsApp button's place and opens WhatsApp so the visitor can answer with a voice note</label>
+<label>Welcome-back video (English) <small>Optional. Plays when the same phone scans again; without it they see “Welcome back” and the first video. Upload it so it isn't served from this site's host.</small><div class="up"><input id="f-ren" placeholder="https://…"><button class="alt" type="button" data-up="f-ren" data-accept="video/*">Upload</button></div></label>
+<label>Welcome-back video (Arabic) <small>Optional</small><div class="up"><input id="f-rar" placeholder="https://…"><button class="alt" type="button" data-up="f-rar" data-accept="video/*">Upload</button></div></label>
 <label>Client's own Google Sheet <small>Optional. The Apps Script web app link from the client's sheet; your master sheet gets every code anyway.</small><input id="f-sheetUrl" placeholder="https://script.google.com/macros/s/…/exec"></label>
 </fieldset>
 <div class="bar" style="margin-top:14px"><button type="submit" id="save">Save code</button><button type="button" class="alt" id="reset">Clear form</button><span class="okmsg" id="saved" aria-live="polite"></span></div>
@@ -173,7 +176,8 @@ function formBody(){
   alertMinutes:Number($('f-alertMinutes').value)||10,active:$('f-active').checked,
   contact:{name:$('f-cName').value,company:$('f-cCompany').value,role:$('f-cRole').value,phone:$('f-cPhone').value,email:$('f-cEmail').value.trim(),website:$('f-cWebsite').value.trim()},
   whatsapp:$('f-wa').value,waText:$('f-waText').value,socials:Object.fromEntries(SOC.map(k=>[k,$('f-s-'+k).value.trim()])),
-  leadForm:$('f-leadForm').checked,sheetUrl:$('f-sheetUrl').value.trim()};
+  leadForm:$('f-leadForm').checked,sheetUrl:$('f-sheetUrl').value.trim(),
+  voiceReply:$('f-voiceReply').checked,returnVideos:{en:$('f-ren').value.trim(),ar:$('f-rar').value.trim()}};
 }
 function fill(c){
  $('f-code').value=c?.code||'';$('f-code').disabled=Boolean(c&&!c.builtin);
@@ -184,6 +188,7 @@ function fill(c){
  const k=c?.contact||{};$('f-cName').value=k.name||'';$('f-cCompany').value=k.company||'';$('f-cRole').value=k.role||'';$('f-cPhone').value=k.phone||'';$('f-cEmail').value=k.email||'';$('f-cWebsite').value=k.website||'';
  $('f-wa').value=c?.whatsapp||'';$('f-waText').value=c?.waText||'';SOC.forEach(s=>$('f-s-'+s).value=c?.socials?.[s]||'');
  $('f-leadForm').checked=Boolean(c?.leadForm);$('f-sheetUrl').value=c?.sheetUrl||'';
+ $('f-voiceReply').checked=Boolean(c?.voiceReply);$('f-ren').value=c?.returnVideos?.en||'';$('f-rar').value=c?.returnVideos?.ar||'';
  $('formTitle').textContent=c?`Edit ${c.code}`:'New code';$('saved').textContent='';
 }
 $('form').addEventListener('submit',async e=>{

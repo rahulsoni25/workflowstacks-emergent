@@ -80,6 +80,7 @@ function render(d){
  <div class="kpis">
   <div class="kpi"><div class="n">${d.total}</div><div class="l">Scans, ${d.days} days</div></div>
   <div class="kpi"><div class="n">${d.unique}</div><div class="l">Different people (approx.)</div></div>
+  <div class="kpi"><div class="n">${d.returning??0}</div><div class="l">Came back (scanned again on the same phone)</div></div>
   ${d.allTime!=null?`<div class="kpi"><div class="n">${d.allTime}</div><div class="l">Scans since the card went live</div></div>`:''}
   <div class="kpi"><div class="n">${best&&best.n?esc(fmt(best.day)):'–'}</div><div class="l">Busiest day${best&&best.n?` (${best.n})`:''}</div></div>
   <div class="kpi"><div class="n">${d.watched??0}</div><div class="l">Watched to the end${d.plays?` (of ${d.plays} plays)`:''}</div></div>

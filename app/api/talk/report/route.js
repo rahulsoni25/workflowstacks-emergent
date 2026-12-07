@@ -52,7 +52,7 @@ export async function GET(request) {
       ? [leads, ['at', 'code', 'name', 'phone', 'email', 'message', 'city', 'country', 'device', 'lang', 'src'], 'leads']
       : type === 'taps'
         ? [events.map((e) => ({ ...e, event: EVENT_LABELS[e.action] || e.action })), ['at', 'code', 'event', 'city', 'region', 'country', 'device', 'lang', 'src'], 'taps']
-        : [scans, ['at', 'code', 'city', 'region', 'country', 'device', 'lang', 'src'], 'scans']
+        : [scans, ['at', 'code', 'city', 'region', 'country', 'device', 'lang', 'src', 'visit'], 'scans']
     const cell = (v) => {
       let s = v instanceof Date ? v.toISOString() : String(v ?? '')
       if (/^[=+\-@]/.test(s)) s = "'" + s
@@ -77,6 +77,8 @@ export async function GET(request) {
     days,
     total: scans.length,
     unique,
+    // Scans from a phone that had scanned this card before (welcome-back cookie).
+    returning: scans.filter((s) => s.visit > 1).length,
     allTime: code && !card.builtin ? (card.scans || 0) : undefined,
     byDay: [...perDay.entries()].map(([day, n]) => ({ day, n })),
     byCity: count(scans, 'city'),
