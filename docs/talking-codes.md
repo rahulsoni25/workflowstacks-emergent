@@ -72,6 +72,34 @@ when this code is released. A field cleared in the admin page stays cleared.
 The Arabic button and form labels in `app/t/[code]/route.js` should be
 checked by a native speaker before a client card goes out in Arabic.
 
+### Voice reply and Welcome back
+
+Both are built so they add no requests, no storage and nothing tied to one
+host.
+
+- **Voice reply** (`voiceReply`, on for `FLUO01` and `AST01`): a highlighted
+  "Voice reply" button takes the WhatsApp button's place. It opens WhatsApp
+  with "Hi <first name>, I watched the video on your card. Here's my voice
+  note 🎙" typed in, and the visitor holds the mic to answer. The voice note
+  and their number reach the owner in WhatsApp; nothing is recorded or
+  stored here. The tap is counted as `reply` ("Voice reply") through the
+  same `/go/` redirect the WhatsApp button used, so it costs the same.
+- **Welcome back**: the page sets a cookie on the visitor's phone,
+  `tc_<CODE>` = visits.first-visit-date.replied (e.g. `2.20261207.1`), path
+  `/t/<CODE>`, one year, HttpOnly. It is read and rewritten in the page
+  request the scan already makes (and in the `/go/reply` redirect). On a
+  return scan the player says "Welcome back 👋 · First visit: 7 Dec 2026",
+  plays `returnVideos.en`/`.ar` if the card has one (otherwise the first
+  video), and the reply button reads "Continue chat" if they replied before.
+  Scans store `visit` (1 = first); the report shows "Came back". Bots,
+  previews and the language reload don't count. To see it without a cookie:
+  `/t/<CODE>?preview=1&visit=2`.
+- It recognises the same phone and browser only; a different app's browser
+  or cleared site data starts again at visit 1. The privacy line on the page
+  says the phone keeps a note of visits.
+- Host a welcome-back video with the admin page's Upload (R2), not under
+  `public/`, so its bytes aren't served by the site's host.
+
 ### Google Sheet
 
 Every scan, play, tap and lead is appended to a Google Sheet by an Apps Script
@@ -166,3 +194,6 @@ turning alerts on for many cards.
   waiting on Google. Check Fluid Active CPU on the Usage page after the
   release (docs/COSTS.md).
 - Video bytes are served by R2 (or the static site), never by a function.
+- Voice reply and Welcome back add no calls: the reply tap replaces the
+  WhatsApp tap, and the cookie is read and set inside the page request and
+  the `/go/reply` redirect. The page HTML is a few hundred bytes larger.

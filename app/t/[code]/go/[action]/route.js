@@ -3,7 +3,7 @@ import { rateLimit } from '../../../../../lib/rate-limit'
 import {
   CODES, EVENTS, CODE_RE, normCode, isBot, findCard,
   TAP_ACTIONS, VIDEO_ACTIONS, actionTarget, vcardOf, eventRow,
-  wantsSheet, sendToSheets, afterResponse,
+  wantsSheet, sendToSheets, afterResponse, readVisit, visitCookie, todayKey,
 } from '../../../../../lib/talk'
 
 // Counts a tap on a player button, then opens it.
@@ -58,7 +58,14 @@ export async function GET(request, { params }) {
   if (!target) return Response.redirect(new URL(back, request.url), 302)
   const rl = rateLimit(request, 30, 60_000, 'talk-go')
   if (!rl) await record(db, request, card, code, action)
-  return new Response(null, { status: 302, headers: { ...NO_STORE, Location: target } })
+  const headers = { ...NO_STORE, Location: target }
+  // A voice reply is remembered on the visitor's phone (same redirect, no
+  // extra request), so their next scan offers "Continue chat".
+  if (action === 'reply' && new URL(request.url).searchParams.get('preview') !== '1') {
+    const v = readVisit(request, code)
+    headers['Set-Cookie'] = visitCookie(code, { visits: v.visits || 1, first: v.first || todayKey(), replied: true })
+  }
+  return new Response(null, { status: 302, headers })
 }
 
 export async function POST(request, { params }) {

@@ -44,6 +44,9 @@ function fieldsFrom(body) {
   if ('socials' in body) f.socials = cleanSocials(body.socials)
   if ('leadForm' in body) f.leadForm = Boolean(body.leadForm)
   if ('sheetUrl' in body) f.sheetUrl = cleanSheetUrl(body.sheetUrl)
+  // Voice reply button, and the video a returning visitor sees.
+  if ('voiceReply' in body) f.voiceReply = Boolean(body.voiceReply)
+  if ('returnVideos' in body) f.returnVideos = { en: cleanMediaUrl(body.returnVideos?.en), ar: cleanMediaUrl(body.returnVideos?.ar) }
   return f
 }
 
@@ -79,7 +82,7 @@ export async function POST(request) {
   if (body.sheetUrl && !fields.sheetUrl) {
     return Response.json({ ok: false, error: 'The Google Sheet link must be the Apps Script web app URL (https://script.google.com/macros/s/…/exec).' }, { status: 400 })
   }
-  for (const [lang, raw] of [['English', body.videos?.en], ['Arabic', body.videos?.ar]]) {
+  for (const [lang, raw] of [['English', body.videos?.en], ['Arabic', body.videos?.ar], ['English welcome-back', body.returnVideos?.en], ['Arabic welcome-back', body.returnVideos?.ar]]) {
     if (raw && (!cleanMediaUrl(raw) || !playableVideo(cleanMediaUrl(raw)))) {
       return Response.json({ ok: false, error: `The ${lang} video must be a direct video file (a link ending in .mp4). YouTube, Google Drive, Instagram and web page links won't play on the card.` }, { status: 400 })
     }
