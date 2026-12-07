@@ -5,7 +5,8 @@
 //
 //   FLUO01  Rahul Soni, FluoDigital   details, both titles and the tagline
 //           from public/sites/rahul/rahul-soni.vcf
-//   AST01   AST Digital Print Center  no phone, email or address on file
+//   AST01   AST Digital Print Center  colours, font, logo and contact details
+//           from astuae.com (read 2026-12-07); tagline from AST's film
 //
 // 90 × 55 mm trim, 3 mm bleed (96 × 61 mm pages), text at least 4 mm inside
 // the trim. The QR opens https://workflowstacks.com/t/<CODE>?src=voice-card
@@ -19,6 +20,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { qrSvg, playLogo } from './lib/qr-art.mjs'
+import { poppinsCss } from './lib/fonts.mjs'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
@@ -29,9 +31,15 @@ const SITE = 'https://workflowstacks.com'
 const SOURCE = 'voice-card'
 mkdirSync(OUT, { recursive: true })
 
-const img = (p) => `data:image/jpeg;base64,${readFileSync(p).toString('base64')}`
+const img = (p) => `data:image/${p.endsWith('.png') ? 'png' : 'jpeg'};base64,${readFileSync(p).toString('base64')}`
 const wave = (f) => JSON.parse(readFileSync(`${SRC}/${f}`, 'utf8')).levels
 const INK = '#141116'
+
+// AST's palette, measured from astuae.com on 2026-12-07: indigo from the
+// site's top bar, search button and menu (its CSS and the rendered page);
+// cyan, magenta and yellow are the median colours of the logo's three
+// swooshes (wp-content/uploads/2022/11/headlogo.png). Font: Poppins, as the site.
+const AST = { indigo: '#241F59', cyan: '#35B2E5', magenta: '#E64E94', yellow: '#FAEE64' }
 
 const CARDS = [
   {
@@ -55,20 +63,38 @@ const CARDS = [
       </div>`,
   },
   {
-    code: 'AST01', accent: '#EAC26D', onAccent: '#121212', bars: '#C9993A', eye: INK,
-    glow: 'rgba(234,194,109,.24)', tint: '#f4f1ea',
-    avatar: img(`${SRC}/ast01-logo.jpg`), avatarPos: '50% 50%',
+    code: 'AST01', accent: AST.cyan, onAccent: AST.indigo, bars: AST.cyan, eye: AST.indigo, ink: AST.indigo,
+    glow: 'rgba(53,178,229,.26)', tint: '#eef0f7', base: AST.indigo, font: 'Poppins',
+    avatar: img(`${SRC}/ast-logo.png`), avatarPos: '50% 50%', avatarFit: 'contain', avatarBg: '#fff',
     who: 'AST', whoSub: 'Dubai', dur: '0:30', wave: wave('ast01-wave.json'),
     does: 'Watch · Visit astuae.com',
-    // Header and tagline from AST's own film poster (as print-cards.mjs).
+    // Logo: astuae.com's footer logo (white letters, made for this indigo).
+    // Tagline: AST's film. Phone, email and address: astuae.com header and
+    // footer ("Shop No : 01, Arcade Building, Near Al Garhoud Metro Station").
     front: `
-      <img class="hdr" src="${img(`${SRC}/ast01-header.jpg`)}" alt=""><div class="fade"></div>
+      <img class="astlogo" src="${img(`${SRC}/ast-logo-white.png`)}" alt="AST">
+      <div class="cmy"><i></i><i></i><i></i></div>
       <div class="tag">
         <div class="t1">WE PRINT YOUR</div>
         <div class="t2">DREAMS</div>
         <div class="t3">where colors speak.</div>
       </div>
-      <div class="lines ast"><div class="web">astuae.com</div><div class="cmy"><i></i><i></i><i></i></div></div>`,
+      <div class="lines">
+        <div>+971 55 508 3438</div>
+        <div>info@astuae.com · astuae.com</div>
+        <div class="addr">Shop No. 01, Arcade Building,<br>Near Al Garhoud Metro Station, Dubai</div>
+      </div>`,
+    extraCss: `
+.astlogo{position:absolute;left:6.4mm;top:6.4mm;height:10mm}
+.cmy{position:absolute;left:7mm;top:18mm;display:flex;gap:.8mm}.cmy i{display:block;width:4mm;height:.7mm}
+.cmy i:nth-child(1){background:${AST.cyan}}.cmy i:nth-child(2){background:${AST.magenta}}.cmy i:nth-child(3){background:${AST.yellow}}
+.tag{position:absolute;left:7mm;top:20.6mm}
+.tag .t1{font-size:7pt;font-weight:700;letter-spacing:.06em}
+.tag .t2{font-size:18pt;font-weight:800;line-height:1.05;letter-spacing:.01em;background:linear-gradient(90deg,${AST.cyan},${AST.magenta} 55%,${AST.yellow});-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag .t3{font-style:italic;font-size:7.4pt;color:rgba(255,255,255,.85);margin-top:.2mm}
+.lines{font-size:6.6pt;line-height:1.5}
+.lines .addr{font-size:6pt;color:rgba(255,255,255,.72);line-height:1.4;margin-top:.3mm}
+.note{width:34mm}.note .s{white-space:nowrap;font-size:5.2pt}`,
   },
 ]
 
@@ -80,10 +106,11 @@ const turn = `<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="
 const css = (c) => `
 @page{size:96mm 61mm;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
+${c.font === 'Poppins' ? poppinsCss() : ''}
 html,body{background:#000}
-body{font-family:Inter,"DejaVu Sans",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:${c.font || 'Inter'},"DejaVu Sans",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .card{width:96mm;height:61mm;position:relative;overflow:hidden;color:#fff;page-break-after:always;
-  background:radial-gradient(circle at 92% -10%,${c.glow},transparent 55%),radial-gradient(rgba(255,255,255,.07) .16mm,transparent .2mm) 0 0/2.6mm 2.6mm,#0f0d12}
+  background:radial-gradient(circle at 92% -10%,${c.glow},transparent 55%),radial-gradient(rgba(255,255,255,.07) .16mm,transparent .2mm) 0 0/2.6mm 2.6mm,${c.base || '#0f0d12'}}
 .ab{position:absolute}
 /* front: trim is 3 mm in; text sits at least 4 mm inside it (7 mm from the edge) */
 .kicker{position:absolute;left:7mm;top:8mm;font-size:5.6pt;letter-spacing:.42em;font-weight:600;color:rgba(255,255,255,.72)}
@@ -93,20 +120,11 @@ body{font-family:Inter,"DejaVu Sans",sans-serif;-webkit-print-color-adjust:exact
 .motto{position:absolute;right:7mm;top:7.6mm;font-family:"DejaVu Serif",Georgia,serif;font-style:italic;font-size:7pt;color:rgba(255,255,255,.8)}
 .lines{position:absolute;left:7mm;bottom:7.4mm;font-size:6.9pt;line-height:1.55;color:#fff}
 .lines span{color:rgba(255,255,255,.55);font-size:5.8pt;margin-left:1mm}
-.hdr{position:absolute;left:0;top:0;width:96mm;height:25mm;object-fit:cover}
-.fade{position:absolute;left:0;top:22.4mm;width:96mm;height:2.8mm;background:linear-gradient(rgba(15,13,18,0),#0f0d12)}
-.tag{position:absolute;left:7mm;top:26.5mm}
-.tag .t1{font-size:7.4pt;font-weight:800;letter-spacing:.04em}
-.tag .t2{font-size:19pt;font-weight:800;line-height:1;color:${c.accent};letter-spacing:.01em;margin-top:.3mm}
-.tag .t3{font-family:"DejaVu Serif",Georgia,serif;font-style:italic;font-size:8pt;margin-top:.8mm}
-.lines.ast{display:flex;align-items:center;gap:2.4mm}
-.web{font-size:8.6pt;font-weight:700;letter-spacing:.01em}
-.cmy{display:flex;gap:.8mm}.cmy i{display:block;width:4mm;height:.7mm}
-.cmy i:nth-child(1){background:#36ABE0}.cmy i:nth-child(2){background:#DA4887}.cmy i:nth-child(3){background:#F0EB5C}
 /* the notification on the front */
 .note{position:absolute;right:7mm;bottom:7mm;width:31mm;background:rgba(255,255,255,.09);border:.2mm solid rgba(255,255,255,.16);border-radius:2.6mm;padding:1.8mm 2mm 1.7mm}
 .note .top{display:flex;align-items:center;gap:1.5mm}
-.note img{width:5mm;height:5mm;border-radius:50%;object-fit:cover;object-position:${c.avatarPos};background:#111;flex:none}
+.note img,.bubble .hd img{border-radius:50%;object-fit:${c.avatarFit || 'cover'};object-position:${c.avatarPos};background:${c.avatarBg || '#111'};flex:none}
+.note img{width:5mm;height:5mm}
 .note b{display:block;font-size:6pt;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:21mm}
 .note .s{font-size:5.4pt;color:rgba(255,255,255,.66);line-height:1.2}
 .note .vn{display:flex;align-items:center;gap:1.3mm;margin-top:1.4mm}
@@ -120,7 +138,7 @@ body{font-family:Inter,"DejaVu Sans",sans-serif;-webkit-print-color-adjust:exact
 .bubble{position:absolute;left:7mm;top:7mm;width:37mm;background:#fff;color:#111;border-radius:3.2mm 3.2mm 3.2mm .8mm;padding:2.2mm 2.2mm 2.2mm}
 .bubble:after{content:"";position:absolute;left:-1.6mm;bottom:0;width:2.6mm;height:2.6mm;background:#fff;clip-path:polygon(100% 0,100% 100%,0 100%)}
 .bubble .hd{display:flex;align-items:center;gap:1.4mm;height:4.6mm}
-.bubble .hd img{width:4.6mm;height:4.6mm;border-radius:50%;object-fit:cover;object-position:${c.avatarPos};background:#111}
+.bubble .hd img{width:4.6mm;height:4.6mm;${c.avatarBg ? 'border:.15mm solid #e3e3ea;' : ''}}
 .bubble .hd b{font-size:6.2pt;font-weight:800;white-space:nowrap}
 .bubble .hd span{font-size:5.2pt;color:#777;margin-left:auto}
 .bubble .qr{width:30mm;height:30mm;margin:1.2mm auto}
@@ -137,11 +155,12 @@ body{font-family:Inter,"DejaVu Sans",sans-serif;-webkit-print-color-adjust:exact
 .how{font-size:6pt;color:rgba(255,255,255,.72);margin-top:2mm;line-height:1.35}
 .url{font-size:5.8pt;color:rgba(255,255,255,.82);margin-top:2.6mm}
 .does{font-size:5.4pt;color:rgba(255,255,255,.55);margin-top:.6mm}
+${c.extraCss || ''}
 `
 
 function sides(c) {
   const qr = qrSvg(link(c), {
-    id: c.code, style: 'dots', ink: INK, eye: c.eye, eyeIn: INK, eyeShape: 'leaf', knock: 9,
+    id: c.code, style: 'dots', ink: c.ink || INK, eye: c.eye, eyeIn: c.ink || INK, eyeShape: 'leaf', knock: 9,
     logo: playLogo(c.accent, c.onAccent), bg: '#fff', quiet: 3,
   })
   const front = `<section class="card">${c.front}

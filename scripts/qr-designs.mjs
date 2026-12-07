@@ -21,6 +21,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { qrSvg, playLogo, speakerLogo, regLogo } from './lib/qr-art.mjs'
+import { poppinsCss } from './lib/fonts.mjs'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
@@ -32,6 +33,7 @@ mkdirSync(OUT, { recursive: true })
 
 const link = (code, src) => `${SITE}/t/${code}?src=${src}`
 const img = (p) => `data:image/jpeg;base64,${readFileSync(p).toString('base64')}`
+const png = (p) => `data:image/png;base64,${readFileSync(p).toString('base64')}`
 const WAVE = JSON.parse(readFileSync(`${SRC}/fluo01-wave.json`, 'utf8')).levels
 
 const PINK = '#E63279' // FluoDigital: the underline in the film's title card
@@ -54,9 +56,11 @@ const VOICE = {
   },
   AST01: {
     name: 'voice-ast', src: 'voice', code: 'AST01', title: 'AST sent you a voice note',
-    who: 'AST Digital Print Center', sub: 'We print your dreams · Dubai', avatar: img(`${SRC}/ast01-logo.jpg`), avatarFit: 'cover', avatarPos: '50% 50%',
-    // Gold finder corners on white would weaken the code; keep them dark.
-    accent: GOLD, onAccent: '#121212', bars: '#C9993A', eye: INK, glow: 'rgba(234,194,109,.26)', tint: '#f4f1ea',
+    // astuae.com palette (read 2026-12-07): indigo from the site's top bar and
+    // buttons; cyan, magenta and yellow from its logo; Poppins, as the site.
+    who: 'AST Digital Print Center', sub: 'We print your dreams · Dubai', avatar: png(`${SRC}/ast-logo.png`), avatarFit: 'contain', avatarPos: '50% 50%', avatarBg: '#fff',
+    accent: '#35B2E5', onAccent: '#241F59', bars: '#35B2E5', eye: '#241F59', ink: '#241F59', glow: 'rgba(53,178,229,.30)', tint: '#eef0f7',
+    base: '#241F59', font: 'Poppins',
     wave: JSON.parse(readFileSync(`${SRC}/ast01-wave.json`, 'utf8')).levels, dur: '0:30',
   },
 }
@@ -64,7 +68,7 @@ const VOICE = {
 function voiceNote(p) {
   return {
     name: p.name, src: p.src, code: p.code, title: p.title,
-    qr: { style: 'dots', ink: INK, eye: p.eye, eyeIn: INK, eyeShape: 'leaf', knock: 9, logo: playLogo(p.accent, p.onAccent), bg: '#fff' },
+    qr: { style: 'dots', ink: p.ink || INK, eye: p.eye, eyeIn: p.ink || INK, eyeShape: 'leaf', knock: 9, logo: playLogo(p.accent, p.onAccent), bg: '#fff' },
     html: (qr) => `
       <div class="abs c"><span class="pill"><i></i>1 new voice note</span></div>
       <div class="bubble abs">
@@ -77,13 +81,13 @@ function voiceNote(p) {
       <div class="abs c h">Your camera is<br>the <em>play button.</em></div>
       <div class="abs c url">workflowstacks.com/t/${p.code}</div>`,
     css: `
-      .cv{color:#fff;background:radial-gradient(circle at 50% -8%,${p.glow},transparent 55%),radial-gradient(rgba(255,255,255,.07) 1.6px,transparent 1.9px) 0 0/30px 30px,#0f0d12}
+      .cv{color:#fff;background:radial-gradient(circle at 50% -8%,${p.glow},transparent 55%),radial-gradient(rgba(255,255,255,.07) 1.6px,transparent 1.9px) 0 0/30px 30px,${p.base || '#0f0d12'}${p.font ? `;font-family:${p.font},sans-serif` : ''}}
       .pill{position:relative;top:76px;display:inline-flex;gap:12px;align-items:center;font-size:27px;font-weight:600;background:rgba(255,255,255,.1);border-radius:40px;padding:12px 28px}
       .pill i{width:13px;height:13px;border-radius:50%;background:${p.accent}}
       .bubble{left:110px;top:158px;width:860px;background:#fff;color:#111;border-radius:46px 46px 46px 12px;padding:34px 40px 34px}
       .bubble:after{content:"";position:absolute;left:-20px;bottom:0;width:42px;height:42px;background:#fff;clip-path:polygon(100% 0,100% 100%,0 100%)}
       .hd{display:flex;align-items:center;gap:20px}
-      .hd img{width:84px;height:84px;border-radius:50%;object-fit:${p.avatarFit};object-position:${p.avatarPos};background:#111}
+      .hd img{width:84px;height:84px;border-radius:50%;object-fit:${p.avatarFit};object-position:${p.avatarPos};background:${p.avatarBg || '#111'}${p.avatarBg ? ';border:2px solid #e3e3ea' : ''}}
       .hd b{display:block;font-size:34px;font-weight:800;letter-spacing:-.01em}
       .hd span{font-size:26px;color:#6f6f6f}
       .bubble .qr{width:600px;height:600px;margin:18px auto 14px}
@@ -243,7 +247,8 @@ const DESIGNS = [
   },
 ]
 
-const BASE = `*{box-sizing:border-box;margin:0;padding:0}html,body{background:#fff}
+const BASE = `${poppinsCss()}
+*{box-sizing:border-box;margin:0;padding:0}html,body{background:#fff}
 .cv{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
 .abs{position:absolute}.c{left:0;right:0;text-align:center}
 .cv svg{display:block}`

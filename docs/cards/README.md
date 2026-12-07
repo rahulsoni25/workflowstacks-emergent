@@ -96,12 +96,31 @@ The voice note was chosen as the final design, one per card:
 | `voice-note-<CODE>-1080.png` | 1080 × 1350 (4:5) for WhatsApp, Instagram, email |
 
 Both QRs open `…/t/<CODE>?src=voice`. Changes from the concept: "now" label
-removed, smallest text 26 px (about 6 pt at print size). The AST version uses
-AST's gold for accents but keeps the finder corners dark (gold on white
-weakens the code), its logo from `src/ast01-logo.jpg` (cut from the film
-poster) and its own waveform (`src/ast01-wave.json`, 30 bars for the 0:30
-film). Both finals passed every core check and all 24 cases of the harder
-tilt sweep with both readers, and decode from the print PDF at 300 dpi.
+removed, smallest text 26 px (about 6 pt at print size). The AST version is
+in astuae.com's colours (below), with its own waveform
+(`src/ast01-wave.json`, 30 bars for the 0:30 film). Both finals passed every
+core check and all 24 cases of the harder tilt sweep with both readers, and
+decode from the print PDF at 300 dpi.
+
+### AST's colours (from astuae.com, read 2026-12-07)
+
+| Colour | Hex | Where it is on astuae.com |
+| --- | --- | --- |
+| Indigo | `#241F59` | Top bar, search button, menu link, feature band (site CSS; same value measured on the rendered page) |
+| Cyan | `#35B2E5` | Logo swoosh (median colour of `headlogo.png`) |
+| Magenta | `#E64E94` | Logo swoosh |
+| Yellow | `#FAEE64` | Logo swoosh |
+| Font | Poppins | The site's body and headings |
+
+Not used: `#F58220` orange and `#01A3FE` blue appear in the site's custom CSS
+for brochure buttons, but those buttons aren't on the home page, and the
+Elementor kit colours are Elementor's defaults. Logos: `src/ast-logo.png`
+(grey letters) and `src/ast-logo-white.png` (white letters, for indigo), the
+site's own files, 127 and 130 px wide: soft in print, so ask AST for a vector
+logo before a run. Poppins: `src/fonts/poppins/` (SIL OFL, `OFL.txt`).
+
+On the AST pieces the QR dots and corners are indigo and the play buttons
+cyan with an indigo triangle.
 
 The fonts are embedded as Type 3 (how Chromium writes Inter). If the printer's
 preflight rejects Type 3 fonts, outline the text in the PDF before printing.
@@ -114,8 +133,11 @@ pages, text at least 4 mm inside the trim), from `scripts/voice-cards.mjs`:
 - **Front:** who and how to reach them, plus a phone-style notification
   ("Rahul Soni sent you a voice note · 0:38 · Turn over to play") bottom
   right, where the eye ends. No QR on the front: one code, one action.
-  Rahul's details are from `public/sites/rahul/rahul-soni.vcf`. AST's front
-  keeps its header and tagline; no phone, email or address is on file for AST.
+  Rahul's details are from `public/sites/rahul/rahul-soni.vcf`. AST's front:
+  logo, "We print your DREAMS, where colors speak." (AST's film), and the
+  phone, email and address from astuae.com's header and footer
+  (+971 55 508 3438, info@astuae.com, "Shop No : 01, Arcade Building, Near Al
+  Garhoud Metro Station"). Have AST confirm these before printing.
 - **Back:** the voice note: a 30 mm QR (larger than the first card's 25 mm) in
   a chat bubble with the film's own waveform, and "Your camera is the play
   button."
