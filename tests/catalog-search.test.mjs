@@ -1,10 +1,14 @@
 // node --test tests/   (no dependencies; Node 20+)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { stem, parseQuery, rankSkills, searchCatalog, candidateFilter } from '../lib/catalog-search.js'
+import {
+  stem, parseQuery, rankSkills, searchCatalog, candidateFilter, candidatePipeline,
+  searchProjection, SEARCH_PROJECTION, CATALOG_FIELDS, EXPLAINER_FIELDS,
+} from '../lib/catalog-search.js'
 
 // In-memory stand-in for the MongoDB candidate query: same $or of $regex
-// clauses, evaluated with JS RegExp (the patterns are PCRE/JS-compatible).
+// clauses (dotted paths reach into nested fields, as in MongoDB), evaluated
+// with JS RegExp (the patterns are PCRE/JS-compatible).
 function fetcherFor(docs) {
   return async (parsed) => {
     const f = candidateFilter(parsed)
@@ -13,7 +17,7 @@ function fetcherFor(docs) {
       f.$or.some((clause) => {
         const [field, { $regex, $options }] = Object.entries(clause)[0]
         const re = new RegExp($regex, $options)
-        const v = d[field]
+        const v = field.split('.').reduce((o, k) => (o == null ? undefined : o[k]), d)
         return Array.isArray(v) ? v.some((x) => re.test(x)) : typeof v === 'string' && re.test(v)
       })
     )
@@ -108,4 +112,91 @@ test('a word nothing mentions is reported, not silently fuzzed', async () => {
 test('explicit sort keeps the caller order among equally-matching results', () => {
   const docs = [doc('pdf-b', { github_stars: 9 }), doc('pdf-a', { github_stars: 99999 })] // caller order: b then a
   assert.deepEqual(slugs(rankSkills(docs, parseQuery('pdf'), { sortMode: 'newest' })), ['pdf-b', 'pdf-a'])
+})
+
+// ---- Per-caller field lists (/api/search-skills adds EXPLAINER_FIELDS) ----
+
+const WITH_EXPLAINER = [...CATALOG_FIELDS, ...EXPLAINER_FIELDS]
+const filterPaths = (parsed) => candidateFilter(parsed).$or.map((c) => Object.keys(c)[0])
+
+test('default fields: the filter, projection and parsed query are what /api/skills always used', () => {
+  const p = parseQuery('gmail')
+  assert.equal(p.fields, CATALOG_FIELDS)
+  assert.deepEqual(filterPaths(p), ['name', 'slug', 'title_human', 'creator', 'github_topics', 'category', 'description_human', 'description'])
+  assert.deepEqual(
+    Object.keys(SEARCH_PROJECTION).sort(),
+    ['category', 'creator', 'description', 'description_human', 'github_stars', 'github_topics', 'github_url', 'name', 'slug', 'title_human']
+  )
+  assert.deepEqual(SEARCH_PROJECTION.description.$cond[1], { $substrCP: ['$description', 0, 400] })
+})
+
+test('extra fields join the candidate filter, the projection and the scoring', async () => {
+  const p = parseQuery('invoices', { fields: WITH_EXPLAINER })
+  const paths = filterPaths(p)
+  const proj = candidatePipeline({ published: true }, p, []).at(-1).$project
+  for (const f of EXPLAINER_FIELDS) {
+    assert.ok(paths.includes(f.path), f.path)
+    assert.equal(proj[f.path], 1, f.path)
+  }
+  // The job is only described in the explainer: found with the extra fields, not without.
+  const docs = [doc('ledger', { description: 'Accounting for small teams', explainer: { use_case_example: 'A freelancer sends invoices every Friday.' } })]
+  assert.deepEqual(slugs(await searchCatalog('invoices', fetcherFor(docs))), [])
+  assert.deepEqual(slugs(await searchCatalog('invoices', fetcherFor(docs), { fields: WITH_EXPLAINER })), ['ledger'])
+})
+
+test('maxChars cuts a nested field in the projection and in scoring', () => {
+  const fields = [...CATALOG_FIELDS, { path: 'explainer.what_it_is', weight: 1, match: 'word', maxChars: 20 }]
+  assert.deepEqual(searchProjection(fields)['explainer.what_it_is'].$cond[1], { $substrCP: ['$explainer.what_it_is', 0, 20] })
+  const docs = [
+    doc('late', { explainer: { what_it_is: 'A long preamble first, then Gmail' } }),
+    doc('early', { explainer: { what_it_is: 'Gmail helper' } }),
+  ]
+  assert.deepEqual(slugs(rankSkills(docs, parseQuery('gmail', { fields }))), ['early'])
+})
+
+test('explainer words fill in the rest of a job-to-be-done query', async () => {
+  const docs = [
+    doc('price-predictor', { github_stars: 20000, description_human: 'Predict stock prices with a GAN' }),
+    doc('web-scraper', {
+      description_human: 'Scrape any website into clean data',
+      explainer: { use_case_example: 'A shop owner scrapes competitor product prices every morning.' },
+    }),
+  ]
+  const fetch = fetcherFor(docs)
+  assert.equal(slugs(await searchCatalog('scrape product prices', fetch))[0], 'price-predictor')
+  assert.equal(slugs(await searchCatalog('scrape product prices', fetch, { fields: WITH_EXPLAINER }))[0], 'web-scraper')
+})
+
+test('an incidental explainer mention never outranks the same words in the curated description', async () => {
+  // Explainers describe setup steps too: "clone the repository" is not voice cloning.
+  const docs = [
+    doc('hr-suite', {
+      github_stars: 90000,
+      description_human: 'HR platform for small teams',
+      explainer: { use_case_example: 'First, clone the repository, then set up a voice channel for interviews.' },
+    }),
+    doc('speech-kit', { description_human: 'Voice cloning and text to speech' }),
+  ]
+  assert.deepEqual(slugs(await searchCatalog('voice cloning', fetcherFor(docs), { fields: WITH_EXPLAINER })), ['speech-kit', 'hr-suite'])
+})
+
+test('scores come back aligned with the results, best first', () => {
+  const docs = [
+    doc('merge-tool', { description: 'Merge PDF files' }),
+    doc('pdf-merge', { github_stars: 10 }),
+    doc('notes', { description: 'Take notes' }),
+  ]
+  const r = rankSkills(docs, parseQuery('merge pdf'))
+  assert.deepEqual(slugs(r), ['pdf-merge', 'merge-tool'])
+  assert.equal(r.scores.length, r.results.length)
+  assert.ok(r.scores[0] > r.scores[1] && r.scores[1] > 0)
+})
+
+test('searchCatalog returns the parsed query it ranked with (typo-tolerant when fuzzy)', async () => {
+  const docs = [doc('instagram-skills', { description: 'Grow on Instagram' })]
+  const r = await searchCatalog('instgram', fetcherFor(docs), { fields: WITH_EXPLAINER })
+  assert.equal(r.fuzzy, true)
+  assert.equal(r.parsed.fields, WITH_EXPLAINER)
+  assert.equal(r.parsed.tokens[0].text, 'instgram')
+  assert.ok(r.parsed.tokens[0].wordRe.test('Instagram'))
 })
