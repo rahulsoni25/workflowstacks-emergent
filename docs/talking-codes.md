@@ -60,6 +60,11 @@ choose to:
 Each button shows only when its field is filled in. `FLUO01` (built in, in
 `lib/talk.js`) is the demo with everything on; `AST01` keeps its one button.
 
+A built-in code saved in the admin page keeps the built-in value of any field
+the saved record never set (`withBuiltinDefaults`). So `FLUO01` created on
+the current live admin page with only its video picks up the built-in buttons
+when this code is released. A field cleared in the admin page stays cleared.
+
 The Arabic button and form labels in `app/t/[code]/route.js` should be
 checked by a native speaker before a client card goes out in Arabic.
 
