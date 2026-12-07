@@ -71,6 +71,62 @@ test('a rare word decides relevance; listings matching only a common word drop o
   assert.deepEqual(slugs(r), ['inbox-zero', 'gmail-processor'])
 })
 
+// Shaped like the live catalog (Dec 2026): "clone" in 4 listings, none about
+// voice; "voice" in 65. Plain IDF put the clone apps first.
+test('"voice cloning": voice tools outrank "X clone" apps when no listing has both words', async () => {
+  const docs = [
+    doc('opusclip-clone', {
+      name: 'OpusClip-Clone',
+      title_human: 'OpusClip-Clone: Rapid AI-Powered Video Summaries',
+      description_human: 'Create short, shareable clips from long videos.',
+      github_stars: 31,
+    }),
+    doc('video-meeting', { github_topics: ['webrtc', 'zoom-clone'], description: 'Google Meet / Zoom clone in a few lines of code', github_stars: 629 }),
+    doc('local-voice-ai', { title_human: 'local-voice-ai: Real-time Voice Interaction', category: 'voice-ai', description: 'Local voice AI with STT and TTS', github_stars: 740 }),
+    doc('speech', { title_human: 'Speech: AI-Powered Voice Apps', category: 'voice-ai', description_human: 'Add speech recognition to your product', github_stars: 18821 }),
+    ...Array.from({ length: 60 }, (_, i) => doc(`agent-${i}`, { github_topics: ['voice'], description: 'Agent framework', github_stars: 1000 })),
+  ]
+  const r = await searchCatalog('voice cloning', fetcherFor(docs), { catalogSize: 2515 })
+  assert.equal(r.partial, true)
+  assert.deepEqual(slugs(r).slice(0, 2), ['local-voice-ai', 'speech'])
+  // Reordered, not dropped: both clone apps are still results.
+  assert.ok(slugs(r).includes('opusclip-clone') && slugs(r).includes('video-meeting'))
+})
+
+test('a word only in the name counts half when the listing describes itself without it', () => {
+  const docs = [
+    // "Clone" is in the name and the name part of the title; the description is about clips.
+    doc('opusclip-clone', {
+      name: 'OpusClip-Clone',
+      title_human: 'OpusClip-Clone: Rapid Video Summaries',
+      description_human: 'Create short clips from long videos',
+      github_stars: 5000,
+    }),
+    // The title's tagline counts as a description.
+    doc('site-copier', { title_human: 'site-copier: Clone Any Website', description_human: 'Static HTML from any URL', github_stars: 50 }),
+  ]
+  assert.deepEqual(slugs(rankSkills(docs, parseQuery('clone'))), ['site-copier', 'opusclip-clone'])
+})
+
+test('a listing with only labels (no description) keeps its name hits', () => {
+  const docs = [
+    doc('instagramautomation', { name: 'InstagramAutomation', category: 'automation', github_stars: 10 }),
+    doc('poster', { description_human: 'Schedule posts to Instagram', github_stars: 1000 }),
+  ]
+  assert.deepEqual(slugs(rankSkills(docs, parseQuery('instagram'))), ['instagramautomation', 'poster'])
+})
+
+test('capping rarity reorders matches but never adds listings that only match a less specific word', async () => {
+  const docs = [
+    doc('labeler', { description: 'Gmail labels for email marketing' }),
+    doc('inbox-cleaner', { description: 'Gmail inbox cleaner' }),
+    ...Array.from({ length: 59 }, (_, i) => doc(`analytics-${i}`, { description: 'Marketing analytics' })),
+  ]
+  // With the capped weight as coverage, the 59 marketing-only listings would pass the cut.
+  const r = await searchCatalog('gmail marketing', fetcherFor(docs), { catalogSize: 1000 })
+  assert.deepEqual(slugs(r), ['labeler', 'inbox-cleaner'])
+})
+
 test('word-start matching: "art" does not hit "start" or "smart" in prose', () => {
   const docs = [doc('launcher', { description: 'Start fast with smart defaults' }), doc('pixel', { description: 'AI art generator' })]
   assert.deepEqual(slugs(rankSkills(docs, parseQuery('art'))), ['pixel'])
