@@ -106,6 +106,31 @@ tilt sweep with both readers, and decode from the print PDF at 300 dpi.
 The fonts are embedded as Type 3 (how Chromium writes Inter). If the printer's
 preflight rejects Type 3 fonts, outline the text in the PDF before printing.
 
+### Voice-note visiting cards (`voice/`)
+
+The voice note as a 90 × 55 mm visiting card (3 mm bleed, 96 × 61 mm
+pages, text at least 4 mm inside the trim), from `scripts/voice-cards.mjs`:
+
+- **Front:** who and how to reach them, plus a phone-style notification
+  ("Rahul Soni sent you a voice note · 0:38 · Turn over to play") bottom
+  right, where the eye ends. No QR on the front: one code, one action.
+  Rahul's details are from `public/sites/rahul/rahul-soni.vcf`. AST's front
+  keeps its header and tagline; no phone, email or address is on file for AST.
+- **Back:** the voice note: a 30 mm QR (larger than the first card's 25 mm) in
+  a chat bubble with the film's own waveform, and "Your camera is the play
+  button."
+
+The QR opens `…/t/<CODE>?src=voice-card`, so the report tells these cards
+apart from the first cards (`src=card`). Files: `<code>-voice-card-print.pdf`
+(page 1 front, page 2 back), `<code>-front.png`, `<code>-back.png`,
+`voice-cards-preview.png`. Both backs passed every core check with both
+readers, missed once each in the 24-case hard tilt sweep (WeChat reader,
+steepest tilt, smallest size), and decode from the print PDF at 300 dpi.
+
+Not used from the vCard, for space: the second title "Founder,
+WorkflowStacks", the tagline "Jo dikhta hai, woh bikta hai.", LinkedIn and
+workflowstacks.com/rahul (the scan page links LinkedIn).
+
 ### Scan check
 
 `scripts/qr-check.py` decodes every design with two independent readers

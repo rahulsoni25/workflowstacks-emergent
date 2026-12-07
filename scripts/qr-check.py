@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that every designer QR in docs/cards/qr/ still scans.
+"""Check that every designer QR in docs/cards/qr/ and docs/cards/voice/ still scans.
 
 Two independent readers decode each design under conditions a phone meets:
 small on screen, blur, heavy JPEG, tilt, rotation and dim light. A read only
@@ -23,7 +23,9 @@ import numpy as np
 import zxingcpp
 from PIL import Image, ImageEnhance, ImageFilter
 
-DIR = Path(__file__).resolve().parent.parent / 'docs' / 'cards' / 'qr'
+CARDS = Path(__file__).resolve().parent.parent / 'docs' / 'cards'
+# Each folder has a links.json: design, url and the PNG to read ("file").
+DIRS = [CARDS / 'qr', CARDS / 'voice']
 WECHAT = cv2.wechat_qrcode_WeChatQRCode()
 
 
@@ -77,14 +79,15 @@ def read_wc(im):
 
 
 def main():
-    links = json.loads((DIR / 'links.json').read_text())
+    links = [dict(d, dir=p) for p in DIRS if (p / 'links.json').exists()
+             for d in json.loads((p / 'links.json').read_text())]
     names = list(CONDITIONS)
     print(f"{'file':24}" + ''.join(f'{c:>13}' for c in names))
     failed = []
     for d in links:
         f = d.get('file', f"{d['design']}.png")
-        im = Image.open(DIR / f).convert('RGB')
-        label = Path(f).stem
+        im = Image.open(d['dir'] / f).convert('RGB')
+        label = Path(f).stem if d['dir'].name == 'qr' else f"{d['dir'].name}/{Path(f).stem}"
         row = f"{label[:24]:24}"
         for c in names:
             fn, core = CONDITIONS[c]
