@@ -1,0 +1,38 @@
+[
+  {
+    "design": "mute",
+    "code": "FLUO01",
+    "title": "This card is on mute",
+    "url": "https://workflowstacks.com/t/FLUO01?src=mute"
+  },
+  {
+    "design": "voice",
+    "code": "FLUO01",
+    "title": "Rahul sent you a voice note",
+    "url": "https://workflowstacks.com/t/FLUO01?src=voice"
+  },
+  {
+    "design": "wave",
+    "code": "FLUO01",
+    "title": "This isn't a pattern. It's my voice.",
+    "url": "https://workflowstacks.com/t/FLUO01?src=wave"
+  },
+  {
+    "design": "bubble",
+    "code": "FLUO01",
+    "title": "Psst… got 38 seconds?",
+    "url": "https://workflowstacks.com/t/FLUO01?src=bubble"
+  },
+  {
+    "design": "proof",
+    "code": "AST01",
+    "title": "Proof approved. Now press play.",
+    "url": "https://workflowstacks.com/t/AST01?src=proof"
+  },
+  {
+    "design": "caution",
+    "code": "AST01",
+    "title": "Caution: this print talks",
+    "url": "https://workflowstacks.com/t/AST01?src=caution"
+  }
+]

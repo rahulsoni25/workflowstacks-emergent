@@ -8,9 +8,8 @@ Two print-ready cards whose QR opens a Talking Code player
 | Rahul Soni, FluoDigital | `FLUO01` | `https://workflowstacks.com/t/FLUO01?src=card` | Digital Twin film from `/ai-avatar` (0:38) | Save contact, WhatsApp, Website, LinkedIn, details form |
 | AST Digital Print Center | `AST01` | `https://workflowstacks.com/t/AST01?src=card` | AST's 9:16 film (0:30) | Visit astuae.com |
 
-`AST01` is live on production today. `FLUO01` is a built-in card in
-`lib/talk.js` and plays only once that code is deployed (or once a code
-`FLUO01` is created in the admin page). Don't print `FLUO01` before then.
+Both codes are live on production (`FLUO01`, a built-in card in
+`lib/talk.js`, since the 2026-12-07 release).
 
 ## Files
 
@@ -59,3 +58,50 @@ node scripts/print-cards.mjs
 
 Needs Playwright with Chromium (preinstalled in Claude Code cloud sessions;
 there, run with `NODE_PATH=$(npm root -g)`).
+
+## Designer QR codes (`qr/`)
+
+Six standalone QR designs (90 × 112.5 mm, also 2160 × 2700 PNG for social),
+each built on what the product does: printed paper that plays a video.
+
+| Design | Code | Line | QR opens |
+| --- | --- | --- | --- |
+| `mute` | `FLUO01` | "This card is on mute. Scan to unmute." A paused player, 0:00 / 0:38 | `…/t/FLUO01?src=mute` |
+| `voice` | `FLUO01` | "1 new voice note … Your camera is the play button." | `…/t/FLUO01?src=voice` |
+| `wave` | `FLUO01` | "This isn't a pattern. It's my voice." The QR is drawn as sound bars | `…/t/FLUO01?src=wave` |
+| `bubble` | `FLUO01` | "Psst… Got 38 seconds? Scan me. I'll do the talking." | `…/t/FLUO01?src=bubble` |
+| `proof` | `AST01` | "Proof approved. Now press play." A press proof: CMY off-register QR, crop and registration marks, colour bar, APPROVED stamp | `…/t/AST01?src=proof` |
+| `caution` | `AST01` | "CAUTION: THIS PRINT TALKS. Exposure time: 30 seconds." | `…/t/AST01?src=caution` |
+
+Each design has its own `?src=`, so the report's sources list shows which
+design gets scanned most. Full links: `qr/links.json`.
+
+What's real in them: durations are the films' own (38.35 s and 30.25 s);
+the voice-note waveform is the twin film's audio level, one bar per 1/38 of
+the film (`src/fluo01-wave.json`); the photo is the frame at 12 s of
+`digital-twin-film.mp4` (`src/fluo01-talking.jpg`). The twin designs say
+"AI twin", as the card does.
+
+Files: `<design>.png`, `qr-designs.pdf` (one vector page per design, RGB,
+fonts embedded, no bleed yet), `qr-designs-preview.png`.
+
+### Scan check
+
+`scripts/qr-check.py` decodes every design with two independent readers
+(zxing-cpp, and OpenCV's WeChat reader) at full size, 1080, 540, 360 and
+270 px wide, blurred, as a quality-30 JPEG, tilted, rotated 15° and in dim
+light. A read counts only if it returns the exact link. On 2026-12-07 all six
+passed every check with both readers, and every page of the PDF decoded at
+300 dpi.
+
+Limits: in a harder sweep (4 tilt strengths × 3 sizes, stronger than the
+check), the WeChat reader missed `mute` 3 of 12, `wave` 2, `caution` 2 and
+`proof` 1; `voice` and `bubble` 0. ZXing read all 72. A plain black-and-white
+QR of the card link passed all 12. The check simulates a camera; it is not
+one. Scan a printed proof with an iPhone and an Android phone before a run.
+
+```bash
+node scripts/qr-designs.mjs
+pip install zxing-cpp opencv-contrib-python-headless pillow numpy
+python3 scripts/qr-check.py
+```
