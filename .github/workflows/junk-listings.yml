@@ -1,0 +1,71 @@
+name: Junk listings (dry run / apply reviewed list)
+
+# Lists published catalog listings that are junk (a pasted web page or
+# playlist as the description, a one-letter name, or a still-published tool
+# that already carries a hidden_reason) and unpublishes ONLY the entries of a
+# report the owner has reviewed. Never deletes anything. Rules are in
+# lib/junk-listing.mjs; usage and the undo commands in scripts/junk-listings.mjs.
+#
+# Manual only. Works in this runner directly against Mongo and never calls
+# the site (docs/COSTS.md rule 6).
+#
+#   Dry run: leave apply_file blank. Writes nothing; the report is uploaded
+#            as the run's "junk-listings-report" artifact.
+#   Apply:   commit the reviewed report (delete the entries to keep), then
+#            run with apply_file set to its path in the repo.
+on:
+  workflow_dispatch:
+    inputs:
+      apply_file:
+        description: 'Reviewed report to apply, e.g. reports/junk-listings/2026-12-07-dry-run.json. Blank = dry run (writes nothing).'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: junk-listings
+  cancel-in-progress: false
+
+jobs:
+  junk-listings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+
+      - name: Dry run (writes nothing)
+        if: ${{ github.event.inputs.apply_file == '' }}
+        env:
+          MONGO_URL: ${{ secrets.MONGO_URL }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          node scripts/junk-listings.mjs --check-github --out=junk-listings-report.json | tee /tmp/junk.log
+          { echo '### Junk listings: dry run'; echo '```'; cat /tmp/junk.log; echo '```'; } >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload report
+        if: ${{ github.event.inputs.apply_file == '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: junk-listings-report
+          path: junk-listings-report.json
+
+      - name: Apply reviewed report
+        if: ${{ github.event.inputs.apply_file != '' }}
+        env:
+          MONGO_URL: ${{ secrets.MONGO_URL }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          # Passed through env, never interpolated into the script.
+          APPLY_FILE: ${{ github.event.inputs.apply_file }}
+        run: |
+          set -o pipefail
+          test -f "$APPLY_FILE" || { echo "::error::$APPLY_FILE is not a file in this commit"; exit 1; }
+          node scripts/junk-listings.mjs --apply="$APPLY_FILE" | tee /tmp/apply.log
+          { echo '### Junk listings: applied'; echo '```json'; grep '"summary":true' /tmp/apply.log; echo '```'; } >> $GITHUB_STEP_SUMMARY

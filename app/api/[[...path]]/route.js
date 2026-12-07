@@ -1,6 +1,7 @@
 import { MongoClient } from 'mongodb';
 import { v4 as uuidv4 } from 'uuid';
-import { isSpamRepo, classifyContentType, TOOLS_ONLY } from '../../../lib/catalog-gates';
+import { isSpamRepo, classifyContentType, TOOLS_ONLY, isHiddenListing } from '../../../lib/catalog-gates';
+import { junkListingReasons, filterDiscoveryQueries } from '../../../lib/junk-listing.mjs';
 import { tokenize as tokenizeSearch } from '../../../lib/search-tokens';
 import { rateLimit } from '../../../lib/rate-limit';
 import { TEMPLATES, matchTemplate } from '../../../lib/templates';
@@ -322,6 +323,10 @@ async function scrapeGitHub(topicQueries, opts = {}) {
 
         // Trust gate: never list fork-farms or account-automation spam
         if (isSpamRepo(repo)) continue;
+        // Junk gate: a pasted web page / playlist as the repo description.
+        // Skipping here also keeps /ingest's refresh $set from rewriting an
+        // existing listing's description with it.
+        if (junkListingReasons(repo).length) continue;
 
         // Fetch README only when we have a token; otherwise fall back to description
         let readmePreview = repo.description || '';
@@ -825,9 +830,18 @@ export async function GET(request) {
     }
 
     
-    // Get all skills
-    // Smart search — logs query, falls back to GitHub auto-discovery when local
-    // results are thin, then silently ingests matches so the next search finds them.
+    // Search — logs the query and returns published catalog matches.
+    //
+    // This used to fall back to GitHub when fewer than 6 local results came
+    // back and upsert up to 8 repos as published:true on the spot. It is a
+    // public GET, and until 2026-09-03 the homepage called it 350 ms after each
+    // pause in typing, so it published repos for fragments like
+    // "performance Mar" and "meeting sc": 941 of the 2,515 published listings
+    // on 2026-12-07 were auto-discovered, including all 19 whose description
+    // ran past 1,000 characters. A request here cannot tell a finished query from a
+    // keystroke, so it no longer writes listings. The query log still feeds
+    // /auto-discover-from-searches, which drops unfinished queries and stores
+    // what it finds unpublished, behind the agent-rewrite quality gate.
     if (path === '/search') {
       const { searchParams } = new URL(request.url);
       const q = (searchParams.get('q') || '').trim();
@@ -859,101 +873,8 @@ export async function GET(request) {
         .limit(20)
         .toArray();
 
-      // 3. If we have plenty of local results, return immediately.
-      if (local.length >= 6) {
-        return Response.json({ skills: applyFallback(local), query: q, discovered: 0 });
-      }
-
-      // 4. Few or no local results → search GitHub directly (with auth token if set)
-      // and silently ingest the top matches so the next searcher finds them.
-      // Use GitHub's relevance-ranked search (no sort=stars — that surfaces
-      // mega awesome-lists instead of real tools). Tight: name OR description
-      // only (not readme), 20+ stars (real but niche tools surface), and we
-      // exclude awesome-* lists which are reference lists, not usable tools.
-      let discovered = 0;
-      let ghIngested = []; // track repos we just added, so we return them even if regex doesn't match
-      try {
-        const ghQuery = encodeURIComponent(q + ' in:name,description stars:>20 NOT awesome');
-        const ghRes = await fetch(`https://api.github.com/search/repositories?q=${ghQuery}&per_page=10`, {
-          headers: ghHeaders(),
-        });
-        if (ghRes.ok) {
-          const ghData = await ghRes.json();
-          const repos = (ghData.items || [])
-            // Defense in depth — exclude obvious curated lists by name.
-            .filter((r) => !/^awesome[-_]/i.test(r.name) && !/^free[-_]for[-_]dev/i.test(r.name) && !/^public[-_]apis$/i.test(r.name))
-            .slice(0, 8);
-          // Skip ones already in catalog
-          const existingUrls = new Set(local.map(s => s.github_url));
-          for (const repo of repos) {
-            if (existingUrls.has(repo.html_url)) continue;
-            if (isSpamRepo(repo)) continue;
-            const id = uuidv4();
-            const slug = await uniqueSlug(database, repo.name, repo.owner?.login);
-            const doc = {
-              id,
-              slug,
-              name: repo.name,
-              description: repo.description || '',
-              category: 'ai-agent', // default; reclassify cron will fix
-              content_type: classifyContentType(repo),
-              price: 0,
-              source_url: repo.html_url,
-              github_url: repo.html_url,
-              github_stars: repo.stargazers_count,
-              github_forks: repo.forks_count,
-              github_topics: repo.topics || [],
-              popularity_score: repo.stargazers_count + repo.forks_count * 5,
-              creator: repo.owner?.login,
-              creator_type: repo.owner?.type,
-              creator_avatar: repo.owner?.avatar_url,
-              is_premium: false,
-              readme_preview: repo.description || '',
-              language: repo.language,
-              last_updated: repo.pushed_at,
-              created_at: repo.created_at,
-              updated_at: new Date(),
-              added_at: new Date(),
-              published: true, // auto-discovered = user signaled intent
-              rewrite_status: 'pending', // daily cron will rewrite title/desc
-              auto_discovered: true,
-              discovered_for_query: q,
-              stars_refreshed_at: new Date(),
-            };
-            await database.collection('skills').updateOne(
-              { github_url: repo.html_url },
-              { $setOnInsert: doc },
-              { upsert: true }
-            );
-            ghIngested.push(repo.html_url);
-            discovered++;
-          }
-        }
-      } catch (e) {
-        // GitHub failure is silent — don't break the search UX
-      }
-
-      // 5. Return: the just-ingested GitHub matches (already relevance-ranked by
-      // GitHub) PLUS any existing local matches, deduped. Skipping the regex
-      // re-search means we trust GitHub's relevance ranking for query terms
-      // that aren't substrings of any name/description in our catalog yet.
-      let merged = local.slice();
-      const seen = new Set(local.map((s) => s.github_url));
-      if (ghIngested.length) {
-        const fresh = await database.collection('skills')
-          .find({ github_url: { $in: ghIngested } })
-          .toArray();
-        for (const s of fresh) {
-          if (!seen.has(s.github_url)) {
-            merged.push(s);
-            seen.add(s.github_url);
-          }
-        }
-      }
-      merged.sort((a, b) => (b.github_stars || 0) - (a.github_stars || 0));
-      merged = merged.slice(0, 20);
-
-      return Response.json({ skills: applyFallback(merged), query: q, discovered });
+      // `discovered` stays in the response for existing callers; it is always 0 now.
+      return Response.json({ skills: applyFallback(local), query: q, discovered: 0 });
     }
 
     // Admin — top recent search queries (last 7 days)
@@ -968,23 +889,40 @@ export async function GET(request) {
       return Response.json({ trends, count: trends.length });
     }
 
-    // Admin/cron — auto-discover catalog additions from trending search queries
+    // Admin/cron — auto-discover catalog additions from trending search queries.
+    //
+    // Two gates, both added after the 2026-11-23 audit (see lib/junk-listing.mjs):
+    //  1. Which queries: the log holds every pause in typing, so a query is
+    //     skipped when it looks unfinished, when a longer logged query starts
+    //     with it, or when it was searched fewer than `minSearches` times.
+    //  2. What gets listed: spam and junk repos are dropped, and the rest go
+    //     in unpublished with rewrite_status 'pending'. The daily
+    //     agent-rewrite step (refresh-content.yml) publishes a listing only
+    //     when its rewrite is judged 8/10 or better, the same gate /ingest uses.
     if (path === '/auto-discover-from-searches') {
       const { searchParams } = new URL(request.url);
       const limit = Math.min(20, parseInt(searchParams.get('limit') || '10', 10));
+      const minSearches = Math.max(1, parseInt(searchParams.get('minSearches') || '2', 10));
       const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-      // Top recent queries that had < 6 results in our catalog (still worth enriching)
-      const topQueries = await database.collection('search_queries').aggregate([
+      // Every distinct query in the window (capped), so the prefix check can
+      // see "performance marketing" when deciding about "performance mar".
+      const logged = await database.collection('search_queries').aggregate([
         { $match: { at: { $gte: sevenDaysAgo } } },
         { $group: { _id: '$q', count: { $sum: 1 } } },
         { $sort: { count: -1 } },
-        { $limit: limit },
+        { $limit: 5000 },
       ]).toArray();
+      const { kept, skipped } = filterDiscoveryQueries(
+        logged.map((t) => ({ q: t._id, count: t.count })),
+        { minCount: minSearches }
+      );
+      const topQueries = kept.slice(0, limit);
 
       let totalAdded = 0;
+      let rejectedRepos = 0;
       const results = [];
       for (const t of topQueries) {
-        const q = t._id;
+        const q = t.q;
         try {
           const ghQuery = encodeURIComponent(q + ' in:name,description stars:>50');
           const ghRes = await fetch(`https://api.github.com/search/repositories?q=${ghQuery}&sort=stars&order=desc&per_page=5`, { headers: ghHeaders() });
@@ -992,6 +930,9 @@ export async function GET(request) {
           const data = await ghRes.json();
           let added = 0;
           for (const repo of (data.items || [])) {
+            if (repo.archived || isSpamRepo(repo) || junkListingReasons(repo).length) { rejectedRepos++; continue; }
+            // Already listed: leave it alone (and don't burn a slug on it).
+            if (await database.collection('skills').findOne({ github_url: repo.html_url }, { projection: { _id: 1 } })) continue;
             const slug = await uniqueSlug(database, repo.name, repo.owner?.login);
             const doc = {
               id: uuidv4(),
@@ -999,6 +940,7 @@ export async function GET(request) {
               name: repo.name,
               description: repo.description || '',
               category: 'ai-agent',
+              content_type: classifyContentType(repo),
               price: 0,
               source_url: repo.html_url,
               github_url: repo.html_url,
@@ -1013,7 +955,7 @@ export async function GET(request) {
               created_at: repo.created_at,
               updated_at: new Date(),
               added_at: new Date(),
-              published: true,
+              published: false, // quality gate: agent-rewrite publishes at 8/10+
               rewrite_status: 'pending',
               auto_discovered: true,
               discovered_for_query: q,
@@ -1031,7 +973,16 @@ export async function GET(request) {
           await new Promise((r) => setTimeout(r, 400));
         } catch {}
       }
-      return Response.json({ success: true, totalAdded, queries: results.length, results });
+      const skippedByReason = {};
+      for (const s of skipped) skippedByReason[s.reason] = (skippedByReason[s.reason] || 0) + 1;
+      return Response.json({
+        success: true,
+        totalAdded, // inserted unpublished, pending the rewrite judge
+        queries: results.length,
+        results,
+        rejectedRepos,
+        skippedQueries: { total: skipped.length, byReason: skippedByReason, sample: skipped.slice(0, 20) },
+      });
     }
 
     if (path === '/skills') {
@@ -1211,7 +1162,7 @@ export async function GET(request) {
       const skill = await database.collection('skills').findOne({ slug: key })
         || await database.collection('skills').findOne({ id: key });
 
-      if (!skill) {
+      if (!skill || isHiddenListing(skill)) {
         return Response.json({ error: 'Skill not found' }, { status: 404 });
       }
 

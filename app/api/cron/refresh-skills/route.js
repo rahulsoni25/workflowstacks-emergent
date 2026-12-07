@@ -1,6 +1,7 @@
 import { MongoClient } from 'mongodb';
 import { v4 as uuidv4 } from 'uuid';
 import { isSpamRepo, classifyContentType } from '../../../../lib/catalog-gates';
+import { junkListingReasons } from '../../../../lib/junk-listing.mjs';
 
 // Next 14 caches every fetch() in a route handler by default ("auto cache"),
 // including the GitHub, Groq and Resend calls below. Each cache miss is a
@@ -61,6 +62,9 @@ async function scrapeGitHub(topicQueries, opts = {}) {
 
         // Trust gate: never list fork-farms or account-automation spam
         if (isSpamRepo(repo)) continue;
+        // Junk gate (lib/junk-listing.mjs): also keeps the refresh $set below
+        // from rewriting a listing's description with a pasted page.
+        if (junkListingReasons(repo).length) continue;
 
         let readmePreview = repo.description || '';
         if (fetchReadmes) {
@@ -236,7 +240,12 @@ export async function GET(request) {
             source_url: s.source_url,
             readme_preview: s.readme_preview,
             created_at: s.created_at,
-            added_at: new Date()
+            added_at: new Date(),
+            // Quality gate, same as /ingest: a missing `published` reads as
+            // published everywhere ({ $ne: false }), so new repos used to go
+            // live unreviewed. agent-rewrite publishes them at 8/10+.
+            published: false,
+            rewrite_status: 'pending'
           }
         },
         { upsert: true }

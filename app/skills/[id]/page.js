@@ -7,6 +7,7 @@ import { SITE_URL as BASE } from '@/lib/site-url'
 import { rawFetch } from '@/lib/raw-fetch'
 import { getSkillDirect, getRelatedSkillsDirect } from '@/lib/skills-data'
 import { passesSkillGate } from '@/lib/skill-gate'
+import { isHiddenListing } from '@/lib/catalog-gates'
 
 // Invalid skill IDs used to render the not-found UI with HTTP 200. The cause
 // was the root app/loading.js: a Suspense boundary above every page meant the
@@ -108,7 +109,9 @@ async function getSkill(id) {
   // its own Fluid Active CPU for every single regen — the CDN/?isr=1
   // staleness concern that hop used to guard against doesn't apply to a
   // direct DB read (no intermediate cached JSON to go stale).
-  return getSkillDirect(id).catch(() => null)
+  // A listing hidden on purpose (lib/catalog-gates.js) renders as a 404.
+  const skill = await getSkillDirect(id).catch(() => null)
+  return isHiddenListing(skill) ? null : skill
 }
 
 function ghHeaders() {
