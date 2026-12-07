@@ -6,7 +6,7 @@ Two print-ready cards whose QR opens a Talking Code player
 | Card | Code | QR opens | Plays | Buttons on the player |
 | --- | --- | --- | --- | --- |
 | Rahul Soni, FluoDigital | `FLUO01` | `https://workflowstacks.com/t/FLUO01?src=card` | Digital Twin film from `/ai-avatar` (0:38) | Save contact, WhatsApp, Website, LinkedIn, details form |
-| AST Digital Print Center | `AST01` | `https://workflowstacks.com/t/AST01?src=card` | AST's 9:16 film (0:30) | Visit astuae.com |
+| AST Digital Print Center | `AST01` | `https://workflowstacks.com/t/AST01?src=card` | AST's 9:16 film (0:30) | Save contact, WhatsApp, Website, Instagram, LinkedIn, details form |
 
 Both codes are live on production (`FLUO01`, a built-in card in
 `lib/talk.js`, since the 2026-12-07 release).
