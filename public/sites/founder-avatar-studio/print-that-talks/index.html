@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Print That Talks: QR Video for Menus, Packaging and Cards | Founder Avatar Studio</title>
+<meta name="description" content="QR video on things you already print: menus, packaging, gift cards, invitations, brochures, exhibition stands, certificates and greeting cards. From AED 199 a video.">
+<link rel="canonical" href="https://workflowstacks.com/ai-avatar/print-that-talks">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#14111C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23FF4A1C'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FluoDigital">
+<meta property="og:locale" content="en_AE">
+<meta property="og:title" content="Print That Talks: scan the print, a video plays">
+<meta property="og:description" content="QR video on menus, packaging, gift cards, invitations, brochures, exhibition stands, certificates and greeting cards. From AED 199 a video.">
+<meta property="og:url" content="https://workflowstacks.com/ai-avatar/print-that-talks">
+<meta property="og:image" content="https://workflowstacks.com/sites/founder-avatar-studio/use-cases/mavericks-ad-film.jpg">
+<meta property="og:image:alt" content="Sample video thumbnail: the Mavericks Foody House ad film">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Print That Talks: scan the print, a video plays">
+<meta name="twitter:description" content="QR video on menus, packaging, gift cards, invitations, brochures, exhibition stands, certificates and greeting cards. From AED 199 a video.">
+<meta name="twitter:image" content="https://workflowstacks.com/sites/founder-avatar-studio/use-cases/mavericks-ad-film.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
+<style>
+  /* Same tokens and components as /ai-avatar and /ai-avatar/use-cases
+     (docs/founder-avatar-studio-design-system.md), plus the printed-piece
+     mock-ups that carry each product's real, scannable sample QR code. */
+  :root{
+    color-scheme: dark;
+    --ground:#14111C; --surface:#1E1927; --surface2:#271F33;
+    --line:rgba(244,238,230,.13); --line-strong:rgba(244,238,230,.26);
+    --text:#F4EEE6; --muted:#A99DB4; --dim:#8B8296;
+    --tally:#FF4A1C; --amber:#F2A65A; --mint:#7FD1B9;
+    --maxw:1180px; --bar-h:69px; --t:160ms;
+    /* breakpoints: sm 560 · md 720 · lg 900 · xl 1100 */
+    --fd:"Instrument Serif",Georgia,serif;
+    --fb:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --fm:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  section.light{
+    --ground:#F4EEE6; --surface:#FFFFFF; --surface2:#EAE3D9;
+    --line:rgba(20,17,28,.12); --line-strong:rgba(20,17,28,.5);
+    --text:#14111C; --muted:#4E4760; --dim:#6B6479; --amber:#8F4E0C;
+    background:var(--ground); color:var(--text);
+  }
+  html{scroll-padding-top:calc(var(--bar-h) + 12px + env(safe-area-inset-top,0px))}
+  @media(prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+  body{margin:0; background:var(--ground); color:var(--text); font-family:var(--fb); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+  .wrap{width:100%; max-width:var(--maxw); margin:0 auto;
+    padding-left:max(clamp(20px,3.5vw,36px), env(safe-area-inset-left,0px)); padding-right:max(clamp(20px,3.5vw,36px), env(safe-area-inset-right,0px))}
+  h1,h2,h3,h4{text-wrap:balance; margin:0}
+  figure{margin:0}
+  p,li,figcaption{text-wrap:pretty}
+  .skip{position:absolute; left:16px; top:-100px; z-index:60; background:var(--text); color:var(--ground); font-weight:600; padding:10px 14px; border-radius:2px; text-decoration:none}
+  .skip:focus{top:12px}
+  a{color:inherit}
+  .eyebrow{font-family:var(--fm); font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin:0; text-wrap:balance}
+  .em{font-style:italic; color:var(--amber)}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:3px}
+
+  /* header */
+  header.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:50; background:rgba(20,17,28,.86); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex; align-items:center; gap:16px; justify-content:space-between; padding-block:12px}
+  .mark{display:flex; align-items:center; gap:10px; font-weight:600; letter-spacing:-.01em; font-size:16px; text-decoration:none; min-height:44px}
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--tally); box-shadow:0 0 0 4px rgba(255,74,28,.18)}
+  .bar nav{align-items:center; gap:20px; font-size:14px; color:var(--muted)}
+  .bar nav a{display:inline-block; padding:11px 0; text-decoration:none; border-bottom:1px solid transparent; transition:color var(--t) ease}
+  .bar nav a:hover{color:var(--text)}
+  .hide-sm{display:none}
+  @media(min-width:960px){ .hide-sm{display:flex} }
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:var(--fb); font-weight:600; font-size:15px; line-height:1;
+    padding:13px 20px; min-height:44px; border-radius:2px; border:1px solid transparent; cursor:pointer; text-decoration:none;
+    transition:transform var(--t) ease, background-color var(--t) ease, border-color var(--t) ease}
+  .btn-primary{background:var(--tally); color:#170B06; border-color:var(--tally)}
+  .btn-ghost{background:transparent; color:var(--text); border-color:var(--line-strong)}
+  @media(hover:hover){ .btn-primary:hover{transform:translateY(-1px); background:#FF5F35} .btn-ghost:hover{border-color:var(--text)} }
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn-sm{padding:10px 15px; font-size:14px}
+  .btn,.bar nav a,.contact a,summary{touch-action:manipulation}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+
+  /* hero */
+  .hero{padding-block:clamp(28px,5vw,56px) clamp(44px,6vw,84px); border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid; gap:44px; grid-template-columns:1fr; align-items:center}
+  @media(min-width:900px){ .hero-grid{grid-template-columns:1.15fr .85fr} }
+  .crumbs{font-family:var(--fm); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin-bottom:26px}
+  .crumbs a{display:inline-block; padding:13px 0; margin:-13px 0; text-decoration:none; color:var(--muted); transition:color var(--t) ease}
+  .crumbs a:hover{color:var(--text)}
+  .crumbs span[aria-hidden]{margin:0 8px}
+  h1.hook{font-family:var(--fd); font-weight:400; font-size:clamp(48px,7.6vw,84px); line-height:1.0; letter-spacing:-.015em; margin-top:18px}
+  .h1-kw{display:block; font-family:var(--fb); font-weight:500; font-size:clamp(15px,1.6vw,18px); line-height:1.45; letter-spacing:0; color:var(--amber); margin-top:16px; max-width:36em}
+  .sub{color:var(--muted); font-size:clamp(17px,2vw,20px); max-width:34em; margin-top:20px}
+  .hero-stage{display:grid; justify-items:center; gap:16px}
+  .hero-stage .hint{font-family:var(--fm); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); text-align:center; max-width:30ch}
+
+  /* generic sections */
+  section{padding-block:clamp(52px,7vw,88px); border-bottom:1px solid var(--line)}
+  .lede{font-family:var(--fd); font-weight:400; font-size:clamp(30px,4.2vw,48px); line-height:1.08; letter-spacing:-.01em; margin-top:14px}
+  .said{color:var(--muted); max-width:60ch; margin-top:18px}
+  section.last{border-bottom:0}
+
+  .steps{display:grid; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:34px; grid-template-columns:1fr; counter-reset:step}
+  @media(min-width:900px){ .steps{grid-template-columns:repeat(3,1fr)} }
+  .step{background:var(--ground); padding:26px 22px}
+  .step .n{font-family:var(--fd); font-size:40px; line-height:1; color:var(--amber)}
+  .step h3{font-size:18px; font-weight:600; margin-top:12px}
+  .step p{color:var(--muted); font-size:15px; margin:8px 0 0}
+  .note{margin-top:22px; color:var(--text); font-weight:500; max-width:60ch}
+  .note b{color:var(--amber); font-weight:600}
+
+  /* products */
+  .prods{display:grid; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:40px; grid-template-columns:1fr}
+  @media(min-width:640px){ .prods{grid-template-columns:repeat(2,1fr)} }
+  @media(min-width:1100px){ .prods{grid-template-columns:repeat(4,1fr)} }
+  .prod{background:var(--ground); display:flex; flex-direction:column; scroll-margin-top:calc(var(--bar-h) + 12px)}
+  .desk{height:310px; display:grid; place-items:center; padding:14px; overflow:hidden; border-bottom:1px solid var(--line);
+    background:radial-gradient(120% 90% at 50% 0%, #2B2338 0%, #1E1927 55%, #17131F 100%)}
+  .prod .copy{padding:22px 20px 24px; display:flex; flex-direction:column; gap:8px; flex:1}
+  .p-n{font-family:var(--fd); font-size:30px; line-height:1; color:var(--amber)}
+  .prod h3{font-size:19px; font-weight:600; letter-spacing:-.01em; margin-top:4px}
+  .who{font-family:var(--fm); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim)}
+  .does{color:var(--muted); font-size:15px; margin:0}
+  .sample-of{font-size:13.5px; color:var(--dim); margin:4px 0 0}
+  .sample-of b{color:var(--muted); font-weight:500}
+  .prod .btn{margin-top:auto; align-self:flex-start}
+  .prod .go{padding-top:10px}
+
+  /* printed-piece mock-ups. Decorative text is aria-hidden; the QR image carries the alt text.
+     Every QR sits on its own white quiet zone (inside the SVG) so it scans off a screen. */
+  .piece{--paper:#FBF8F3; --ink:#14111C; --acc:#A3162B; position:relative; background:var(--paper); color:var(--ink);
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:7px; padding:16px 14px 14px;
+    box-shadow:0 22px 44px rgba(0,0,0,.5), 0 2px 0 rgba(0,0,0,.25); font-family:var(--fb)}
+  .piece .brand{font-family:var(--fm); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--acc)}
+  .piece .head{font-family:var(--fd); font-size:23px; line-height:1.05; max-width:9em}
+  .piece .cue{font-size:11px; font-weight:600; letter-spacing:.02em; line-height:1.3; max-width:16em}
+  .piece .qr{display:block; width:116px; height:116px; image-rendering:pixelated; border-radius:2px}
+  /* table tent card */
+  .tent{width:184px; border-top:12px solid var(--acc); transform:rotate(-2deg)}
+  .tent::before{content:""; position:absolute; left:0; right:0; top:-12px; height:4px; background:rgba(0,0,0,.25)}
+  /* product box, kraft */
+  .box{--paper:#E8D6B8; --ink:#3A2A17; --acc:#7A4A1E; width:214px; aspect-ratio:1; justify-content:center; border-radius:3px;
+    background:linear-gradient(180deg, rgba(0,0,0,.06) 0 14px, transparent 14px), var(--paper)}
+  .box::before,.box::after{content:""; position:absolute; top:14px; bottom:0; width:0; border-left:1px dashed rgba(58,42,23,.35)}
+  .box::before{left:12px} .box::after{right:12px}
+  .box .qr{width:108px; height:108px}
+  /* gift tag, dark with gold */
+  .tag{--paper:#1C2340; --ink:#F3E6C4; --acc:#E2C27A; width:180px; border-radius:4px 4px 14px 14px; padding-top:26px}
+  .tag::before{content:""; position:absolute; top:9px; left:50%; width:12px; height:12px; margin-left:-6px; border-radius:50%; background:#1E1927; box-shadow:inset 0 0 0 2px var(--acc)}
+  .tag::after{content:""; position:absolute; top:0; bottom:0; left:18px; width:8px; background:linear-gradient(180deg,#A3162B,#7E1121)}
+  .tag .head{font-style:italic}
+  /* invitation */
+  .invite{--paper:#FFFDF8; --acc:#9A7B3E; width:188px; outline:1px solid var(--acc); outline-offset:-8px; padding:22px 18px 18px}
+  .invite .head{font-style:italic; font-size:26px}
+  /* property flyer */
+  .flyer{--acc:#0F5257; width:196px; padding:0 0 14px; overflow:hidden}
+  .flyer .band{align-self:stretch; background:var(--acc); color:#F4EEE6; padding:14px 12px 12px}
+  .flyer .band .brand{color:#BFE3DF}
+  .flyer .band .head{margin:4px auto 0}
+  /* exhibition roll-up banner */
+  .banner{--acc:#FF4A1C; width:140px; height:262px; justify-content:space-between; padding:0 10px 12px; border-top:16px solid var(--acc)}
+  .banner::after{content:""; position:absolute; bottom:-8px; left:-10px; right:-10px; height:8px; background:#3A3344; border-radius:2px}
+  .banner .head{font-size:21px; margin-top:12px}
+  .banner .qr{width:110px; height:110px}
+  /* certificate, landscape */
+  .cert{--paper:#FFFCF4; --acc:#1F3A6E; width:228px; flex-direction:row; text-align:left; align-items:center; gap:10px; padding:18px 14px;
+    outline:3px double var(--acc); outline-offset:-7px}
+  .cert .txt{display:flex; flex-direction:column; gap:6px}
+  .cert .head{font-size:19px}
+  .cert .brand{font-size:10.5px; letter-spacing:.1em}
+  .cert .seal{width:30px; height:30px; border-radius:50%; background:radial-gradient(circle,#E2C27A 0 45%,#B8913A 46% 100%)}
+  .cert .qr{width:100px; height:100px; flex:none}
+  /* seasonal greeting card, folded */
+  .card{--paper:#14532D; --ink:#F8F1DC; --acc:#E7C873; width:190px; padding:20px 14px 16px; box-shadow:-10px 0 0 -4px #0E3B20, 0 22px 44px rgba(0,0,0,.5)}
+  .card .head{font-style:italic; color:var(--acc)}
+
+  /* why it sells */
+  .facts{display:grid; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:34px; grid-template-columns:1fr}
+  @media(min-width:640px){ .facts{grid-template-columns:repeat(2,1fr)} }
+  @media(min-width:1100px){ .facts{grid-template-columns:repeat(4,1fr)} }
+  .fact{background:var(--ground); padding:26px 22px}
+  .fact h3{font-family:var(--fd); font-weight:400; font-size:clamp(26px,2.6vw,32px); line-height:1.05; color:var(--amber)}
+  .fact p{color:var(--muted); font-size:15px; margin:10px 0 0}
+
+  /* prices */
+  .plans{display:grid; gap:16px; grid-template-columns:1fr; margin-top:30px}
+  @media(min-width:640px){ .plans{grid-template-columns:repeat(2,1fr)} }
+  @media(min-width:1100px){ .plans{grid-template-columns:repeat(4,1fr)} }
+  .plan{background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:26px 22px; display:flex; flex-direction:column; gap:14px}
+  .plan .name{font-family:var(--fm); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--amber)}
+  .plan .price{font-family:var(--fd); font-size:44px; line-height:1; letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+  .plan .unit{font-size:14px; color:var(--muted)}
+  .plan ul{list-style:none; margin:0; padding:0; display:grid; gap:9px}
+  .plan li{color:var(--muted); font-size:15px; padding-left:18px; position:relative}
+  .plan li::before{content:"—"; position:absolute; left:0; color:var(--dim)}
+  .plan li b{color:var(--text); font-weight:600}
+  .addons{margin-top:34px; border-top:1px solid var(--line-strong)}
+  .addons h3{font-family:var(--fm); font-weight:400; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); margin:18px 0 4px}
+  .addon{display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--line)}
+  .addon span:first-child{font-weight:500}
+  .addon span:last-child{color:var(--muted); text-align:right; font-variant-numeric:tabular-nums}
+  .fineprint{color:var(--dim); font-size:13.5px; margin-top:22px; max-width:72ch}
+  .fineprint a{color:var(--text)}
+
+  /* for agencies */
+  .formats{display:grid; gap:20px; grid-template-columns:1fr; margin-top:30px}
+  @media(min-width:720px){ .formats{grid-template-columns:repeat(3,1fr)} }
+  .formats div{border-top:2px solid var(--line-strong); padding-top:14px}
+  .formats div:first-child{border-top-color:var(--tally)}
+  .formats h3{font-size:16px; font-weight:600}
+  .formats p{color:var(--muted); font-size:15px; margin:6px 0 0}
+
+  /* FAQ */
+  .faq{margin-top:26px; max-width:820px; border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line)}
+  details summary{cursor:pointer; font-weight:600; font-size:17px; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 0; min-height:44px; transition:color var(--t) ease}
+  details summary:hover{color:var(--amber)}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+" / ""; color:var(--amber); font-family:var(--fm)}
+  details[open] summary::after{content:"–" / ""}
+  details p{color:var(--muted); font-size:15.5px; margin:0 0 18px; max-width:66ch}
+  details p a{color:var(--text)}
+
+  .close-grid{display:grid; gap:34px; grid-template-columns:1fr; align-items:start}
+  @media(min-width:900px){ .close-grid{grid-template-columns:1fr 1fr} }
+  .contact{display:grid; gap:14px; margin-top:26px}
+  .contact > div{border-top:1px solid var(--line); padding-top:14px}
+  .contact .k{font-family:var(--fm); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+  .contact .v{font-size:17px; margin-top:4px; user-select:all}
+  .contact a.v{display:inline-block; text-decoration:none; padding:9px 0; margin:-5px 0; min-height:44px; transition:color var(--t) ease}
+  .contact a.v:hover{color:var(--amber)}
+  @media(max-width:719px){ .step p,.fact p,.does,.formats p,.plan li{font-size:16px} }
+  @media(prefers-reduced-motion:reduce){ .btn:hover,.btn:active{transform:none} }
+  footer{border-top:1px solid var(--line); padding-block:30px; color:var(--dim); font-size:13.5px}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center}
+  footer a{color:var(--muted); text-decoration:none; display:inline-block; padding:12px 0; margin:-12px 0}
+  footer a:hover{color:var(--text)}
+  /* phones can't scan their own screen: say "tap" there, "scan" where there is a mouse */
+  .on-touch{display:none}
+  @media(hover:none) and (pointer:coarse){ .on-touch{display:inline} .on-mouse{display:none} }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://workflowstacks.com/#website","name":"WorkflowStacks","url":"https://workflowstacks.com"},{"@type":"Organization","@id":"https://workflowstacks.com/ai-avatar#organization","name":"FluoDigital","url":"https://workflowstacks.com/ai-avatar"},{"@type":"WebPage","@id":"https://workflowstacks.com/ai-avatar/print-that-talks#webpage","url":"https://workflowstacks.com/ai-avatar/print-that-talks","name":"Print That Talks: QR Video for Menus, Packaging and Cards | Founder Avatar Studio","description":"QR video on things you already print: menus, packaging, gift cards, invitations, brochures, exhibition stands, certificates and greeting cards. From AED 199 a video.","inLanguage":"en","isPartOf":{"@id":"https://workflowstacks.com/#website"},"publisher":{"@id":"https://workflowstacks.com/ai-avatar#organization"},"breadcrumb":{"@id":"https://workflowstacks.com/ai-avatar/print-that-talks#breadcrumb"},"mainEntity":{"@id":"https://workflowstacks.com/ai-avatar/print-that-talks#service"}},{"@type":"BreadcrumbList","@id":"https://workflowstacks.com/ai-avatar/print-that-talks#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkflowStacks","item":"https://workflowstacks.com"},{"@type":"ListItem","position":2,"name":"AI Avatar Studio","item":"https://workflowstacks.com/ai-avatar"},{"@type":"ListItem","position":3,"name":"Print That Talks","item":"https://workflowstacks.com/ai-avatar/print-that-talks"}]},{"@type":"Service","@id":"https://workflowstacks.com/ai-avatar/print-that-talks#service","name":"Print That Talks","serviceType":"QR code video for printed materials","description":"A QR code on a printed piece opens a hosted video page: talking menus, talking packaging, CEO greeting gifts, video invitations, property brochures, exhibition kits, talking certificates and seasonal greeting cards.","provider":{"@id":"https://workflowstacks.com/ai-avatar#organization"},"areaServed":"AE","hasOfferCatalog":{"@type":"OfferCatalog","name":"Print That Talks prices","itemListElement":[{"@type":"Offer","name":"Link","description":"Your existing video behind a branded QR code, with a video page, scan report and 12 months hosting.","price":"199","priceCurrency":"AED"},{"@type":"Offer","name":"Studio","description":"A custom edit up to 30 seconds from your photos or clips, plus everything in Link.","price":"799","priceCurrency":"AED"},{"@type":"Offer","name":"Twin Starter","description":"Your AI digital twin plus 2 videos, plus everything in Link.","price":"2999","priceCurrency":"AED"},{"@type":"Offer","name":"Extra twin video","description":"Each additional video once your digital twin exists.","price":"899","priceCurrency":"AED"}]}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/ai-avatar"><span class="dot" aria-hidden="true"></span> FluoDigital</a>
+    <nav class="hide-sm" aria-label="Print That Talks">
+      <a href="#products">Products</a>
+      <a href="#prices">Prices</a>
+      <a href="#partners">For agencies</a>
+      <a href="/ai-avatar">AI Avatar Studio</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#close" data-cta="header">Ask us</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/ai-avatar">AI Avatar Studio</a><span aria-hidden="true">/</span><span aria-current="page">Print That Talks</span></nav>
+        <p class="eyebrow">Print That Talks · QR video</p>
+        <h1 class="hook">Print that <span class="em">talks</span>.<span class="h1-kw">QR video for menus, packaging, gifts, invitations, brochures, exhibition stands, certificates and greeting cards, from AED 199 a video.</span></h1>
+        <p class="sub">Put a QR code on something you already print. Scan it and a video plays: your chef, your founder, your CEO, or your own AI digital twin. <span class="on-mouse">Every code on this page works, so scan one with your phone camera.</span><span class="on-touch">Every product below has a sample you can play.</span></p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#products" data-cta="hero_products">See the 8 products</a>
+          <a class="btn btn-ghost" href="#prices" data-cta="hero_prices">Prices</a>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <a href="/t/menu" data-cta="hero_sample" aria-label="Play the Talking Menus sample">
+          <figure class="piece tent" style="width:230px">
+            <span class="brand" aria-hidden="true">Your café · Table 4</span>
+            <span class="head" aria-hidden="true">Meet the chef</span>
+            <img class="qr" src="/sites/founder-avatar-studio/print-that-talks/qr/menu.svg" alt="QR code: scan to play the Talking Menus sample" width="150" height="150" style="width:150px;height:150px">
+            <span class="cue" aria-hidden="true">Scan to see today's signature dish</span>
+          </figure>
+        </a>
+        <p class="hint"><span class="on-mouse">Scan with your phone camera</span><span class="on-touch">Tap the card to play the sample</span></p>
+      </div>
+    </div>
+  </div>
+
+  <section id="how" class="light">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 class="lede">Print it once. Scan it. A video plays.</h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h3>Print the code</h3><p>The QR code goes on the piece you already print: a menu, a box, a gift card, a banner. One code can go on every copy of a print run.</p></div>
+        <div class="step"><div class="n">02</div><h3>They scan</h3><p>Your customer points a phone camera at it. Most phones open the link straight from the camera, so there is no app to install.</p></div>
+        <div class="step"><div class="n">03</div><h3>Your video plays</h3><p>A short page opens with your video on it, in English, or in Arabic too if you add an Arabic version.</p></div>
+      </div>
+      <p class="note"><b>Change the video whenever you like.</b> The code stays the same, so a new offer or a new season does not need a reprint.</p>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap">
+      <p class="eyebrow">The products</p>
+      <h2 class="lede">Eight things you already print, now with a video behind them.</h2>
+      <p class="said">Each card below shows the printed piece with its real sample code. The samples play films FluoDigital has made for clients and for itself, shown the way they would play behind that product. Your order plays your own video.</p>
+      <div class="prods">
+
+        <article class="prod" id="talking-menus">
+          <div class="desk">
+            <figure class="piece tent">
+              <span class="brand" aria-hidden="true">Your café · Table 4</span>
+              <span class="head" aria-hidden="true">Meet the chef</span>
+              <img class="qr" src="/sites/founder-avatar-studio/print-that-talks/qr/menu.svg" alt="QR code: scan to play the Talking Menus sample" width="116" height="116" loading="lazy">
+              <span class="cue" aria-hidden="true">Scan to see today's signature dish</span>
+            </figure>
+          </div>
+          <div class="copy">
+            <span class="p-n">01</span>
+            <h3>Talking Menus</h3>
+            <span class="who">Restaurants and cafés</span>
+            <p class="does">A QR code on the table card or menu plays the chef on the signature dishes.</p>
+            <p class="sample-of">Sample plays: <b>Mavericks Foody House ad film · 0:41</b></p>
+            <div class="go"><a class="btn btn-ghost btn-sm" href="/t/menu" data-cta="sample_menu">Watch the sample</a></div>
+          </div>
+        </article>
+
+        <article class="prod" id="talking-packaging">
+          <div class="desk">
+            <figure class="piece box">
+              <span class="brand" aria-hidden="true">Thank you for your order</span>
+              <img class="qr" src="/sites/founder-avatar-studio/print-that-talks/qr/packaging.svg" alt="QR code: scan to play the Talking Packaging sample" width="108" height="108" loading="lazy">
+              <span class="cue" aria-hidden="true">Scan for a note from our founder</span>
+            </figure>
+          </div>
+          <div class="copy">
+            <span class="p-n">02</span>
+            <h3>Talking Packaging</h3>
+            <span class="who">Retail and e-commerce brands</span>
+            <p class="does">A QR code on the box plays the founder thanking the buyer, plus how to use the product.</p>
+            <p class="sample-of">Sample plays: <b>Bougie Bloom gift-box film · 0:12</b></p>
+            <div class="go"><a class="btn btn-ghost btn-sm" href="/t/packaging" data-cta="sample_packaging">Watch the sample</a></div>
+          </div>
+        </article>
+
+        <article class="prod" id="ceo-greeting-gifts">
+          <div class="desk">
+            <figure class="piece tag">
+              <span class="brand" aria-hidden="true">With warm wishes</span>
+              <span class="head" aria-hidden="true">A message from our CEO</span>
+              <img class="qr" src="/sites/founder-avatar-studio/print-that-talks/qr/ceo-gift.svg" alt="QR code: scan to play the CEO Greeting Gifts sample" width="116" height="116" loading="lazy">
+              <span class="cue" aria-hidden="true">Scan to watch</span>
+            </figure>
+          </div>
+          <div class="copy">
+            <span class="p-n">03</span>
+            <h3>CEO Greeting Gifts</h3>
+            <span class="who">Corporate clients · Ramadan, Eid, year-end</span>
+            <p class="does">The gift card plays the CEO's greeting video. That CEO can then get a digital twin of their own.</p>
+            <p class="sample-of">Sample plays: <b>The Digital Empire, a presenter and his AI clone · 0:38</b></p>
+            <div class="go"><a class="btn btn-ghost btn-sm" href="/t/ceo-gift" data-cta="sample_ceo_gift">Watch the sample</a></div>
+          </div>
+        </article>
+
+        <article class="prod" id="video-invitations">
+          <div class="desk">
+            <figure class="piece invite">
+              <span class="brand" aria-hidden="true">Together with their families</span>
+              <span class="head" aria-hidden="true">You're invited</span>
+              <img class="qr" src="/sites/founder-avatar-studio/print-that-talks/qr/invitation.svg" alt="QR code: scan to play the Video Invitations sample" width="116" height="116" loading="lazy">
+              <span class="cue" aria-hidden="true">Scan to watch your invitation</span>
+            </figure>
+          </div>
+          <div class="copy">
+            <span class="p-n">04</span>
+            <h3>Video Invitations</h3>
+            <span class="who">Weddings, launches, corporate events</span>
+            <p class="does">The printed invite opens the hosts' personal video invitation.</p>
+            <p class="sample-of">Sample plays: <b>A personal greeting made with an AI twin · 0:18</b></p>
+            <div class="go"><a class="btn btn-ghost btn-sm" href="/t/invitation" data-cta="sample_invitation">Watch the sample</a></div>
+          </div>
+        </article>
+
+        <article class="prod" id="property-brochures">
+          <div class="desk">
+            <figure class="piece flyer">
+              <div class="band" aria-hidden="true"><span class="brand">Now selling</span><span class="head">Your next home</span></div>
+              <img class="qr" src="/sites/founder-avatar-studio/print-that-talks/qr/property.svg" alt="QR code: scan to play the Property Brochures sample" width="116" height="116" loading="lazy">
+              <span class="cue" aria-hidden="true">Scan for the agent's walkthrough</span>
+            </figure>
+          </div>
+          <div class="copy">
+            <span class="p-n">05</span>
+            <h3>Property Brochures</h3>
+            <span class="who">Real estate brokers and developers</span>
+            <p class="does">A QR code on the flyer plays a property walkthrough or the agent's pitch.</p>
+            <p class="sample-of">Sample plays: <b>A founder's one-minute pitch, presented by his twin · 0:56</b></p>
+            <div class="go"><a class="btn btn-ghost btn-sm" href="/t/property" data-cta="sample_property">Watch the sample</a></div>
+          </div>
+        </article>
+
+        <article class="prod" id="exhibition-kits">
+          <div class="desk">
+            <figure class="piece banner">
+              <span class="head" aria-hidden="true">Visit our stand</span>
+              <img class="qr" src="/sites/founder-avatar-studio/print-that-talks/qr/exhibition.svg" alt="QR code: scan to play the Exhibition Kits sample" width="110" height="110" loading="lazy">
+              <span class="cue" aria-hidden="true">Busy? Scan for our pitch</span>
+            </figure>
+          </div>
+          <div class="copy">
+            <span class="p-n">06</span>
+            <h3>Exhibition Kits</h3>
+            <span class="who">Exhibitors at Dubai trade shows and expos</span>
+            <p class="does">Banners, standees and badges play the exhibitor's pitch, so the stand keeps selling when staff are busy.</p>
+            <p class="sample-of">Sample plays: <b>Al Meeraj workshop tour, presented by the founder's twin · 1:09</b></p>
+            <div class="go"><a class="btn btn-ghost btn-sm" href="/t/exhibition" data-cta="sample_exhibition">Watch the sample</a></div>
+          </div>
+        </article>
+
+        <article class="prod" id="talking-certificates">
+          <div class="desk">
+            <figure class="piece cert">
+              <div class="txt" aria-hidden="true">
+                <span class="brand">Certificate of achievement</span>
+                <span class="head">Well done</span>
+                <span class="seal"></span>
+                <span class="cue">Scan for a message from the principal</span>
+              </div>
+              <img class="qr" src="/sites/founder-avatar-studio/print-that-talks/qr/certificate.svg" alt="QR code: scan to play the Talking Certificates sample" width="100" height="100" loading="lazy">
+            </figure>
+          </div>
+          <div class="copy">
+            <span class="p-n">07</span>
+            <h3>Talking Certificates</h3>
+            <span class="who">Schools, academies, training companies</span>
+            <p class="does">A certificate or award plays a congratulations video from the founder or principal.</p>
+            <p class="sample-of">Sample plays: <b>A personal greeting made with an AI twin · 0:18</b></p>
+            <div class="go"><a class="btn btn-ghost btn-sm" href="/t/certificate" data-cta="sample_certificate">Watch the sample</a></div>
+          </div>
+        </article>
+
+        <article class="prod" id="seasonal-greeting-cards">
+          <div class="desk">
+            <figure class="piece card">
+              <span class="brand" aria-hidden="true">From all of us</span>
+              <span class="head" aria-hidden="true">Season's greetings</span>
+              <img class="qr" src="/sites/founder-avatar-studio/print-that-talks/qr/seasonal.svg" alt="QR code: scan to play the Seasonal Greeting Cards sample" width="116" height="116" loading="lazy">
+              <span class="cue" aria-hidden="true">Scan for our message to you</span>
+            </figure>
+          </div>
+          <div class="copy">
+            <span class="p-n">08</span>
+            <h3>Seasonal Greeting Cards</h3>
+            <span class="who">Every business client</span>
+            <p class="does">Eid, Diwali or New Year cards with a personal video from the sender.</p>
+            <p class="sample-of">Sample plays: <b>Bougie Bloom festive film · 0:12</b></p>
+            <div class="go"><a class="btn btn-ghost btn-sm" href="/t/seasonal" data-cta="sample_seasonal">Watch the sample</a></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="light">
+    <div class="wrap">
+      <p class="eyebrow">Why it works</p>
+      <h2 class="lede">Most print can't change, count or speak. This can.</h2>
+      <div class="facts">
+        <div class="fact"><h3>Same code, new video</h3><p>Swap the video for a new offer or a new season. Nothing is reprinted.</p></div>
+        <div class="fact"><h3>Scan reports</h3><p>See how many people scanned your card or menu. Most print can't show you that.</p></div>
+        <div class="fact"><h3>Two languages</h3><p>The same piece plays English or Arabic. With a digital twin, the Arabic version is lip-synced.</p></div>
+        <div class="fact"><h3>Per video, not per piece</h3><p>Print 500 greeting cards and pay for one video. The same code goes on every card.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices" class="light">
+    <div class="wrap">
+      <p class="eyebrow">Prices</p>
+      <h2 class="lede">Start with a video you have. Add your twin when you're ready.</h2>
+      <!-- Static markup, not injected by script, so crawlers read the same prices people see. -->
+      <div class="plans">
+        <div class="plan"><h3 class="name">Link</h3><div class="price">AED 199</div><div class="unit">per video · the video you already have</div><ul><li><b>Branded QR code</b> on your video</li><li>Video page and scan report</li><li>12 months hosting</li></ul><a class="btn btn-ghost" href="#close" data-cta="price_link">Start with Link</a></div>
+        <div class="plan"><h3 class="name">Studio</h3><div class="price">AED 799</div><div class="unit">per video · we edit it for you</div><ul><li><b>Custom edit up to 30 seconds</b> from your photos or clips</li><li>Everything in Link</li></ul><a class="btn btn-ghost" href="#close" data-cta="price_studio">Start with Studio</a></div>
+        <div class="plan"><h3 class="name">Twin Starter</h3><div class="price">AED 2,999</div><div class="unit">one-off · your AI digital twin</div><ul><li><b>Your digital twin plus 2 videos</b></li><li>One 45-minute capture session and a signed consent form</li><li>Everything in Link</li></ul><a class="btn btn-ghost" href="#close" data-cta="price_twin">Start with Twin Starter</a></div>
+        <div class="plan"><h3 class="name">Extra twin video</h3><div class="price">AED 899</div><div class="unit">per video · once your twin exists</div><ul><li><b>Each additional video</b> from your twin</li><li>New script, no new shoot</li></ul><a class="btn btn-ghost" href="#close" data-cta="price_extra">Order a twin video</a></div>
+      </div>
+      <div class="addons">
+        <h3>Add-ons</h3>
+        <div class="addon"><span>Arabic version of any video</span><span>+50% of that video's price</span></div>
+        <div class="addon"><span>48-hour rush</span><span>+30%</span></div>
+        <div class="addon"><span>Hosting renewal after 12 months</span><span>AED 149 a year per QR code</span></div>
+      </div>
+      <p class="fineprint">Prices in AED, excluding VAT. Printing is not included; it is quoted by whoever prints the piece. Want a new twin video every month? The <a href="/ai-avatar#pricing">AI Avatar Studio plans</a> start at AED 750 a video.</p>
+    </div>
+  </section>
+
+  <section id="partners">
+    <div class="wrap">
+      <p class="eyebrow">For agencies and print shops</p>
+      <h2 class="lede">Sell it with your print work. <span class="em">We make the video.</span></h2>
+      <p class="said">Print shops, creative agencies and event companies can resell Print That Talks to their own clients. You sell the printed piece and the video at the prices on this page. We make the video, host the page behind the code and send the scan report, at a partner price that leaves you a margin.</p>
+      <div class="formats">
+        <div><h3>You sell and print</h3><p>Your client, your invoice, your print run. The code goes on whatever you already produce for them.</p></div>
+        <div><h3>We make and host</h3><p>The video, the page behind the code, the scan report and the yearly renewal.</p></div>
+        <div><h3>Samples you can show</h3><p>Every code on this page works. Scan one in front of your client and let the product sell itself.</p></div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://wa.me/971522086253?text=Hi%20Rahul%2C%20I%27d%20like%20the%20Print%20That%20Talks%20partner%20price%20sheet%20for%20my%20agency%20or%20print%20shop." target="_blank" rel="noopener" data-cta="partner">Ask for the partner price sheet</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="light">
+    <div class="wrap">
+      <p class="eyebrow">Straight answers</p>
+      <h2 class="lede">Questions about QR video on print.</h2>
+      <div class="faq">
+        <details><summary>Do people need an app to scan the code?</summary><p>Usually not. Most phone cameras open a QR code directly; on a phone that doesn't, any free QR scanner app does the same job.</p></details>
+        <details><summary>Can I change the video after the piece is printed?</summary><p>Yes. The code points to your video page, not to the video file, so we swap the video and every printed copy plays the new one.</p></details>
+        <details><summary>How many copies can one code go on?</summary><p>As many as you print. You pay per video, not per printed piece: 500 greeting cards with one CEO message is one video.</p></details>
+        <details><summary>What happens after the first 12 months?</summary><p>Hosting is included for 12 months. After that it renews at AED 149 a year per QR code.</p></details>
+        <details><summary>What is a digital twin, and why does it need consent?</summary><p>A digital twin is an AI model of your face and voice, built from one directed 45-minute capture. It presents new videos without a new shoot. Because it is your likeness, we build it only after you sign a consent form that names where it may be used. <a href="/ai-avatar">More on the AI Avatar Studio page</a>.</p></details>
+        <details><summary>Are the samples on this page real?</summary><p>Yes. Each sample plays a film FluoDigital made, for a client or for itself, shown the way it would play behind that product. Your order plays your own video.</p></details>
+        <details><summary>Who prints the piece?</summary><p>Your usual printer, or the agency or print shop that sold you Print That Talks. The prices on this page are for the video and do not include printing.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="close" class="last">
+    <div class="wrap close-grid">
+      <div>
+        <p class="eyebrow">Next step</p>
+        <h2 class="lede">Tell us what you print. We'll tell you what it should say.</h2>
+        <p class="said">Send a photo of your menu, box, card or banner on WhatsApp, and we'll reply with the product and price that fit.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://wa.me/971522086253?text=Hi%2C%20I%27m%20interested%20in%20Print%20That%20Talks." target="_blank" rel="noopener" data-cta="close">Message us on WhatsApp</a>
+          <a class="btn btn-ghost" href="/ai-avatar/use-cases" data-cta="use_cases">See the full films</a>
+        </div>
+      </div>
+      <div>
+        <div class="contact">
+          <div><div class="k">WhatsApp / UAE</div><a class="v" href="https://wa.me/971522086253" target="_blank" rel="noopener">+971 52 208 6253</a></div>
+          <div><div class="k">India</div><a class="v" href="tel:+919769720732">+91 97697 20732</a></div>
+          <div><div class="k">Email</div><a class="v" href="mailto:rahulsoni25@gmail.com">rahulsoni25@gmail.com</a></div>
+          <div><div class="k">Studios</div><div class="v">Dubai Silicon Oasis · Mumbai</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>FluoDigital — Print That Talks</span>
+    <a href="/ai-avatar">Back to AI Avatar Studio</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* Measurement: same Google Tag Manager setup as /ai-avatar. Empty GTM_ID loads nothing;
+     events still go to window.dataLayer. */
+  var GTM_ID = "";
+  window.dataLayer = window.dataLayer || [];
+  function track(name, params){ var o = { event: name }; if (params) for (var k in params) o[k] = params[k]; window.dataLayer.push(o); }
+  if (/^GTM-[A-Z0-9]{4,12}$/.test(GTM_ID)) {
+    (function(w,d,s,l,i){ w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'}); var f = d.getElementsByTagName(s)[0], j = d.createElement(s); j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i; f.parentNode.insertBefore(j, f); })(window, document, 'script', 'dataLayer', GTM_ID);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.contact a.v'), function(a){
+    a.addEventListener('click', function(){ var h = a.getAttribute('href') || ''; track('contact_click', { channel: h.indexOf('wa.me') > -1 ? 'whatsapp' : h.indexOf('tel:') === 0 ? 'phone' : 'email', page: 'print_that_talks' }); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cta]'), function(a){
+    a.addEventListener('click', function(){ track('cta_click', { location: a.getAttribute('data-cta'), page: 'print_that_talks' }); });
+  });
+})();
+</script>
+</body>
+</html>

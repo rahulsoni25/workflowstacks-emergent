@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Print That Talks sample | FluoDigital</title>
+<meta name="description" content="A Print That Talks sample: what plays when someone scans the QR code on a printed piece.">
+<!-- Opened by the sample QR codes on /ai-avatar/print-that-talks (served at /t/<slug>,
+     see SAMPLE_SLUGS in next.config.js). The product page is the indexable one. -->
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://workflowstacks.com/ai-avatar/print-that-talks">
+<meta name="theme-color" content="#14111C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23FF4A1C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'">
+<style>
+  /* Tokens from docs/founder-avatar-studio-design-system.md. Built for a phone held
+     in one hand, straight after a scan: the video first, then what it is, then one action. */
+  :root{
+    color-scheme: dark;
+    --ground:#14111C; --surface:#1E1927; --surface2:#271F33;
+    --line:rgba(244,238,230,.13); --line-strong:rgba(244,238,230,.26);
+    --text:#F4EEE6; --muted:#A99DB4; --dim:#8B8296;
+    --tally:#FF4A1C; --amber:#F2A65A; --t:160ms;
+    --fd:"Instrument Serif",Georgia,serif;
+    --fb:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --fm:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0; background:var(--ground); color:var(--text); font-family:var(--fb); font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased}
+  .wrap{width:100%; max-width:600px; margin:0 auto;
+    padding:0 max(16px, env(safe-area-inset-right,0px)) 0 max(16px, env(safe-area-inset-left,0px))}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:3px}
+  header{border-bottom:1px solid var(--line)}
+  header .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px}
+  .mark{display:flex; align-items:center; gap:10px; font-weight:600; font-size:15px; text-decoration:none; min-height:44px}
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--tally); box-shadow:0 0 0 4px rgba(255,74,28,.18)}
+  .mark small{font-family:var(--fm); font-size:12px; font-weight:400; letter-spacing:.1em; text-transform:uppercase; color:var(--dim)}
+  main{padding-block:22px 40px}
+  .eyebrow{font-family:var(--fm); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--amber); margin:0}
+  h1{font-family:var(--fd); font-weight:400; font-size:clamp(30px,8vw,42px); line-height:1.06; letter-spacing:-.01em; margin:10px 0 18px; text-wrap:balance}
+  .screen{border:1px solid var(--line-strong); border-radius:20px; padding:8px; background:var(--surface2)}
+  .player{position:relative}
+  .player video{display:block; width:100%; height:auto; border-radius:13px; background:#0d0b12}
+  .player.tall{max-width:min(100%, calc(72svh * 9 / 16)); margin:0 auto}
+  .play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:72px; height:72px; border-radius:50%; border:0; background:var(--tally); color:#170B06;
+    display:grid; place-items:center; cursor:pointer; box-shadow:0 0 0 9px rgba(255,74,28,.24), 0 8px 24px rgba(0,0,0,.4); touch-action:manipulation}
+  .play svg{width:24px; height:24px; margin-left:4px}
+  .play:focus-visible{outline:3px solid var(--amber); outline-offset:4px}
+  .slate{display:flex; justify-content:space-between; gap:12px; font-family:var(--fm); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-top:10px}
+  .origin{color:var(--muted); font-size:15.5px; margin:20px 0 0; text-wrap:pretty}
+  .yours{font-size:18px; font-weight:500; margin:12px 0 0; text-wrap:pretty}
+  .price{border-top:1px solid var(--line); margin-top:22px; padding-top:16px; color:var(--muted); font-size:15.5px}
+  .price b{color:var(--text); font-weight:600}
+  .actions{display:grid; gap:12px; margin-top:22px}
+  .btn{display:flex; align-items:center; justify-content:center; font-family:var(--fb); font-weight:600; font-size:16px; line-height:1.2; text-align:center;
+    padding:14px 18px; min-height:50px; border-radius:2px; border:1px solid transparent; text-decoration:none; touch-action:manipulation}
+  .btn-primary{background:var(--tally); color:#170B06; border-color:var(--tally)}
+  .btn-ghost{color:var(--text); border-color:var(--line-strong)}
+  @media(hover:hover){ .btn-primary:hover{background:#FF5F35} .btn-ghost:hover{border-color:var(--text)} }
+  footer{border-top:1px solid var(--line); padding-block:22px; color:var(--dim); font-size:13.5px}
+  footer a{color:var(--muted); text-decoration:none; display:inline-block; padding:12px 0; margin:-12px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="mark" href="/ai-avatar/print-that-talks"><span class="dot" aria-hidden="true"></span> FluoDigital <small>Print That Talks</small></a>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <noscript>
+    <p class="eyebrow">Print That Talks</p>
+    <h1>This sample needs JavaScript to play.</h1>
+    <p class="origin">You can watch every sample and see the prices on the products page.</p>
+    <div class="actions"><a class="btn btn-primary" href="/ai-avatar/print-that-talks#products">See the 8 products</a></div>
+  </noscript>
+
+  <div id="sample" hidden>
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="what"></h1>
+    <div class="screen">
+      <div class="player" id="player">
+        <video id="video" playsinline preload="metadata"></video>
+        <button class="play" id="play" type="button" aria-label="Play the sample video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      </div>
+    </div>
+    <div class="slate"><span>Sample</span><span id="dur"></span></div>
+    <p class="origin" id="origin"></p>
+    <p class="yours" id="yours"></p>
+    <p class="price"><b>From AED 199 a video</b> with a video you already have. With your own AI digital twin: AED 2,999 for the twin and 2 videos.</p>
+    <div class="actions">
+      <a class="btn btn-primary" id="want" href="https://wa.me/971522086253" target="_blank" rel="noopener">I want this for my business</a>
+      <a class="btn btn-ghost" id="all" href="/ai-avatar/print-that-talks#products">See all 8 products and prices</a>
+    </div>
+  </div>
+
+  <div id="unknown" hidden>
+    <p class="eyebrow">Print That Talks</p>
+    <h1>We don't have a sample at this address.</h1>
+    <p class="origin">Every sample is on the products page, with the prices.</p>
+    <div class="actions"><a class="btn btn-primary" href="/ai-avatar/print-that-talks#products">See the 8 products</a></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><a href="/ai-avatar/print-that-talks">FluoDigital — Print That Talks</a></div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var V = "/sites/founder-avatar-studio/use-cases/";
+  // One entry per sample QR code. Keep the keys in step with SAMPLE_SLUGS in next.config.js
+  // and SLUGS in scripts/print-that-talks-qr.mjs. Every "origin" line says what the film was
+  // really made for, so a sample is never mistaken for a finished order of that product.
+  var SAMPLES = {
+    "menu": { n: "01", name: "Talking Menus", anchor: "talking-menus", video: "mavericks-ad-film", tall: false, dur: "0:41",
+      what: "What your guests see when they scan the table card.",
+      origin: "This sample plays the ad film FluoDigital made for Mavericks Foody House, a food truck in Dubai that takes festive-event bookings.",
+      yours: "A Talking Menu plays your own video: your chef on your signature dishes." },
+    "packaging": { n: "02", name: "Talking Packaging", anchor: "talking-packaging", video: "bougie-bloom", tall: false, dur: "0:12",
+      what: "What your buyer sees when they scan the box.",
+      origin: "This sample plays the festive brand film FluoDigital made for Bougie Bloom, in which an AI digital twin presents the Bougie Bloom gift box.",
+      yours: "Talking Packaging plays your own video: the founder thanking the buyer, and how to use the product." },
+    "ceo-gift": { n: "03", name: "CEO Greeting Gifts", anchor: "ceo-greeting-gifts", video: "fluodigital-digital-empire", tall: false, dur: "0:38",
+      what: "What your client sees when they scan the gift card.",
+      origin: "This sample plays The Digital Empire, FluoDigital's own brand film, in which a presenter appears beside his AI clone.",
+      yours: "A CEO Greeting Gift plays your CEO's own greeting, filmed or made with their digital twin." },
+    "invitation": { n: "04", name: "Video Invitations", anchor: "video-invitations", video: "anil-sureen-birthday", tall: true, dur: "0:18",
+      what: "What your guests see when they scan the invitation.",
+      origin: "This sample plays a birthday greeting made with Dr. Anil Sureen's AI digital twin.",
+      yours: "A Video Invitation plays the hosts' own invitation." },
+    "property": { n: "05", name: "Property Brochures", anchor: "property-brochures", video: "hm360-film-9x16", tall: true, dur: "0:56",
+      what: "What a buyer sees when they scan the brochure.",
+      origin: "This sample plays a film in which Hermith Mana's AI digital twin explains the HM360° insurance and investment plan in under a minute. It shows the pitch format; it is not a property.",
+      yours: "A Property Brochure plays your own walkthrough or your agent's pitch." },
+    "exhibition": { n: "06", name: "Exhibition Kits", anchor: "exhibition-kits", video: "al-meeraj-car-care-centre", tall: true, dur: "1:09",
+      what: "What a visitor sees when they scan your banner.",
+      origin: "This sample plays a film in which D.K. Singh's AI digital twin presents everything his Al Meeraj workshop in Al Quoz, Dubai, covers, with the number on screen throughout.",
+      yours: "An Exhibition Kit plays your own pitch on your banners, standees and badges." },
+    "certificate": { n: "07", name: "Talking Certificates", anchor: "talking-certificates", video: "anil-sureen-birthday", tall: true, dur: "0:18",
+      what: "What a graduate sees when they scan the certificate.",
+      origin: "This sample plays a birthday greeting made with Dr. Anil Sureen's AI digital twin.",
+      yours: "A Talking Certificate plays a congratulations from your own founder or principal." },
+    "seasonal": { n: "08", name: "Seasonal Greeting Cards", anchor: "seasonal-greeting-cards", video: "bougie-bloom", tall: false, dur: "0:12",
+      what: "What your client sees when they scan the card.",
+      origin: "This sample plays the festive brand film FluoDigital made for Bougie Bloom.",
+      yours: "A Seasonal Greeting Card plays your own Eid, Diwali or New Year message." }
+  };
+
+  var GTM_ID = "";
+  window.dataLayer = window.dataLayer || [];
+  function track(name, params){ var o = { event: name }; if (params) for (var k in params) o[k] = params[k]; window.dataLayer.push(o); }
+  if (/^GTM-[A-Z0-9]{4,12}$/.test(GTM_ID)) {
+    (function(w,d,s,l,i){ w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'}); var f = d.getElementsByTagName(s)[0], j = d.createElement(s); j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i; f.parentNode.insertBefore(j, f); })(window, document, 'script', 'dataLayer', GTM_ID);
+  }
+
+  // /t/menu → "menu". ?s=menu also works, for opening the file directly.
+  var m = location.pathname.match(/^\/t\/([a-z-]+)\/?$/);
+  var slug = m ? m[1] : (new URLSearchParams(location.search).get("s") || "");
+  var s = Object.prototype.hasOwnProperty.call(SAMPLES, slug) ? SAMPLES[slug] : null;
+  var $ = function(id){ return document.getElementById(id); };
+
+  if (!s) { $("unknown").hidden = false; track("sample_unknown", { slug: slug }); return; }
+
+  document.title = "Sample: " + s.name + " | Print That Talks";
+  $("eyebrow").textContent = "Sample " + s.n + " · " + s.name;
+  $("what").textContent = s.what;
+  $("dur").textContent = s.dur;
+  $("origin").textContent = s.origin;
+  $("yours").textContent = s.yours;
+  $("want").href = "https://wa.me/971522086253?text=" + encodeURIComponent("Hi, I scanned the " + s.name + " sample and I'd like it for my business.");
+  $("all").href = "/ai-avatar/print-that-talks#" + s.anchor;
+
+  var v = $("video"), b = $("play");
+  if (s.tall) $("player").className += " tall";
+  v.poster = V + s.video + ".jpg";
+  v.src = V + s.video + ".mp4";
+  v.setAttribute("aria-label", s.name + " sample video");
+  b.addEventListener("click", function(){ v.controls = true; b.hidden = true; var p = v.play(); if (p && p.catch) p.catch(function(){ b.hidden = false; }); });
+  v.addEventListener("play", function(){ b.hidden = true; v.controls = true; track("video_play", { video: s.video, page: "print_that_talks_sample", sample: slug }); });
+  $("want").addEventListener("click", function(){ track("cta_click", { location: "sample_want", sample: slug, page: "print_that_talks_sample" }); });
+  $("sample").hidden = false;
+  track("sample_view", { sample: slug });
+})();
+</script>
+</body>
+</html>

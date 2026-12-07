@@ -69,7 +69,7 @@ const STATIC_ROUTES = [
   '/submit',
   // Standalone landing pages served from public/sites/ (see LANDING_PAGES in
   // next.config.js). Original, hand-built pages, so they rank with templates.
-  '/ai-avatar', '/ai-avatar/use-cases',
+  '/ai-avatar', '/ai-avatar/use-cases', '/ai-avatar/print-that-talks',
 ]
 
 // Priority tells Google which of OUR pages matter most relative to each
