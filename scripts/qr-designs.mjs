@@ -136,9 +136,9 @@ function qrSvg(text, o) {
 }
 
 // Centre logos, drawn in module units around (0, 0); the hole is 9 modules.
-const playLogo = (fill) =>
+const playLogo = (fill, tri = '#fff') =>
   `<circle r="3.75" fill="#fff"/><circle r="3.3" fill="${fill}"/>` +
-  `<path d="M-1 -1.75L1.95 0L-1 1.75Z" fill="#fff" stroke="#fff" stroke-width=".55" stroke-linejoin="round"/>`
+  `<path d="M-1 -1.75L1.95 0L-1 1.75Z" fill="${tri}" stroke="${tri}" stroke-width=".55" stroke-linejoin="round"/>`
 const speakerLogo = (bg, fg) =>
   `<circle r="3.75" fill="#fff"/><circle r="3.3" fill="${bg}"/>` +
   `<path d="M-2.1 -.75h.95l1.35-1.15v3.8L-1.15 .75h-.95Z" fill="${fg}"/>` +
@@ -153,6 +153,62 @@ const regLogo =
 // ------------------------------------------------------------------- designs
 const playIcon = (w, fill) => `<svg width="${w}" height="${w * 1.12}" viewBox="0 0 34 38"><path d="M4 4L30 19L4 34Z" fill="${fill}" stroke="${fill}" stroke-width="5" stroke-linejoin="round"/></svg>`
 const face = img(`${SRC}/fluo01-talking.jpg`)
+
+// The voice note: the chosen final design, one per card. Smallest text is
+// 26 px (about 6 pt at 90 mm wide). Bars: one per second of the film, from
+// its audio (src/*-wave.json).
+const VOICE = {
+  FLUO01: {
+    name: 'voice', code: 'FLUO01', title: 'Rahul sent you a voice note',
+    who: 'Rahul Soni', sub: 'Founder, FluoDigital · AI twin', avatar: face, avatarFit: 'cover', avatarPos: '50% 38%',
+    accent: PINK, onAccent: '#fff', bars: PINK, eye: PINK, glow: 'rgba(230,50,121,.32)', tint: '#f5f1f3',
+    wave: WAVE, dur: '0:38',
+  },
+  AST01: {
+    name: 'voice-ast', src: 'voice', code: 'AST01', title: 'AST sent you a voice note',
+    who: 'AST Digital Print Center', sub: 'We print your dreams · Dubai', avatar: img(`${SRC}/ast01-logo.jpg`), avatarFit: 'cover', avatarPos: '50% 50%',
+    // Gold finder corners on white would weaken the code; keep them dark.
+    accent: GOLD, onAccent: '#121212', bars: '#C9993A', eye: INK, glow: 'rgba(234,194,109,.26)', tint: '#f4f1ea',
+    wave: JSON.parse(readFileSync(`${SRC}/ast01-wave.json`, 'utf8')).levels, dur: '0:30',
+  },
+}
+
+function voiceNote(p) {
+  return {
+    name: p.name, src: p.src, code: p.code, title: p.title,
+    qr: { style: 'dots', ink: INK, eye: p.eye, eyeIn: INK, eyeShape: 'leaf', knock: 9, logo: playLogo(p.accent, p.onAccent), bg: '#fff' },
+    html: (qr) => `
+      <div class="abs c"><span class="pill"><i></i>1 new voice note</span></div>
+      <div class="bubble abs">
+        <div class="hd"><img src="${p.avatar}" alt=""><div><b>${p.who}</b><span>${p.sub}</span></div></div>
+        <div class="qr">${qr}</div>
+        <div class="vn"><span class="pb">${playIcon(26, p.onAccent)}</span>
+          <div class="wave">${p.wave.map((v) => `<i style="height:${Math.round(8 + v * 56)}px"></i>`).join('')}</div>
+          <span class="dur">${p.dur}</span></div>
+      </div>
+      <div class="abs c h">Your camera is<br>the <em>play button.</em></div>
+      <div class="abs c url">workflowstacks.com/t/${p.code}</div>`,
+    css: `
+      .cv{color:#fff;background:radial-gradient(circle at 50% -8%,${p.glow},transparent 55%),radial-gradient(rgba(255,255,255,.07) 1.6px,transparent 1.9px) 0 0/30px 30px,#0f0d12}
+      .pill{position:relative;top:76px;display:inline-flex;gap:12px;align-items:center;font-size:27px;font-weight:600;background:rgba(255,255,255,.1);border-radius:40px;padding:12px 28px}
+      .pill i{width:13px;height:13px;border-radius:50%;background:${p.accent}}
+      .bubble{left:110px;top:158px;width:860px;background:#fff;color:#111;border-radius:46px 46px 46px 12px;padding:34px 40px 34px}
+      .bubble:after{content:"";position:absolute;left:-20px;bottom:0;width:42px;height:42px;background:#fff;clip-path:polygon(100% 0,100% 100%,0 100%)}
+      .hd{display:flex;align-items:center;gap:20px}
+      .hd img{width:84px;height:84px;border-radius:50%;object-fit:${p.avatarFit};object-position:${p.avatarPos};background:#111}
+      .hd b{display:block;font-size:34px;font-weight:800;letter-spacing:-.01em}
+      .hd span{font-size:26px;color:#6f6f6f}
+      .bubble .qr{width:600px;height:600px;margin:18px auto 14px}
+      .vn{display:flex;align-items:center;gap:22px;background:${p.tint};border-radius:60px;padding:13px 28px 13px 13px}
+      .pb{width:76px;height:76px;border-radius:50%;background:${p.accent};display:flex;align-items:center;justify-content:center;flex:none;padding-left:6px}
+      .wave{flex:1;display:flex;align-items:center;justify-content:space-between;height:70px}
+      .wave i{width:8px;border-radius:4px;background:${p.bars}}
+      .dur{font-size:27px;font-weight:700;color:#555;font-variant-numeric:tabular-nums}
+      .h{top:1096px;font-size:62px;line-height:1.04;font-weight:800;letter-spacing:-.025em}
+      .h em{font-style:normal;color:${p.accent}}
+      .url{top:1268px;font-size:26px;color:rgba(255,255,255,.55)}`,
+  }
+}
 
 const DESIGNS = [
   {
@@ -189,41 +245,7 @@ const DESIGNS = [
       .cta{top:1172px;font-size:62px;font-weight:800;color:${PINK};letter-spacing:-.015em}
       .url{top:1270px;font-size:22px;color:rgba(255,255,255,.45)}`,
   },
-  {
-    name: 'voice', code: 'FLUO01', title: 'Rahul sent you a voice note',
-    qr: { style: 'dots', ink: INK, eye: PINK, eyeIn: INK, eyeShape: 'leaf', knock: 9, logo: playLogo(PINK), bg: '#fff' },
-    html: (qr) => `
-      <div class="abs c"><span class="pill"><i></i>1 new voice note</span></div>
-      <div class="bubble abs">
-        <div class="hd"><img src="${face}" alt=""><div><b>Rahul Soni</b><span>Founder, FluoDigital · AI twin</span></div><em>now</em></div>
-        <div class="qr">${qr}</div>
-        <div class="vn"><span class="pb">${playIcon(26, '#fff')}</span>
-          <div class="wave">${WAVE.map((v) => `<i style="height:${Math.round(8 + v * 56)}px"></i>`).join('')}</div>
-          <span class="dur">0:38</span></div>
-      </div>
-      <div class="abs c h">Your camera is<br>the <em>play button.</em></div>
-      <div class="abs c url">workflowstacks.com/t/FLUO01</div>`,
-    css: `
-      .cv{color:#fff;background:radial-gradient(circle at 50% -8%,rgba(230,50,121,.32),transparent 55%),radial-gradient(rgba(255,255,255,.07) 1.6px,transparent 1.9px) 0 0/30px 30px,#0f0d12}
-      .pill{position:relative;top:76px;display:inline-flex;gap:12px;align-items:center;font-size:26px;font-weight:600;background:rgba(255,255,255,.1);border-radius:40px;padding:12px 28px}
-      .pill i{width:13px;height:13px;border-radius:50%;background:${PINK}}
-      .bubble{left:110px;top:158px;width:860px;background:#fff;color:#111;border-radius:46px 46px 46px 12px;padding:34px 40px 34px}
-      .bubble:after{content:"";position:absolute;left:-20px;bottom:0;width:42px;height:42px;background:#fff;clip-path:polygon(100% 0,100% 100%,0 100%)}
-      .hd{display:flex;align-items:center;gap:20px}
-      .hd img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 38%}
-      .hd b{display:block;font-size:34px;font-weight:800}
-      .hd span{font-size:22px;color:#777}
-      .hd em{margin-left:auto;align-self:flex-start;font-style:normal;font-size:22px;color:#999}
-      .bubble .qr{width:600px;height:600px;margin:18px auto 14px}
-      .vn{display:flex;align-items:center;gap:22px;background:#f5f1f3;border-radius:60px;padding:13px 28px 13px 13px}
-      .pb{width:76px;height:76px;border-radius:50%;background:${PINK};display:flex;align-items:center;justify-content:center;flex:none;padding-left:6px}
-      .wave{flex:1;display:flex;align-items:center;justify-content:space-between;height:70px}
-      .wave i{width:8px;border-radius:4px;background:${PINK}}
-      .dur{font-size:26px;font-weight:700;color:#555;font-variant-numeric:tabular-nums}
-      .h{top:1096px;font-size:62px;line-height:1.04;font-weight:800;letter-spacing:-.025em}
-      .h em{font-style:normal;color:${PINK}}
-      .url{top:1272px;font-size:22px;color:rgba(255,255,255,.45)}`,
-  },
+  voiceNote(VOICE.FLUO01),
   {
     name: 'wave', code: 'FLUO01', title: "This isn't a pattern. It's my voice.",
     qr: { style: 'bars', gradient: [PINK, '#3A0D4E'], gradDir: 'v', eyeShape: 'round', quiet: 4 },
@@ -342,8 +364,21 @@ const BASE = `*{box-sizing:border-box;margin:0;padding:0}html,body{background:#f
 const scope = (css, name) => css.replace(/(^|})\s*([^{}]+)\{/g, (m, b, sel) =>
   `${b}\n${sel.split(',').map((s) => s.trim() === '.cv' ? `.cv.${name}` : `.cv.${name} ${s.trim()}`).join(',')}{`)
 
-const canvas = (d) => `<div class="cv ${d.name}">${d.html(qrSvg(link(d.code, d.name), { ...d.qr, id: d.name }))}</div>`
-const doc = (body, extra = '') => `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}${DESIGNS.map((d) => scope(d.css, d.name)).join('\n')}${extra}</style></head><body>${body}</body></html>`
+// The final print files: the voice note for each card, with 3 mm bleed.
+const FINALS = [voiceNote(VOICE.FLUO01), voiceNote(VOICE.AST01)]
+const BLEED = 36 // px: 3 mm at 12 px per mm (1080 px = 90 mm)
+
+const urlOf = (d) => link(d.code, d.src || d.name)
+// With bleed, the background runs 3 mm past the trim on every side and the
+// artwork sits inside at its usual size.
+const canvas = (d, bleed = 0) => {
+  const art = d.html(qrSvg(urlOf(d), { ...d.qr, id: d.name }))
+  return bleed
+    ? `<div class="cv ${d.name}" style="width:${1080 + 2 * bleed}px;height:${1350 + 2 * bleed}px"><div class="abs" style="left:${bleed}px;top:${bleed}px;width:1080px;height:1350px">${art}</div></div>`
+    : `<div class="cv ${d.name}">${art}</div>`
+}
+const ALL = [...DESIGNS, ...FINALS.filter((f) => !DESIGNS.some((d) => d.name === f.name))]
+const doc = (body, extra = '') => `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}${ALL.map((d) => scope(d.css, d.name)).join('\n')}${extra}</style></head><body>${body}</body></html>`
 
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 })
@@ -351,7 +386,30 @@ for (const d of DESIGNS) {
   await page.setContent(doc(canvas(d)), { waitUntil: 'load' })
   await page.evaluate(() => document.fonts.ready)
   await page.locator('.cv').screenshot({ path: `${OUT}/${d.name}.png` })
-  console.log(`${OUT}/${d.name}.png  ${link(d.code, d.name)}`)
+  console.log(`${OUT}/${d.name}.png  ${urlOf(d)}`)
+}
+
+// Final files, in qr/final/: print PDF (96 × 118.5 mm page = 90 × 112.5 mm
+// trim + 3 mm bleed), a 2160 × 2700 PNG and a 1080 × 1350 PNG (trim size,
+// for WhatsApp, Instagram and email).
+const FIN = `${OUT}/final`
+mkdirSync(FIN, { recursive: true })
+const kf = (90 / 25.4 * 96) / 1080
+for (const d of FINALS) {
+  const base = `${FIN}/voice-note-${d.code}`
+  await page.setContent(doc(canvas(d)), { waitUntil: 'load' })
+  await page.evaluate(() => document.fonts.ready)
+  await page.locator('.cv').screenshot({ path: `${base}.png` })
+  const small = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 })
+  await small.setContent(doc(canvas(d)), { waitUntil: 'load' })
+  await small.evaluate(() => document.fonts.ready)
+  await small.locator('.cv').screenshot({ path: `${base}-1080.png` })
+  await small.close()
+  await page.setContent(doc(`<div class="pg">${canvas(d, BLEED)}</div>`,
+    `@page{size:96mm 118.5mm;margin:0}.pg{width:96mm;height:118.5mm;overflow:hidden}.pg>.cv{transform:scale(${kf});transform-origin:0 0}`), { waitUntil: 'load' })
+  await page.evaluate(() => document.fonts.ready)
+  await page.pdf({ path: `${base}-print.pdf`, preferCSSPageSize: true, printBackground: true })
+  console.log(`${base}-print.pdf  ${urlOf(d)}`)
 }
 
 // Print PDF: 90 × 112.5 mm per design (1080 px canvas scaled to 90 mm).
@@ -368,5 +426,9 @@ await sheet.setContent(doc(`<div class="sheet">${DESIGNS.map((d) => `<div class=
 await sheet.evaluate(() => document.fonts.ready)
 await sheet.screenshot({ path: `${OUT}/qr-designs-preview.png`, fullPage: true })
 await browser.close()
-writeFileSync(`${OUT}/links.json`, JSON.stringify(DESIGNS.map((d) => ({ design: d.name, code: d.code, title: d.title, url: link(d.code, d.name) })), null, 2) + '\n')
+const row = (d, file) => ({ design: d.name, code: d.code, title: d.title, url: urlOf(d), file })
+writeFileSync(`${OUT}/links.json`, JSON.stringify([
+  ...DESIGNS.map((d) => row(d, `${d.name}.png`)),
+  ...FINALS.flatMap((d) => [row(d, `final/voice-note-${d.code}.png`), row(d, `final/voice-note-${d.code}-1080.png`)]),
+], null, 2) + '\n')
 console.log('done')

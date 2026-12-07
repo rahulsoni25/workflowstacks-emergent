@@ -3,36 +3,70 @@
     "design": "mute",
     "code": "FLUO01",
     "title": "This card is on mute",
-    "url": "https://workflowstacks.com/t/FLUO01?src=mute"
+    "url": "https://workflowstacks.com/t/FLUO01?src=mute",
+    "file": "mute.png"
   },
   {
     "design": "voice",
     "code": "FLUO01",
     "title": "Rahul sent you a voice note",
-    "url": "https://workflowstacks.com/t/FLUO01?src=voice"
+    "url": "https://workflowstacks.com/t/FLUO01?src=voice",
+    "file": "voice.png"
   },
   {
     "design": "wave",
     "code": "FLUO01",
     "title": "This isn't a pattern. It's my voice.",
-    "url": "https://workflowstacks.com/t/FLUO01?src=wave"
+    "url": "https://workflowstacks.com/t/FLUO01?src=wave",
+    "file": "wave.png"
   },
   {
     "design": "bubble",
     "code": "FLUO01",
     "title": "Psst… got 38 seconds?",
-    "url": "https://workflowstacks.com/t/FLUO01?src=bubble"
+    "url": "https://workflowstacks.com/t/FLUO01?src=bubble",
+    "file": "bubble.png"
   },
   {
     "design": "proof",
     "code": "AST01",
     "title": "Proof approved. Now press play.",
-    "url": "https://workflowstacks.com/t/AST01?src=proof"
+    "url": "https://workflowstacks.com/t/AST01?src=proof",
+    "file": "proof.png"
   },
   {
     "design": "caution",
     "code": "AST01",
     "title": "Caution: this print talks",
-    "url": "https://workflowstacks.com/t/AST01?src=caution"
+    "url": "https://workflowstacks.com/t/AST01?src=caution",
+    "file": "caution.png"
+  },
+  {
+    "design": "voice",
+    "code": "FLUO01",
+    "title": "Rahul sent you a voice note",
+    "url": "https://workflowstacks.com/t/FLUO01?src=voice",
+    "file": "final/voice-note-FLUO01.png"
+  },
+  {
+    "design": "voice",
+    "code": "FLUO01",
+    "title": "Rahul sent you a voice note",
+    "url": "https://workflowstacks.com/t/FLUO01?src=voice",
+    "file": "final/voice-note-FLUO01-1080.png"
+  },
+  {
+    "design": "voice-ast",
+    "code": "AST01",
+    "title": "AST sent you a voice note",
+    "url": "https://workflowstacks.com/t/AST01?src=voice",
+    "file": "final/voice-note-AST01.png"
+  },
+  {
+    "design": "voice-ast",
+    "code": "AST01",
+    "title": "AST sent you a voice note",
+    "url": "https://workflowstacks.com/t/AST01?src=voice",
+    "file": "final/voice-note-AST01-1080.png"
   }
 ]

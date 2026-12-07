@@ -79,18 +79,20 @@ def read_wc(im):
 def main():
     links = json.loads((DIR / 'links.json').read_text())
     names = list(CONDITIONS)
-    print(f"{'design':10}" + ''.join(f'{c:>13}' for c in names))
+    print(f"{'file':24}" + ''.join(f'{c:>13}' for c in names))
     failed = []
     for d in links:
-        im = Image.open(DIR / f"{d['design']}.png").convert('RGB')
-        row = f"{d['design']:10}"
+        f = d.get('file', f"{d['design']}.png")
+        im = Image.open(DIR / f).convert('RGB')
+        label = Path(f).stem
+        row = f"{label[:24]:24}"
         for c in names:
             fn, core = CONDITIONS[c]
             t = fn(im)
             zx, wc = d['url'] in read_zx(t), d['url'] in read_wc(t)
             row += f"{('ZX' if zx else '--') + ' ' + ('WC' if wc else '--'):>13}"
             if core and not (zx and wc):
-                failed.append(f"{d['design']} / {c}")
+                failed.append(f"{label} / {c}")
         print(row)
     print()
     if failed:

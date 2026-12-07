@@ -85,6 +85,27 @@ the film (`src/fluo01-wave.json`); the photo is the frame at 12 s of
 Files: `<design>.png`, `qr-designs.pdf` (one vector page per design, RGB,
 fonts embedded, no bleed yet), `qr-designs-preview.png`.
 
+### Final: the voice note (`qr/final/`)
+
+The voice note was chosen as the final design, one per card:
+
+| File | What |
+| --- | --- |
+| `voice-note-FLUO01-print.pdf`, `voice-note-AST01-print.pdf` | Print: 90 × 112.5 mm trim, 3 mm bleed (96 × 118.5 mm page), RGB, fonts embedded, no crop marks |
+| `voice-note-<CODE>.png` | 2160 × 2700, trim size |
+| `voice-note-<CODE>-1080.png` | 1080 × 1350 (4:5) for WhatsApp, Instagram, email |
+
+Both QRs open `…/t/<CODE>?src=voice`. Changes from the concept: "now" label
+removed, smallest text 26 px (about 6 pt at print size). The AST version uses
+AST's gold for accents but keeps the finder corners dark (gold on white
+weakens the code), its logo from `src/ast01-logo.jpg` (cut from the film
+poster) and its own waveform (`src/ast01-wave.json`, 30 bars for the 0:30
+film). Both finals passed every core check and all 24 cases of the harder
+tilt sweep with both readers, and decode from the print PDF at 300 dpi.
+
+The fonts are embedded as Type 3 (how Chromium writes Inter). If the printer's
+preflight rejects Type 3 fonts, outline the text in the PDF before printing.
+
 ### Scan check
 
 `scripts/qr-check.py` decodes every design with two independent readers
