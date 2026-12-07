@@ -23,13 +23,6 @@ const LANDING_PAGES = [
     dir: 'founder-avatar-studio/use-cases',
   },
   {
-    // Print That Talks: the QR-video products (talking menus, packaging,
-    // greeting gifts …) sold direct and through agency/print partners.
-    // Nested under /ai-avatar for the same reason as use-cases.
-    path: '/ai-avatar/print-that-talks',
-    dir: 'founder-avatar-studio/print-that-talks',
-  },
-  {
     // Rahul Soni's digital business card: the link behind his QR code and NFC
     // tag (futuristic "Digital Twin" design; the earlier card is classic.html).
     // Plays the use-case videos from founder-avatar-studio/use-cases/.
@@ -68,14 +61,6 @@ const LANDING_PAGES = [
     dir: 'techies-infotech',
   },
 ]
-
-// Print That Talks sample codes. Each printed sample QR code opens
-// https://workflowstacks.com/t/<slug>; one static page reads the slug and plays
-// that product's sample. Only these slugs are rewritten, so any other /t/ path
-// is a real 404. The path is short on purpose: a shorter URL is a less dense,
-// easier-to-scan code. Keep in step with scripts/print-that-talks-qr.mjs and
-// SAMPLES in public/sites/founder-avatar-studio/print-that-talks/sample.html.
-const SAMPLE_SLUGS = ['menu', 'packaging', 'ceo-gift', 'invitation', 'property', 'exhibition', 'certificate', 'seasonal']
 
 const nextConfig = {
   poweredByHeader: false,
@@ -130,13 +115,7 @@ const nextConfig = {
       // beforeFiles runs before the filesystem, so these paths reach the
       // static index.html instead of a Next page (or, for "/" on a landing-
       // page host, instead of the WorkflowStacks homepage).
-      beforeFiles: [
-        // First, so the founder-avatar host's catch-all below never claims /t/.
-        {
-          source: `/t/:slug(${SAMPLE_SLUGS.join('|')})`,
-          destination: '/sites/founder-avatar-studio/print-that-talks/sample.html',
-        },
-      ].concat(LANDING_PAGES.flatMap((site) => {
+      beforeFiles: LANDING_PAGES.flatMap((site) => {
         // Canonical URL on the main site.
         const canonical = { source: site.path, destination: `/sites/${site.dir}/index.html` }
         if (!site.host) return [canonical]
@@ -150,7 +129,7 @@ const nextConfig = {
           { source: '/', has: onHost, destination: `/sites/${site.dir}/index.html` },
           { source: `/:path((?!_next/|sites/|${site.path.slice(1)}).*)`, has: onHost, destination: `/sites/${site.dir}/:path` },
         ]
-      })),
+      }),
       // Brand-evolution: 'stacks' is the new term for packs (more accurate for what
       // they are — curated combinations that solve a goal). Both URLs work; canonical
       // remains /packs for now to avoid SEO churn. We'll flip in a future pass.
