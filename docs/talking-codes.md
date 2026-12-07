@@ -57,8 +57,12 @@ choose to:
 - **Save contact**: downloads the owner's contact card (vCard). This gives the
   visitor the owner's details, not the other way round.
 
-Each button shows only when its field is filled in. `FLUO01` (built in, in
-`lib/talk.js`) is the demo with everything on; `AST01` keeps its one button.
+Each button shows only when its field is filled in. `FLUO01` and `AST01`
+(built in, in `lib/talk.js`) both have every button and the form on. AST's
+phone, WhatsApp, email and Instagram are the ones linked on astuae.com; its
+LinkedIn button is Raja Sekar's profile (the owner's choice). A
+built-in code has no report key, so AST can only see its own leads once
+`AST01` is saved in the admin page and AST is given the report link.
 
 A built-in code saved in the admin page keeps the built-in value of any field
 the saved record never set (`withBuiltinDefaults`). So `FLUO01` created on
