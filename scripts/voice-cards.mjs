@@ -3,7 +3,8 @@
 // reach you, plus a phone-style notification that makes people turn the card
 // over; back = the voice note with the QR.
 //
-//   FLUO01  Rahul Soni, FluoDigital   details from public/sites/rahul/rahul-soni.vcf
+//   FLUO01  Rahul Soni, FluoDigital   details, both titles and the tagline
+//           from public/sites/rahul/rahul-soni.vcf
 //   AST01   AST Digital Print Center  no phone, email or address on file
 //
 // 90 × 55 mm trim, 3 mm bleed (96 × 61 mm pages), text at least 4 mm inside
@@ -42,9 +43,10 @@ const CARDS = [
     does: 'Watch · Save contact · WhatsApp',
     front: `
       <div class="kicker">FLUODIGITAL</div>
+      <div class="motto">“Jo dikhta hai, woh bikta hai.”</div>
       <div class="name">Rahul Soni</div>
       <div class="bar"></div>
-      <div class="role">Founder &amp; Director, FluoDigital</div>
+      <div class="role">Founder &amp; Director, FluoDigital<br>Founder, WorkflowStacks</div>
       <div class="lines">
         <div>+971 52 208 6253 <span>UAE</span></div>
         <div>+91 97697 20732 <span>India</span></div>
@@ -87,7 +89,8 @@ body{font-family:Inter,"DejaVu Sans",sans-serif;-webkit-print-color-adjust:exact
 .kicker{position:absolute;left:7mm;top:8mm;font-size:5.6pt;letter-spacing:.42em;font-weight:600;color:rgba(255,255,255,.72)}
 .name{position:absolute;left:7mm;top:12.6mm;font-size:17pt;font-weight:800;letter-spacing:-.01em}
 .bar{position:absolute;left:7.2mm;top:21.4mm;width:13mm;height:.7mm;background:${c.accent}}
-.role{position:absolute;left:7mm;top:23.6mm;font-size:7.2pt;color:rgba(255,255,255,.78)}
+.role{position:absolute;left:7mm;top:23.6mm;font-size:7.2pt;line-height:1.45;color:rgba(255,255,255,.78)}
+.motto{position:absolute;right:7mm;top:7.6mm;font-family:"DejaVu Serif",Georgia,serif;font-style:italic;font-size:7pt;color:rgba(255,255,255,.8)}
 .lines{position:absolute;left:7mm;bottom:7.4mm;font-size:6.9pt;line-height:1.55;color:#fff}
 .lines span{color:rgba(255,255,255,.55);font-size:5.8pt;margin-left:1mm}
 .hdr{position:absolute;left:0;top:0;width:96mm;height:25mm;object-fit:cover}

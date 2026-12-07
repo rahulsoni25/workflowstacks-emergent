@@ -127,8 +127,9 @@ apart from the first cards (`src=card`). Files: `<code>-voice-card-print.pdf`
 readers, missed once each in the 24-case hard tilt sweep (WeChat reader,
 steepest tilt, smallest size), and decode from the print PDF at 300 dpi.
 
-Not used from the vCard, for space: the second title "Founder,
-WorkflowStacks", the tagline "Jo dikhta hai, woh bikta hai.", LinkedIn and
+Rahul's front also carries both titles from the vCard (Founder & Director,
+FluoDigital; Founder, WorkflowStacks) and its tagline, "Jo dikhta hai, woh
+bikta hai.", top right. Not used, for space: LinkedIn and
 workflowstacks.com/rahul (the scan page links LinkedIn).
 
 ### Scan check
