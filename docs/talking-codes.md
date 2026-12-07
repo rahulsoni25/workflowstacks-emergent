@@ -1,5 +1,10 @@
 # Talking Codes (Print That Talks platform)
 
+Print That Talks, Talking Codes and Ask the Card are WorkflowStacks products,
+powered by FluoDigital. Copyright (c) 2026 WorkflowStacks, all rights
+reserved; see `LICENSE`. The brand line on every player comes from `BRAND` in
+`lib/talk.js`.
+
 Every printed QR points at `workflowstacks.com/t/<CODE>`, never at a video
 file. The code is a record that says which video plays now, so a client's
 video can be swapped without reprinting. Every scan is counted (city and
@@ -100,6 +105,31 @@ host.
 - Host a welcome-back video with the admin page's Upload (R2), not under
   `public/`, so its bytes aren't served by the site's host.
 
+### Ask the Card
+
+Up to six questions a visitor can tap, shown under the buttons as
+"Ask <first name>" (`questions` on the card; admin page, "Ask the Card"). Each
+question has a short text answer, a pre-recorded clip (e.g. the twin
+answering), or both, in English and/or Arabic. A question shows only in the
+language it is filled in for.
+
+- A text answer opens under the questions. A clip plays in the card's
+  player, with the text as its caption, and "Back to the main video"
+  returns to the film.
+- Everything is already in the page, so a tap makes no request to this site.
+  Taps and clip plays are **not counted**; the `play` and `watched` beacons
+  stay for the main video only, so the report's numbers mean what they did.
+- Upload clips with the admin page (R2), so their bytes aren't served by the
+  site's host. A clip must be a direct video file, like the main video.
+- `FLUO01` has five draft questions with text answers, all copied or
+  condensed from the live `/print-that-talks` page (pricing, "The Twin
+  level, explained", FAQ; read 2026-12-07). Rahul to approve or replace them;
+  record a twin clip for each, then add its link.
+- Next step (not built): "ask anything" with a free model on a Cloudflare
+  Worker, answering only from the card's own questions and facts, and handing
+  over to Voice reply when it can't answer. It would run off this site's host
+  and count questions there.
+
 ### Google Sheet
 
 Every scan, play, tap and lead is appended to a Google Sheet by an Apps Script
@@ -197,3 +227,8 @@ turning alerts on for many cards.
 - Voice reply and Welcome back add no calls: the reply tap replaces the
   WhatsApp tap, and the cookie is read and set inside the page request and
   the `/go/reply` redirect. The page HTML is a few hundred bytes larger.
+- Ask the Card adds no calls: the answers are in the page and clips come
+  from R2. Measured 2026-12-07 (gzip): FLUO01's page, with five questions,
+  is 1,455 bytes larger per scan; a card without questions is 141 bytes
+  larger (the new brand line). Its styles and script are sent only to cards
+  that have questions.

@@ -1,0 +1,20 @@
+Copyright (c) 2026 WorkflowStacks. All rights reserved.
+
+This repository holds the source of workflowstacks.com, including Print That
+Talks, Talking Codes and Ask the Card, which are WorkflowStacks products
+powered by FluoDigital.
+
+The code, designs, page copy and documentation in this repository are
+proprietary to WorkflowStacks. No licence is granted to use, copy, modify,
+publish, distribute, sublicense or sell any part of them, in whole or in
+part, without written permission from WorkflowStacks. Being able to see
+this repository, for example while it is public, does not grant a licence.
+
+Third-party material in this repository belongs to its owners and stays
+under its own licence, for example:
+  - docs/cards/src/fonts/poppins/ (SIL Open Font License, OFL.txt)
+  - .claude/skills/_youtube-agent-skill/ (MIT, LICENSE in that folder)
+  - packages installed from npm, under their own licences
+Clients' videos, logos, photos and contact details belong to the clients.
+
+Permission requests: through workflowstacks.com.

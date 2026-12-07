@@ -3,8 +3,11 @@ import {
   CODES, SCANS, CODE_RE, normCode, isBot, deviceOf, locationOf, visitorId,
   prefersArabic, sendScanAlert, whatsappConfigured, findCard,
   SOCIALS, cardActions, cleanSrc, wantsSheet, sendToSheets, afterResponse,
-  readVisit, visitCookie, todayKey,
+  readVisit, visitCookie, todayKey, askItems, askName, BRAND,
 } from '../../../lib/talk'
+
+// Copyright (c) 2026 WorkflowStacks. All rights reserved. See LICENSE.
+// Print That Talks by WorkflowStacks, powered by FluoDigital.
 
 // The page behind every Print That Talks QR: workflowstacks.com/t/<CODE>.
 // Looks up which video the code plays now, logs the scan and returns a small
@@ -22,6 +25,11 @@ import {
 // on the visitor's phone (lib/talk.js: readVisit) lets a second scan greet
 // them and play the card's welcome-back video, if it has one. Both work
 // inside the requests the page already makes: no new calls, nothing stored.
+//
+// Ask the Card: up to six questions the visitor can tap. The answer (a short
+// text, a pre-recorded clip, or both) is already in the page, so a tap makes
+// no request to this site. Clip plays are not counted; the play and watched
+// beacons stay for the card's main video only.
 export const dynamic = 'force-dynamic'
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
@@ -42,6 +50,22 @@ const ICONS = {
   website: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/>',
   reply: '<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/>',
 }
+// Styles for Ask the Card, sent only to cards that have questions.
+const ASK_CSS = `.ask{width:100%;max-width:460px;margin-top:18px}
+.ask h2{font-size:19px;margin:0}
+.asub{margin:2px 0 10px;color:var(--soft);font-size:14px}
+.qs{display:flex;flex-wrap:wrap;gap:8px}
+.q{font:600 15px/1.3 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 15px;min-height:44px;cursor:pointer;text-align:start;display:inline-flex;align-items:center;gap:8px}
+.q[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.qt{width:0;height:0;border-left:9px solid var(--acc);border-top:6px solid transparent;border-bottom:6px solid transparent;flex:0 0 auto}
+[dir=rtl] .qt{transform:scaleX(-1)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ans{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-inline-start:3px solid var(--acc);border-radius:14px;padding:14px 16px}
+.aq{margin:0 0 6px;font-weight:700}
+.at{margin:0}
+.ans .again{padding-inline-start:0}
+.q:focus-visible{outline:3px solid #fff;outline-offset:3px}`
+
 const icon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`
 
 function notFound() {
@@ -62,7 +86,8 @@ function place({ city, country }) {
 
 const STRINGS = {
   en: {
-    play: 'Tap to play with sound', hi: 'Hi', switchTo: 'عربي', made: 'Made with Print That Talks',
+    play: 'Tap to play with sound', hi: 'Hi', switchTo: 'عربي', by: 'by', powered: 'Powered by',
+    ask: (n) => (n ? `Ask ${n}` : 'Ask a question'), askSub: 'Tap a question', back: 'Back to the main video', clip: 'Video answer',
     privacy: 'Scans and button taps are counted anonymously (city and device only).',
     privacyLead: 'Your name and number are saved only if you send them.',
     privacyVisit: 'Your phone keeps a small note of your visits so the card can welcome you back.',
@@ -84,7 +109,8 @@ const STRINGS = {
   },
   // Arabic: to be checked by a native speaker before client use.
   ar: {
-    play: 'اضغط للتشغيل مع الصوت', hi: 'مرحباً', switchTo: 'English', made: 'صُنع بواسطة Print That Talks',
+    play: 'اضغط للتشغيل مع الصوت', hi: 'مرحباً', switchTo: 'English', by: 'من', powered: 'بدعم من',
+    ask: (n) => (n ? `اسأل ${n}` : 'اطرح سؤالاً'), askSub: 'اضغط على سؤال', back: 'العودة إلى الفيديو الرئيسي', clip: 'إجابة بالفيديو',
     privacy: 'نحسب المشاهدات والنقرات بشكل مجهول (المدينة ونوع الجهاز فقط).',
     privacyLead: 'لا نحفظ اسمك أو رقمك إلا إذا أرسلتهما بنفسك.',
     privacyVisit: 'يحتفظ هاتفك بملاحظة صغيرة عن زياراتك لترحّب بك البطاقة عند عودتك.',
@@ -192,11 +218,21 @@ export async function GET(request, { params }) {
     const d = new Date(`${k.slice(0, 4)}-${k.slice(4, 6)}-${k.slice(6, 8)}T12:00:00Z`)
     return Number.isNaN(d.getTime()) ? '' : new Intl.DateTimeFormat(lang === 'ar' ? 'ar-AE' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' }).format(d)
   })()
+  const mainSrc = videoSrc + (poster || videoSrc.includes('#') ? '' : '#t=0.1')
+
+  // Ask the Card.
+  const qa = askItems(card, lang)
+  const tri = '<span class="qt" aria-hidden="true"></span>'
+  const ask = qa.length ? `<section class="ask" aria-labelledby="askh"><h2 id="askh">${esc(t.ask(askName(card)))}</h2><p class="asub">${esc(t.askSub)}</p>
+<div class="qs">${qa.map((x, i) => `<button class="q" type="button" data-i="${i}" aria-pressed="false" aria-controls="ans">${x.v ? tri : ''}<span>${esc(x.q)}</span>${x.v ? `<span class="vh">(${esc(t.clip)})</span>` : ''}</button>`).join('')}</div>
+<div class="ans" id="ans" aria-live="polite" hidden><p class="aq" id="aq"></p><p class="at" id="at"></p><button class="again" id="back" type="button" hidden>${esc(t.back)}</button></div></section>` : ''
+
   const hello = returning
     ? `<span class="hi">${esc(t.welcome(card.greeting))}</span>${firstSeen ? `<span class="since">${esc(t.since(firstSeen))}</span>` : ''}`
     : card.greeting ? `<span class="hi">${esc(t.hi)} ${esc(card.greeting)} 👋</span>` : ''
 
   const html = `<!doctype html>
+<!-- ${BRAND.product} · (c) 2026 ${BRAND.owner}. All rights reserved. Powered by ${BRAND.poweredBy}. -->
 <html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="robots" content="noindex,nofollow">
@@ -225,6 +261,7 @@ video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .act.hot{background:var(--acc);border-color:var(--acc);color:#05201d}.act.hot svg{color:#05201d}
 .rhint{width:100%;max-width:460px;margin:8px 0 0;color:var(--soft);font-size:13px;text-align:center}
 .since{font-size:14px;font-weight:600;opacity:.85;margin-top:-8px}
+${qa.length ? ASK_CSS : ''}
 .end{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:24px;background:rgba(8,8,10,.88);text-align:center}
 .end h2{margin:0 0 4px;font-size:22px}
 .end .acts{grid-template-columns:1fr;max-width:260px;margin:0}
@@ -258,7 +295,7 @@ footer a{color:var(--soft)}
 </style></head><body>
 <header><h1>${esc(title)}</h1>${hasOther ? `<a class="lang" href="${esc(switchHref)}" lang="${other}">${esc(t.switchTo)}</a>` : ''}</header>
 <div class="stage">
-<video id="v" playsinline preload="metadata"${poster ? ` poster="${esc(poster)}"` : ''} src="${esc(videoSrc + (poster || videoSrc.includes('#') ? '' : '#t=0.1'))}"></video>
+<video id="v" playsinline preload="metadata"${poster ? ` poster="${esc(poster)}"` : ''} src="${esc(mainSrc)}"></video>
 <button class="over" id="o" type="button" aria-label="${esc(t.play)}">
 ${hello}
 <span class="btn"><span class="tri" aria-hidden="true"></span>${esc(t.play)}</span>
@@ -267,6 +304,7 @@ ${actions.length ? `<div class="end" id="end" hidden><h2>${esc(t.thanksWatching)
 </div>
 ${tiles}
 ${replyHint}
+${ask}
 ${cta ?`<a class="cta" href="${esc(go('cta'))}" rel="noopener">${esc(cta.label)}</a>` : ''}
 ${socials.length ? `<div class="socials"><span>${esc(t.follow)}</span>${socials.map((k) => `<a class="soc" href="${esc(go(k))}" target="_blank" rel="noopener">${esc(SOCIALS[k].label)}</a>`).join('')}</div>` : ''}
 ${lead ? `<details class="lead" id="lead"><summary>${esc(t.leadOpen)}</summary>
@@ -279,15 +317,29 @@ ${lead ? `<details class="lead" id="lead"><summary>${esc(t.leadOpen)}</summary>
 <label class="agree"><input name="consent" type="checkbox"><span>${esc(t.consent(owner))}</span></label>
 <button class="send" type="submit">${esc(t.send)}</button>
 </form><p class="msg" id="lm" role="status" aria-live="polite"></p></details>` : ''}
-<footer><p>${esc(t.privacy)} ${esc(t.privacyVisit)}${lead ? ` ${esc(t.privacyLead)}` : ''}</p><p><a href="/print-that-talks?src=player">${esc(t.made)}</a></p></footer>
+<footer><p>${esc(t.privacy)} ${esc(t.privacyVisit)}${lead ? ` ${esc(t.privacyLead)}` : ''}</p><p><a href="/print-that-talks?src=player"><bdi>${esc(BRAND.product)}</bdi></a> ${esc(t.by)} <bdi>${esc(BRAND.owner)}</bdi> · ${esc(t.powered)} <a href="${esc(BRAND.poweredByUrl)}" target="_blank" rel="noopener"><bdi>${esc(BRAND.poweredBy)}</bdi></a></p></footer>
 <script>
 (function(){var v=document.getElementById('v'),o=document.getElementById('o'),e=document.getElementById('end');
-var GO=${js(goBase)},Q=${js(goQs)},TRACK=${!preview},played=false,watched=false;
+var GO=${js(goBase)},Q=${js(goQs)},TRACK=${!preview},played=false,watched=false,cur=-1;
 function ping(a){if(!TRACK||!navigator.sendBeacon)return;try{navigator.sendBeacon(GO+a+Q)}catch(x){}}
 o.addEventListener('click',function(){o.hidden=true;v.controls=true;v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){o.hidden=false})});
-v.addEventListener('play',function(){if(e)e.hidden=true;if(!played){played=true;ping('play')}});
-v.addEventListener('ended',function(){v.controls=true;if(!watched){watched=true;ping('watched')}if(e){e.hidden=false;var f=e.querySelector('a');if(f)f.focus()}});
+v.addEventListener('play',function(){if(e)e.hidden=true;if(cur<0&&!played){played=true;ping('play')}});
+v.addEventListener('ended',function(){v.controls=true;if(cur>=0)return;if(!watched){watched=true;ping('watched')}if(e){e.hidden=false;var f=e.querySelector('a');if(f)f.focus()}});
 var ag=document.getElementById('again');if(ag)ag.addEventListener('click',function(){e.hidden=true;v.currentTime=0;v.play()});
+${qa.length ? `// Ask the Card: answers are in the page; a clip swaps into the player.
+var QA=${js(qa)},MAIN=${js({ src: mainSrc, poster: poster || '' })},box=document.getElementById('ans');
+if(box){var bq=document.getElementById('aq'),bt=document.getElementById('at'),bb=document.getElementById('back'),qs=document.querySelectorAll('.q');
+ var main=function(){cur=-1;v.pause();v.src=MAIN.src;if(MAIN.poster)v.setAttribute('poster',MAIN.poster);v.controls=false;o.hidden=false;bb.hidden=true};
+ Array.prototype.forEach.call(qs,function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i'),x=QA[i];if(!x)return;
+  Array.prototype.forEach.call(qs,function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});
+  bq.textContent=x.q;bt.textContent=x.a;bt.hidden=!x.a;box.hidden=false;
+  if(x.v){cur=i;if(e)e.hidden=true;o.hidden=true;v.removeAttribute('poster');v.src=x.v;v.controls=true;v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});bb.hidden=false;
+   try{v.parentNode.scrollIntoView({behavior:'smooth',block:'start'})}catch(z){}}
+  else if(cur>=0)main();
+ })});
+ bb.addEventListener('click',function(){main();Array.prototype.forEach.call(qs,function(c){c.setAttribute('aria-pressed','false')});box.hidden=true;o.focus()});
+}` : ''}
+
 var f=document.getElementById('lf');if(!f)return;
 var T=${js({ sending: t.sending, thanks: t.thanks(owner), preview: t.preview, name: t.errName, contact: t.errContact, email: t.errEmail, phone: t.errPhone, consent: t.errConsent, fail: t.errFail })};
 var D=${js({ code, l: lang, src, preview })};

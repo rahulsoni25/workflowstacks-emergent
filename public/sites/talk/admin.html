@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Talking Codes admin · Print That Talks · (c) 2026 WorkflowStacks. All rights reserved. Powered by FluoDigital. -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -99,6 +100,9 @@ ol.steps{margin:8px 0 0;padding-inline-start:22px;display:grid;gap:6px}
 <label>Welcome-back video (Arabic) <small>Optional</small><div class="up"><input id="f-rar" placeholder="https://…"><button class="alt" type="button" data-up="f-rar" data-accept="video/*">Upload</button></div></label>
 <label>Client's own Google Sheet <small>Optional. The Apps Script web app link from the client's sheet; your master sheet gets every code anyway.</small><input id="f-sheetUrl" placeholder="https://script.google.com/macros/s/…/exec"></label>
 </fieldset>
+<h3>Ask the Card: questions visitors can tap</h3>
+<p class="hint" style="margin:0 0 12px">Up to 6, shown under the video as “Ask &lt;first name&gt;”. Each needs a question plus a short answer, a clip, or both; the answer text is also the clip's caption. A question shows only in the language it is filled in for. Answers are already in the page, so a tap adds no request to this site and is not counted. Upload clips so they play from R2, not this site's host.</p>
+<div id="qa" class="list"></div>
 <div class="bar" style="margin-top:14px"><button type="submit" id="save">Save code</button><button type="button" class="alt" id="reset">Clear form</button><span class="okmsg" id="saved" aria-live="polite"></span></div>
 </form>
 
@@ -135,6 +139,16 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 const ORIGIN=location.origin;
 const SOC=['instagram','linkedin','facebook','youtube','tiktok','x'];
+const QN=6;
+$('qa').innerHTML=Array.from({length:QN},(_,i)=>`<fieldset class="card" style="background:var(--bg);border:1px solid var(--line)"><legend style="font-weight:700;padding:0 6px">Question ${i+1}</legend><div class="grid">
+<label>Question (English)<input id="q${i}-qen" maxlength="90" placeholder="${i?'':'e.g. What does it cost?'}"></label>
+<label>Answer (English) <small>A few sentences</small><textarea id="q${i}-aen" maxlength="500" style="min-height:72px"></textarea></label>
+<label>Clip (English) <small>Optional video answer, .mp4</small><div class="up"><input id="q${i}-ven" placeholder="https://…"><button class="alt" type="button" data-up="q${i}-ven" data-accept="video/*">Upload</button></div></label>
+<label>Question (Arabic)<input id="q${i}-qar" maxlength="90" dir="rtl"></label>
+<label>Answer (Arabic)<textarea id="q${i}-aar" maxlength="500" dir="rtl" style="min-height:72px"></textarea></label>
+<label>Clip (Arabic)<div class="up"><input id="q${i}-var" placeholder="https://…"><button class="alt" type="button" data-up="q${i}-var" data-accept="video/*">Upload</button></div></label>
+</div></fieldset>`).join('');
+const qv=(i,k)=>$(`q${i}-${k}`).value.trim();
 let secret='',codes=[],cfg={};
 try{secret=sessionStorage.getItem('talk-admin')||''}catch(e){}
 const api=(path,opts={})=>fetch(path,{...opts,cache:'no-store',headers:{'x-admin-secret':secret,'Content-Type':'application/json',...(opts.headers||{})}});
@@ -147,7 +161,7 @@ function render(){
  const rows=codes.filter(c=>!q||[c.name,c.client,c.code,c.greeting,c.title].join(' ').toLowerCase().includes(q));
  $('list').innerHTML=rows.length?rows.map(c=>`<article class="row${c.active?'':' inactive'}">
  <div class="top"><b>${esc(c.name||'(no name)')}${c.greeting?` · Hi ${esc(c.greeting)}`:''}</b><span class="code">${esc(c.code)}</span></div>
- <div class="meta">${c.builtin?'Built-in demo (save it to edit) · ':''}${c.client?esc(c.client)+' · ':''}${c.builtin?'':`${c.scans||0} scan${c.scans===1?'':'s'} · `}${c.active?'Active':'Off'}${c.videos?.ar?' · EN + AR':''}${c.alertPhone?' · WhatsApp alerts on':''}${c.builtin?'':` · ${c.taps||0} tap${c.taps===1?'':'s'} · ${c.leads||0} lead${c.leads===1?'':'s'}`}${c.leadForm?' · form on':''}${c.sheetUrl?' · own sheet':''} · since ${esc(when(c.createdAt))}</div>
+ <div class="meta">${c.builtin?'Built-in demo (save it to edit) · ':''}${c.client?esc(c.client)+' · ':''}${c.builtin?'':`${c.scans||0} scan${c.scans===1?'':'s'} · `}${c.active?'Active':'Off'}${c.videos?.ar?' · EN + AR':''}${c.alertPhone?' · WhatsApp alerts on':''}${c.builtin?'':` · ${c.taps||0} tap${c.taps===1?'':'s'} · ${c.leads||0} lead${c.leads===1?'':'s'}`}${c.leadForm?' · form on':''}${c.questions?.length?` · ${c.questions.length} question${c.questions.length===1?'':'s'}`:''}${c.sheetUrl?' · own sheet':''} · since ${esc(when(c.createdAt))}</div>
  <div class="acts">
   <a class="btn alt" href="/t/${encodeURIComponent(c.code)}?preview=1" target="_blank" rel="noopener">Preview</a>
   <button class="alt" data-edit="${esc(c.code)}">Edit / swap video</button>
@@ -177,7 +191,8 @@ function formBody(){
   contact:{name:$('f-cName').value,company:$('f-cCompany').value,role:$('f-cRole').value,phone:$('f-cPhone').value,email:$('f-cEmail').value.trim(),website:$('f-cWebsite').value.trim()},
   whatsapp:$('f-wa').value,waText:$('f-waText').value,socials:Object.fromEntries(SOC.map(k=>[k,$('f-s-'+k).value.trim()])),
   leadForm:$('f-leadForm').checked,sheetUrl:$('f-sheetUrl').value.trim(),
-  voiceReply:$('f-voiceReply').checked,returnVideos:{en:$('f-ren').value.trim(),ar:$('f-rar').value.trim()}};
+  voiceReply:$('f-voiceReply').checked,returnVideos:{en:$('f-ren').value.trim(),ar:$('f-rar').value.trim()},
+  questions:Array.from({length:QN},(_,i)=>({q:{en:qv(i,'qen'),ar:qv(i,'qar')},a:{en:qv(i,'aen'),ar:qv(i,'aar')},video:{en:qv(i,'ven'),ar:qv(i,'var')}}))};
 }
 function fill(c){
  $('f-code').value=c?.code||'';$('f-code').disabled=Boolean(c&&!c.builtin);
@@ -189,6 +204,7 @@ function fill(c){
  $('f-wa').value=c?.whatsapp||'';$('f-waText').value=c?.waText||'';SOC.forEach(s=>$('f-s-'+s).value=c?.socials?.[s]||'');
  $('f-leadForm').checked=Boolean(c?.leadForm);$('f-sheetUrl').value=c?.sheetUrl||'';
  $('f-voiceReply').checked=Boolean(c?.voiceReply);$('f-ren').value=c?.returnVideos?.en||'';$('f-rar').value=c?.returnVideos?.ar||'';
+ for(let i=0;i<QN;i++){const x=c?.questions?.[i]||{};$(`q${i}-qen`).value=x.q?.en||'';$(`q${i}-qar`).value=x.q?.ar||'';$(`q${i}-aen`).value=x.a?.en||'';$(`q${i}-aar`).value=x.a?.ar||'';$(`q${i}-ven`).value=x.video?.en||'';$(`q${i}-var`).value=x.video?.ar||''}
  $('formTitle').textContent=c?`Edit ${c.code}`:'New code';$('saved').textContent='';
 }
 $('form').addEventListener('submit',async e=>{
