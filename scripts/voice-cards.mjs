@@ -67,16 +67,21 @@ const CARDS = [
     glow: 'rgba(53,178,229,.26)', tint: '#eef0f7', base: AST.indigo, font: 'Poppins',
     avatar: img(`${SRC}/ast-logo.png`), avatarPos: '50% 50%', avatarFit: 'contain', avatarBg: '#fff',
     who: 'AST', whoSub: 'Dubai', dur: '0:30', wave: wave('ast01-wave.json'),
-    does: 'Watch · Visit astuae.com',
+    does: 'Watch · Save contact · WhatsApp',
     // Logo: astuae.com's footer logo (white letters, made for this indigo).
-    // Tagline: AST's film. Phone, email and address: astuae.com header and
-    // footer ("Shop No : 01, Arcade Building, Near Al Garhoud Metro Station").
+    // Name, title and photo: from the owner (2026-12-07). Tagline: AST's
+    // film. Phone, email and address: astuae.com header and footer
+    // ("Shop No : 01, Arcade Building, Near Al Garhoud Metro Station").
     front: `
       <img class="astlogo" src="${img(`${SRC}/ast-logo-white.png`)}" alt="AST">
+      <div class="face"><img src="${img(`${SRC}/ast01-rajasekhar.jpg`)}" alt=""></div>
       <div class="cmy"><i></i><i></i><i></i></div>
+      <div class="who">
+        <div class="nm">Rajasekhar</div>
+        <div class="ti">Sales Manager</div>
+      </div>
       <div class="tag">
-        <div class="t1">WE PRINT YOUR</div>
-        <div class="t2">DREAMS</div>
+        <div class="t1">WE PRINT YOUR <span class="t2">DREAMS</span></div>
         <div class="t3">where colors speak.</div>
       </div>
       <div class="lines">
@@ -88,10 +93,15 @@ const CARDS = [
 .astlogo{position:absolute;left:6.4mm;top:6.4mm;height:10mm}
 .cmy{position:absolute;left:7mm;top:18mm;display:flex;gap:.8mm}.cmy i{display:block;width:4mm;height:.7mm}
 .cmy i:nth-child(1){background:${AST.cyan}}.cmy i:nth-child(2){background:${AST.magenta}}.cmy i:nth-child(3){background:${AST.yellow}}
-.tag{position:absolute;left:7mm;top:20.6mm}
-.tag .t1{font-size:7pt;font-weight:700;letter-spacing:.06em}
-.tag .t2{font-size:18pt;font-weight:800;line-height:1.05;letter-spacing:.01em;background:linear-gradient(90deg,${AST.cyan},${AST.magenta} 55%,${AST.yellow});-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag .t3{font-style:italic;font-size:7.4pt;color:rgba(255,255,255,.85);margin-top:.2mm}
+.face{position:absolute;right:7mm;top:6.4mm;width:21mm;height:21mm;border-radius:50%;padding:.55mm;background:conic-gradient(from 210deg,${AST.cyan},${AST.magenta},${AST.yellow},${AST.cyan})}
+.face img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:.6mm solid ${AST.indigo}}
+.who{position:absolute;left:7mm;top:19.4mm}
+.who .nm{font-size:15pt;font-weight:800;line-height:1.1;letter-spacing:-.005em}
+.who .ti{font-size:7.2pt;font-weight:600;color:${AST.cyan};letter-spacing:.03em;margin-top:.3mm}
+.tag{position:absolute;left:7mm;top:30.8mm}
+.tag .t1{font-size:6.6pt;font-weight:700;letter-spacing:.06em}
+.tag .t2{font-weight:800;background:linear-gradient(90deg,${AST.cyan},${AST.magenta} 55%,${AST.yellow});-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag .t3{font-style:italic;font-size:6.2pt;color:rgba(255,255,255,.8);margin-top:.1mm}
 .lines{font-size:6.6pt;line-height:1.5}
 .lines .addr{font-size:6pt;color:rgba(255,255,255,.72);line-height:1.4;margin-top:.3mm}
 .note{width:34mm}.note .s{white-space:nowrap;font-size:5.2pt}`,

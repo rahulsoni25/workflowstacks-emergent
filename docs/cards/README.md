@@ -134,7 +134,10 @@ pages, text at least 4 mm inside the trim), from `scripts/voice-cards.mjs`:
   ("Rahul Soni sent you a voice note · 0:38 · Turn over to play") bottom
   right, where the eye ends. No QR on the front: one code, one action.
   Rahul's details are from `public/sites/rahul/rahul-soni.vcf`. AST's front:
-  logo, "We print your DREAMS, where colors speak." (AST's film), and the
+  logo; Rajasekhar, Sales Manager, with his photo
+  (`src/ast01-rajasekhar.jpg`, 494 px, about 600 dpi at 21 mm; name, title
+  and photo from the owner); "We print your DREAMS, where colors speak."
+  (AST's film); and the
   phone, email and address from astuae.com's header and footer
   (+971 55 508 3438, info@astuae.com, "Shop No : 01, Arcade Building, Near Al
   Garhoud Metro Station"). Have AST confirm these before printing.
