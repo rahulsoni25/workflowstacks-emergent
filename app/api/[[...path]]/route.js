@@ -1,7 +1,7 @@
 import { MongoClient } from 'mongodb';
 import { v4 as uuidv4 } from 'uuid';
-import { isSpamRepo, classifyContentType, TOOLS_ONLY } from '../../../lib/catalog-gates';
-import { tokenize as tokenizeSearch } from '../../../lib/search-tokens';
+import { isSpamRepo, classifyContentType, isJunkListing, TOOLS_ONLY, NOT_WITHDRAWN } from '../../../lib/catalog-gates';
+import { tokenize as tokenizeSearch, queryForms, exactMatchFilter, rankSearchMatches } from '../../../lib/search-tokens';
 import { rateLimit } from '../../../lib/rate-limit';
 import { TEMPLATES, matchTemplate } from '../../../lib/templates';
 import { screenSubmission } from '../../../lib/content-safety';
@@ -1054,9 +1054,12 @@ export async function GET(request) {
       // Quality gate: only show published listings (unless ?all=true).
       // Learning material lives on the /learn shelf (?type=resource), never
       // in the skills library — mega-list repos were drowning real tools.
-      let query = searchParams.get('all') === 'true' ? {} : { published: { $ne: false }, ...TOOLS_ONLY };
+      const showAll = searchParams.get('all') === 'true';
+      let visible = showAll ? {} : { published: { $ne: false } };
+      let query = showAll ? {} : { ...TOOLS_ONLY };
       if (searchParams.get('type') === 'resource') {
-        query = { published: { $ne: false }, content_type: 'resource' };
+        visible = { published: { $ne: false } };
+        query = { content_type: 'resource' };
       }
       if (category && category !== 'all') {
         query.category = category;
@@ -1065,6 +1068,11 @@ export async function GET(request) {
       if (searchParams.get('free') === 'true') {
         query.is_premium = { $ne: true };
       }
+      const tokens = search ? tokenizeSearch(search) : [];
+      const forms = search ? queryForms(search) : null;
+      // Exact identifier lookups (built below) reuse the base filters without
+      // the token clauses, and are fetched on their own further down.
+      let exactQuery = null;
       if (search) {
         // Per-token matching across the fields a visitor actually thinks in.
         // Previously the ENTIRE phrase was one regex over name/description, so
@@ -1073,21 +1081,52 @@ export async function GET(request) {
         // box, the MCP connector and the builder all hit this path. OR across
         // tokens and fields guarantees recall; the existing trending/stars
         // sort keeps the best matches on top (same shape as /api/search-skills).
-        const tokens = tokenizeSearch(search);
         const fields = ['name', 'title_human', 'description', 'description_human', 'category', 'github_topics'];
+        let tokenOr;
         if (tokens.length) {
-          query.$or = tokens.flatMap((t) => {
+          tokenOr = tokens.flatMap((t) => {
             const re = escapeRegex(t);
             return fields.map((f) => ({ [f]: { $regex: re, $options: 'i' } }));
           });
         } else {
           // Short/noise-only queries ("ai", "go") keep the old whole-phrase match.
           const searchSafe = escapeRegex(search);
-          query.$or = [
+          tokenOr = [
             { name: { $regex: searchSafe, $options: 'i' } },
             { description: { $regex: searchSafe, $options: 'i' } }
           ];
         }
+        if (forms) {
+          // A query that IS a listing's slug, name or title — in any spelling:
+          // "lemo-opuscar", "Lemo Opuscar", "lemoopuscar" — must find that
+          // listing. The token clauses alone cannot promise that: the joined
+          // spelling matches no token, and a hit ranks like any listing that
+          // mentions both words. So exact matches get their own clause here
+          // and their own fetch (exactQuery), and rankSearchMatches() puts
+          // them first.
+          //
+          // The exact clause does not require `published`. A new repo stays
+          // published:false until the rewrite judge passes its copy — 1,406
+          // of 4,284 listings on 2026-12-08, lemo-opuscar (18,978 stars,
+          // added 2026-10-09) among them — yet its page and
+          // GET /api/skills/<slug>, and so the MCP's get_skill, serve it. A
+          // search for the exact slug is a lookup, not discovery, so it
+          // serves it too. What stays out is what was withdrawn on purpose
+          // (NOT_WITHDRAWN: trust-gate spam and junk, an admin's
+          // hidden_reason, dead repos, blocked submissions). Token matches
+          // keep requiring `published`, so drafts do not reach browsing.
+          const exactVisible = showAll ? {} : NOT_WITHDRAWN;
+          exactQuery = { ...query, ...exactVisible, $or: exactMatchFilter(forms) };
+          query.$or = [
+            { ...visible, $or: tokenOr },
+            { ...exactVisible, $or: exactMatchFilter(forms) },
+          ];
+        } else {
+          Object.assign(query, visible);
+          query.$or = tokenOr;
+        }
+      } else {
+        Object.assign(query, visible);
       }
       // Optional server-side pre-filter — lets a caller like the sitemap
       // (which only wants the small slice passing its quality gate) avoid
@@ -1165,33 +1204,26 @@ export async function GET(request) {
           quality: { rewrite_score: -1, github_stars: -1 },
         };
         const sortSpec = SORT_SPECS[sortKey] || SORT_SPECS.trending;
-        const searchTokens = search ? tokenizeSearch(search) : [];
-        if (searchTokens.length >= 1) {
+        if (tokens.length >= 1) {
           // The OR-across-tokens query buys recall, but sorting the matches
           // by stars alone let one common token ("automation") drown the one
           // that carried the intent ("n8n"): a live audit of "n8n automation"
           // got a trading bot and a Docker updater. Re-rank a bounded window
           // by how many distinct tokens each doc matches (name/title/slug
-          // count most), then fall back to the requested sort.
+          // count most), then fall back to the requested sort — with exact
+          // slug/name/title matches first (rankSearchMatches, in
+          // lib/search-tokens.js, where it is unit-tested). Exact matches are
+          // fetched separately: among hundreds of partial matches a low-star
+          // exact match can sit outside the window.
           const window = Math.min(offset + limit + 150, 400);
-          const [candidates, count] = await Promise.all([
+          const [candidates, count, exact] = await Promise.all([
             col.find(query, { projection: LIST_PROJECTION }).sort(sortSpec).limit(window).toArray(),
             col.countDocuments(query),
+            exactQuery ? col.find(exactQuery, { projection: LIST_PROJECTION }).limit(5).toArray() : [],
           ]);
-          const scored = candidates.map((s, idx) => {
-            const strong = `${s.name || ''} ${s.title_human || ''} ${s.slug || ''}`.toLowerCase();
-            const mid = `${s.category || ''} ${(s.github_topics || []).join(' ')}`.toLowerCase();
-            const weak = `${s.description || ''} ${s.description_human || ''}`.toLowerCase();
-            let matched = 0, weight = 0;
-            for (const t of searchTokens) {
-              const inStrong = strong.includes(t), inMid = mid.includes(t), inWeak = weak.includes(t);
-              if (inStrong || inMid || inWeak) matched++;
-              weight += inStrong ? 3 : inMid ? 2 : inWeak ? 1 : 0;
-            }
-            return { s, matched, weight, idx };
-          });
-          scored.sort((a, b) => b.matched - a.matched || b.weight - a.weight || a.idx - b.idx);
-          skills = scored.slice(offset, offset + limit).map((x) => x.s);
+          const seen = new Set(exact.map((e) => String(e._id)));
+          const pool = [...exact, ...candidates.filter((c) => !seen.has(String(c._id)))];
+          skills = rankSearchMatches(pool, { tokens, forms }).slice(offset, offset + limit);
           total = count;
         } else {
           [skills, total] = await Promise.all([
@@ -1550,6 +1582,28 @@ export async function GET(request) {
           if (type === 'resource') retroResources++; else retroTools++;
         }
       }
+      // Junk-description pass (2026-12-08). The search auto-discovery path
+      // published github.com/sugeth/xxx — a 164 KB IPTV playlist stored as
+      // its description — because isSpamRepo() only knew fork-farms and ToS
+      // automation. isJunkListing() (lib/catalog-gates.js) now rejects a
+      // description that is machine data rather than a sentence; this applies
+      // that one rule to what is already listed. Fork-ratio is NOT re-applied
+      // here: it ran on every doc once (at ingest or in the pass above) and a
+      // repo's ratio drifts. Reversible: hidden, not deleted, with the rule in
+      // hidden_reason. Preview the set first: node scripts/trust-gate-audit.mjs
+      let junkHidden = 0;
+      const junkCandidates = await database.collection('skills')
+        .find({ hidden: { $ne: true } }, { projection: { _id: 1, description: 1 } })
+        .toArray();
+      for (const doc of junkCandidates) {
+        const reason = isJunkListing(doc);
+        if (!reason) continue;
+        await database.collection('skills').updateOne(
+          { _id: doc._id },
+          { $set: { published: false, hidden: true, hidden_reason: `trust-gate: ${reason}` } }
+        );
+        junkHidden++;
+      }
       const remaining = await database.collection('skills').countDocuments();
       return Response.json({
         success: true,
@@ -1557,7 +1611,7 @@ export async function GET(request) {
         removedTestUploads: tests.deletedCount,
         removedTestSubscribers: subs.deletedCount,
         strippedFabricatedMetrics: metrics.modifiedCount,
-        trustGate: { hidden: retroHidden, reshelvedAsResources: retroResources, confirmedTools: retroTools },
+        trustGate: { hidden: retroHidden, junkHidden, reshelvedAsResources: retroResources, confirmedTools: retroTools },
         skillsRemaining: remaining
       });
     }

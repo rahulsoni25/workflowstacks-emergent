@@ -1,0 +1,23 @@
+name: Unit tests
+
+# Pure helpers under lib/ (search ranking, catalog trust gates) have node:test
+# suites in tests/. No install step: the tests import lib files directly and
+# need no dependencies. Node 22 so .js files with ESM syntax load unflagged.
+# Nothing here calls the site, so docs/COSTS.md rule 6 does not apply.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test

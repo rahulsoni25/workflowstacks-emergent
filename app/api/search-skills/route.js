@@ -7,7 +7,8 @@
 // show WHY each result is relevant.
 
 import { MongoClient } from 'mongodb'
-import { TOOLS_ONLY } from '../../../lib/catalog-gates'
+import { TOOLS_ONLY, NOT_WITHDRAWN } from '../../../lib/catalog-gates'
+import { tokenize, queryForms, isExactMatch, exactMatchFilter } from '../../../lib/search-tokens'
 
 const client = new MongoClient(process.env.MONGO_URL)
 let db
@@ -20,34 +21,8 @@ async function connectDB() {
   return db
 }
 
-// Tokenize + stem the query for fuzzier matching. Drops noise words and short
-// tokens, lowercases everything, and reduces "transcribed/transcribing/transcription"
-// to their shared root so all three forms hit the same skill.
-const NOISE = new Set([
-  'the','a','an','my','your','our','for','of','to','from','with','in','on','at',
-  'is','are','be','can','do','i','we','you','it','that','this','and','or','but',
-  'how','what','when','where','want','need','please','help','make','build','create',
-  'use','using','about','some','any','find','show','give','let','tell','best','top','good',
-])
-function lightStem(t) {
-  // Cheap suffix stripping — good enough for our domain
-  return t
-    .replace(/(ization|isation|ations|ation)$/i, 'ate')
-    .replace(/(ribed|ribing|ription)$/i, 'ribe')
-    .replace(/(ies)$/i, 'y')
-    .replace(/(ing|ed|es|s)$/i, '')
-}
-function tokenize(q) {
-  return Array.from(new Set(
-    String(q || '')
-      .toLowerCase()
-      .replace(/[^a-z0-9\s]/g, ' ')
-      .split(/\s+/)
-      .filter(t => t.length >= 3 && !NOISE.has(t))
-      .map(lightStem)
-      .filter(t => t.length >= 3)
-  ))
-}
+// Tokenizer (noise words, light stemming) is shared with /api/skills?search=
+// — see lib/search-tokens.js, which also holds the exact-identifier helpers.
 
 // Pick the best matched snippet to show the user WHY this hit. We look for the
 // query terms inside the explainer fields and return a short excerpt around them.
@@ -117,12 +92,28 @@ export async function POST(request) {
     rewrite_score: 1, installs: 1, is_premium: 1, price: 1,
   }
 
+  // A query that IS a listing's slug, name or title (any spelling) must find
+  // it. Exact matches get their own clause — without `published`, because the
+  // listing's page and the MCP's get_skill already serve rewrite drafts; see
+  // NOT_WITHDRAWN in lib/catalog-gates.js — and their own fetch, because the
+  // 150-candidate window below is unsorted and could cut the exact match
+  // before ranking. Same rule as /api/skills?search=.
+  const forms = queryForms(query)
+  const visible = { hidden: { $ne: true }, published: { $ne: false } }
+  const exactFilter = forms ? { ...TOOLS_ONLY, ...NOT_WITHDRAWN, $or: exactMatchFilter(forms) } : null
+  const filter = forms
+    ? { ...TOOLS_ONLY, $or: [{ ...visible, $or: ors }, { ...NOT_WITHDRAWN, $or: exactMatchFilter(forms) }] }
+    : { ...visible, ...TOOLS_ONLY, $or: ors }
   let candidates = []
   try {
-    candidates = await database.collection('skills')
-      .find({ $or: ors, hidden: { $ne: true }, published: { $ne: false }, ...TOOLS_ONLY }, { projection })
-      .limit(150) // pull a wider set, then rank in JS
-      .toArray()
+    const col = database.collection('skills')
+    candidates = await col.find(filter, { projection }).limit(150).toArray() // pull a wider set, then rank in JS
+    if (exactFilter) {
+      const seen = new Set(candidates.map((c) => String(c._id)))
+      for (const e of await col.find(exactFilter, { projection }).limit(5).toArray()) {
+        if (!seen.has(String(e._id))) candidates.push(e)
+      }
+    }
   } catch (e) {
     return Response.json({ query, results: [], error: e.message }, { status: 500 })
   }
@@ -157,6 +148,9 @@ export async function POST(request) {
         if (t.includes(tok)) score += w
       }
     }
+    // The query is this listing's own identifier: rank it above every
+    // partial match (the per-token weights above sum to about 100).
+    if (forms && isExactMatch(s, forms)) score += 1000
     // Tiny tiebreaker: popular skills win when scores are close
     score += Math.log10(Math.max(1, s.github_stars || 0)) * 0.5
     return score
