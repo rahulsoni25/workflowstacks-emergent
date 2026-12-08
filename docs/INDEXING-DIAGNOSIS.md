@@ -140,7 +140,7 @@ Two things in the code were making this worse:
 - No `noindex` header or tag on the pages Google is not indexing.
 - The crawler used for the weekly report saw 0 non-200 internally linked pages
   in every report since 10 Sep, so there was no multi-day outage at report
-  time. Whether Vercel's Hobby-plan overage in September (`docs/COSTS.md:3-5`)
+  time. Whether Vercel's Hobby-plan overage in September (`docs/COSTS.md`)
   paused the project on other days can only be seen in Search Console's crawl
   stats (§3).
 
@@ -184,9 +184,10 @@ Nothing above deploys until the Monday release (`docs/COSTS.md`).
    `github.com/workflowstacks`, `discord.gg/workflowstacks` in
    `components/Footer.js`). Dead profile links are a trust signal in the wrong
    direction.
-6. **Vercel plan.** Hobby is for non-commercial use and the site takes
-   payments (`docs/COSTS.md:47-51`); the September overage can pause the
-   project, which Googlebot experiences as an outage. Pro removes both risks.
+6. **Vercel plan.** Done: the site is on Pro (confirmed 2026-12-08). Hobby
+   is for non-commercial use and the site takes payments (`docs/COSTS.md`,
+   "Why Pro"); Hobby's overage could pause the project, which Googlebot
+   experiences as an outage.
 7. **GA4 is live** (the owner's GA4 report shows data from 2026-10-04, the
    day PR #63 shipped). Baseline: ~25–60 views/day, ~100 on Mondays, which
    is when the Hot/Top/Rising email goes out. Confirm the Monday peaks are

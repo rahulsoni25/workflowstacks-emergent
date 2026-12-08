@@ -79,8 +79,8 @@ better pages is the only path from here.
 4. **Get listed where skills.sh is listed**: the same third-party directories
    that link to skills.sh (agenticskills.io, everydev.ai, toolworthy.ai,
    mcpservers.org, openskillindex.com) accept submissions.
-5. **Vercel Pro**: Hobby is non-commercial and pauses on overage; a paused
-   project is an outage to Googlebot.
+5. **Vercel Pro**: done (confirmed 2026-12-08). Hobby is non-commercial and
+   paused on overage; a paused project is an outage to Googlebot.
 
 ## 4. How we know it is working (weekly, from `reports/seo/<date>.md`)
 
