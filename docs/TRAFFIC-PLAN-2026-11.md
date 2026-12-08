@@ -4,6 +4,19 @@ Written 2026-11-23. Follows `docs/INDEXING-DIAGNOSIS.md` (2026-10-20) and
 `docs/STRATEGY.md`. Every number has its source next to it. Nothing here
 came from Google Analytics, which this session could not reach.
 
+## Update 2026-12-08
+
+| Metric | Value | Source |
+|---|---|---|
+| Google, 28 days to 5 Dec | 3 clicks, 40 impressions | `reports/seo/2026-12-07.md` |
+| `/` | still indexed, last crawl 4 Dec | same, URL inspection |
+| `/skills` | crawled 7 Dec, not indexed (was "unknown to Google" on 9 Nov) | same |
+| Homepage skill links carrying `noindex` | 4 of 11: rea, claude-bughunter, ecc, firecrawl (all in the Hot strip) | live fetch, 8 Dec |
+| US-only figures | not in the 7 Dec report (it has no country breakdown) | — |
+
+The 30 Nov date has passed. Everything below still applies; the code in §3
+ships with the first Monday release after it is merged.
+
 ## 1. Where traffic stands
 
 | Metric | Value | Source |
@@ -64,8 +77,8 @@ scored because the daily rewrite walks the catalog oldest-first.
 2. **Merge PR #121** ("agent-rewrite: stop LLM failures and hidden skills
    from changing what's published"). Until it ships, an LLM outage during
    the daily run can set up to 150 live skill pages to `published: false`.
-   Then merge this branch. Both ship in the 30 Nov release. To ship sooner,
-   put `[deploy]` in the merge title (`AGENTS.md`).
+   Then merge this branch. Both ship in the next Monday release. To ship
+   sooner, put `[deploy]` in the merge title (`AGENTS.md`).
 3. **Search Console:**
    - Pages report: check whether `/` is still indexed after the outage.
    - URL Inspection → Request indexing (about 10 a day): `/`, `/for/claude-code`,
