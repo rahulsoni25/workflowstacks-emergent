@@ -1,0 +1,199 @@
+# Talking Codes (Print That Talks platform)
+
+Every printed QR points at `workflowstacks.com/t/<CODE>`, never at a video
+file. The code is a record that says which video plays now, so a client's
+video can be swapped without reprinting. Every scan is counted (city and
+device only) and can send the card's owner a WhatsApp alert. Under the video
+the player can show CRM buttons (Save contact, WhatsApp, Website, social
+links) and a "leave your details" form; taps, plays and leads are counted and
+can be copied to a Google Sheet (see **CRM** below).
+
+## Pages and routes
+
+| URL | Who | What |
+|---|---|---|
+| `/t/<CODE>` | Anyone who scans | The player: greeting, EN/AR switch, buttons, details form, privacy line. Logs the scan. |
+| `/t/<CODE>/go/<action>` | The player's buttons | Counts the tap, then opens it: `save` (vCard), `whatsapp`, `website`, `cta`, `instagram`, `linkedin`, `facebook`, `youtube`, `tiktok`, `x`. POST `play` / `watched` are the player's own beacons. |
+| `/api/talk/lead` | The details form | Saves a lead (name, mobile, email, message, consent) |
+| `/sites/talk/admin.html` | You (admin secret) | Create codes, swap videos, upload, batch personal greetings, download QRs |
+| `/sites/talk/report.html?code=<CODE>&key=<key>` | The client | Their own report: scans, plays, taps, leads (no secret needed; the key is per code) |
+| `/sites/talk/report.html` | You (admin secret) | All codes |
+| `/api/talk/qr/<CODE>?src=card` | Anyone | Print QR as SVG; add `&format=png` for a 1200 px PNG |
+
+Add `?src=<where>` to a QR (card, menu, box…) to see in the report which
+printed item the scans came from. `?preview=1` plays without counting.
+
+Not counted: link-preview bots (WhatsApp, Facebook, Slack…), admin previews,
+and the language switch (it reloads with `?sw=1`).
+
+## Data
+
+- `talk_codes`: code, name, client, title, videos {en, ar}, poster, greeting,
+  cta {label, url}, alertPhone, alertMinutes, active, reportKey, scans,
+  lastAlertAt, createdAt, updatedAt. Codes are never deleted; set inactive.
+- `talk_scans`: code, at, city, region, country, device, lang, src, vid.
+  `vid` is a salted hash of IP + browser + day, used only to count unique
+  scanners; it rotates daily and the IP is never stored.
+- `talk_codes` CRM fields: contact {name, company, role, phone, email,
+  website}, whatsapp, waText, socials {instagram, linkedin, facebook, youtube,
+  tiktok, x}, leadForm, sheetUrl; counters taps, leads.
+- `talk_events`: code, action, at, city, region, country, device, lang, src,
+  vid. One row per tap or video beacon (`play`, `watched`). Anonymous, like
+  scans.
+- `talk_leads`: the same fields plus name, phone, email, message, consent.
+  Only what the visitor typed and chose to send.
+
+## CRM
+
+A scan tells us only the approximate city and the device. It never reveals
+who scanned: no name, number or email. A person is identified only when they
+choose to:
+
+- **WhatsApp**: opens a chat with the card owner with a first message typed in
+  (`waText`). When they send it, the owner has their number in WhatsApp.
+- **Leave your details**: the form (switch on with `leadForm`). Name, and a
+  mobile or an email, and a consent tick are required. Stored in `talk_leads`
+  and the sheet.
+- **Save contact**: downloads the owner's contact card (vCard). This gives the
+  visitor the owner's details, not the other way round.
+
+Each button shows only when its field is filled in. `FLUO01` and `AST01`
+(built in, in `lib/talk.js`) both have every button and the form on. AST's
+phone, WhatsApp, email and Instagram are the ones linked on astuae.com; its
+LinkedIn button is Raja Sekar's profile (the owner's choice). A
+built-in code has no report key, so AST can only see its own leads once
+`AST01` is saved in the admin page and AST is given the report link.
+
+A built-in code saved in the admin page keeps the built-in value of any field
+the saved record never set (`withBuiltinDefaults`). So `FLUO01` created on
+the current live admin page with only its video picks up the built-in buttons
+when this code is released. A field cleared in the admin page stays cleared.
+
+The Arabic button and form labels in `app/t/[code]/route.js` should be
+checked by a native speaker before a client card goes out in Arabic.
+
+### Voice reply and Welcome back
+
+Both are built so they add no requests, no storage and nothing tied to one
+host.
+
+- **Voice reply** (`voiceReply`, on for `FLUO01` and `AST01`): a highlighted
+  "Voice reply" button takes the WhatsApp button's place. It opens WhatsApp
+  with "Hi <first name>, I watched the video on your card. Here's my voice
+  note 🎙" typed in, and the visitor holds the mic to answer. The voice note
+  and their number reach the owner in WhatsApp; nothing is recorded or
+  stored here. The tap is counted as `reply` ("Voice reply") through the
+  same `/go/` redirect the WhatsApp button used, so it costs the same.
+- **Welcome back**: the page sets a cookie on the visitor's phone,
+  `tc_<CODE>` = visits.first-visit-date.replied (e.g. `2.20261207.1`), path
+  `/t/<CODE>`, one year, HttpOnly. It is read and rewritten in the page
+  request the scan already makes (and in the `/go/reply` redirect). On a
+  return scan the player says "Welcome back 👋 · First visit: 7 Dec 2026",
+  plays `returnVideos.en`/`.ar` if the card has one (otherwise the first
+  video), and the reply button reads "Continue chat" if they replied before.
+  Scans store `visit` (1 = first); the report shows "Came back". Bots,
+  previews and the language reload don't count. To see it without a cookie:
+  `/t/<CODE>?preview=1&visit=2`.
+- It recognises the same phone and browser only; a different app's browser
+  or cleared site data starts again at visit 1. The privacy line on the page
+  says the phone keeps a note of visits.
+- Host a welcome-back video with the admin page's Upload (R2), not under
+  `public/`, so its bytes aren't served by the site's host.
+
+### Google Sheet
+
+Every scan, play, tap and lead is appended to a Google Sheet by an Apps Script
+web app: `public/sites/talk/crm-sheet.txt` (the admin page copies it). The
+sheet gets three tabs: Activity (one row per event), Leads (with Status and
+Notes columns to work the list) and Summary (counts per code and per event,
+from QUERY formulas).
+
+1. Create a Google Sheet. Extensions → Apps Script. Paste the script and put a
+   long random key in `KEY`.
+2. Run `setupSheet` once and allow access.
+3. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.
+4. Master sheet, every code: Vercel env `TALK_SHEET_URL` (the web app URL) and
+   `TALK_SHEET_KEY` (the same key). The admin page shows "Google Sheet (all
+   codes): ready" once both are set.
+5. A client's own sheet, one code: "Copy client sheet script" on the code (its
+   key is that code's report key), then paste the client's web app URL into
+   "Client's own Google Sheet". Only `script.google.com/.../exec` URLs are
+   accepted.
+
+MongoDB stays the record. The sheet is a copy: if Google is slow or down, the
+row is still in the report and its CSVs. Rows are sent after the response
+(Vercel's `waitUntil`, `afterResponse` in `lib/talk.js`), so the sheet never
+delays the video.
+
+## Hosting videos on workflowstacks.com (current setup)
+
+Until R2 is set up, client videos are files in this repo:
+
+- Use-case videos already on the site, e.g.
+  `/sites/founder-avatar-studio/use-cases/ast-digital-print-center-9x16.mp4`.
+- Videos only for a card go under `public/sites/talk/media/<client>/`.
+  Encode for phones first: 576×1024 (9:16), H.264, about 1 Mbps, AAC,
+  `-movflags +faststart` (a 30 s film is about 2 MB).
+- A new file needs a commit and a production deploy before its link works.
+  Swapping a code between files that are already on the site needs no deploy.
+
+The admin page only accepts direct video files (.mp4, .m4v, .webm, .mov).
+YouTube, Google Drive, Instagram and web-page links are refused because the
+player's `<video>` tag can't play them.
+
+## Setup: video uploads (Cloudflare R2)
+
+Without this, paste video links instead (e.g. files under `/sites/…`).
+
+1. Cloudflare dashboard → R2 → create a bucket (e.g. `talk-media`).
+2. Make it public through a custom domain (e.g. `media.workflowstacks.com`),
+   or the r2.dev URL for testing.
+3. Bucket → Settings → CORS policy:
+   ```json
+   [{ "AllowedOrigins": ["https://workflowstacks.com"],
+      "AllowedMethods": ["PUT", "GET"],
+      "AllowedHeaders": ["content-type"],
+      "MaxAgeSeconds": 3600 }]
+   ```
+   Add the preview URL to AllowedOrigins while testing on a preview.
+4. R2 → Manage API tokens → create a token with Object Read & Write on that
+   bucket only.
+5. Vercel → Project → Settings → Environment Variables:
+   `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`,
+   `R2_PUBLIC_BASE` (e.g. `https://media.workflowstacks.com`).
+
+Uploads go from the browser straight to R2 with a 15-minute presigned URL;
+no file passes through Vercel. The signature is computed locally
+(`presignPut` in `lib/talk.js`, checked against botocore).
+
+## Setup: WhatsApp scan alerts (Meta WhatsApp Cloud API)
+
+1. Meta Business Manager → WhatsApp → add a dedicated business number.
+2. Create a **Utility** message template, e.g. name `card_scanned`, body:
+   `Your Print That Talks card {{1}} was just scanned: {{2}}.`
+   ({{1}} = card name, {{2}} = place and time in Dubai time).
+3. Create a permanent system-user token with `whatsapp_business_messaging`.
+4. Vercel env: `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_TEMPLATE`
+   (`card_scanned`), optional `WHATSAPP_TEMPLATE_LANG` (default `en`).
+5. In the admin page, put the owner's number on the code. Alerts are sent at
+   most once per `alertMinutes` (default 10) per code.
+
+Meta charges per template message; check current pricing for the UAE before
+turning alerts on for many cards.
+
+## Costs (docs/COSTS.md)
+
+- `/t/<CODE>` and the admin routes are `force-dynamic` route handlers: no ISR
+  output, so no ISR writes. Each scan is one short function call + 2–3 Mongo
+  writes.
+- Outbound calls: the WhatsApp send (2.5 s timeout) and the Google Sheet
+  rows (8 s timeout, after the response), both in `lib/talk.js` with
+  `cache: 'no-store'`, both from force-dynamic routes.
+- A visit is now up to three short function calls (page, `play`, `watched`)
+  plus one per tap or lead, each a Mongo insert. The sheet POST is mostly
+  waiting on Google. Check Fluid Active CPU on the Usage page after the
+  release (docs/COSTS.md).
+- Video bytes are served by R2 (or the static site), never by a function.
+- Voice reply and Welcome back add no calls: the reply tap replaces the
+  WhatsApp tap, and the cookie is read and set inside the page request and
+  the `/go/reply` redirect. The page HTML is a few hundred bytes larger.

@@ -22,6 +22,44 @@ const LANDING_PAGES = [
     path: '/ai-avatar/use-cases',
     dir: 'founder-avatar-studio/use-cases',
   },
+  {
+    // Rahul Soni's digital business card: the link behind his QR code and NFC
+    // tag (futuristic "Digital Twin" design; the earlier card is classic.html).
+    // Plays the use-case videos from founder-avatar-studio/use-cases/.
+    path: '/rahul',
+    dir: 'rahul',
+  },
+  {
+    // Print That Talks: QR-linked video for printed materials (cards, menus,
+    // packaging, invites), sold direct and through partner print studios.
+    path: '/print-that-talks',
+    dir: 'print-that-talks',
+  },
+  {
+    // FluoDigital case studies: a hub plus one folder per case study, each
+    // with its own index.html and media (what we did, how, results).
+    path: '/case-studies',
+    dir: 'case-studies',
+  },
+  {
+    path: '/case-studies/zydus-liver-ki-suno',
+    dir: 'case-studies/zydus-liver-ki-suno',
+  },
+  { path: '/case-studies/national-pageant-performance', dir: 'case-studies/national-pageant-performance' },
+  { path: '/case-studies/city-cans-social-listening', dir: 'case-studies/city-cans-social-listening' },
+  { path: '/case-studies/china-eye-care-benchmark', dir: 'case-studies/china-eye-care-benchmark' },
+  { path: '/case-studies/celebrity-fit-tamil-nadu', dir: 'case-studies/celebrity-fit-tamil-nadu' },
+  {
+    // FluoDigital product catalogue: every service with published prices.
+    path: '/catalogue',
+    dir: 'catalogue',
+  },
+  {
+    // Pitch deck for Techies Infotech (AI avatar meeting), as a web page.
+    // noindex: prospect-specific, shared by link only; not in the sitemap.
+    path: '/techies-infotech',
+    dir: 'techies-infotech',
+  },
 ]
 
 const nextConfig = {
