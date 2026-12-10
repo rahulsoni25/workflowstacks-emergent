@@ -34,8 +34,8 @@ one.
 |---|---|---|
 | Claude Code | `CHANGELOG.md` in anthropics/claude-code | `https://code.claude.com/docs/en/<page>` (append `.md` to read the text): `interactive-mode`, `commands`, `cli-reference`, `common-workflows`, `model-config`, `permission-modes`, `keybindings` |
 | Claude Cowork | `https://claude.com/docs/cowork/changelog` (Claude Desktop release notes; read the General and Cowork parts) | `support.claude.com` help articles about Cowork, or the changelog entry itself when no help article covers it |
-| Antigravity | `https://antigravity.google/docs/changelog/` (App, CLI and IDE streams on one page) | `https://antigravity.google/docs/...`, e.g. `slash-commands/`, `at-mentions/`, `features/`, `cli/...`, `ide/...` |
-| Codex | release tags of github.com/openai/codex, plus the release notes page for each tag | the source files at the pinned tag: `codex-rs/tui/src/slash_command.rs`, `codex-rs/tui/assets/tooltips.txt`, `codex-rs/tui/src/keymap.rs`, `codex-rs/cli/src/main.rs`; `developers.openai.com/codex` when the network allows it |
+| Antigravity | `https://antigravity.google/docs/changelog/` (App, CLI and IDE streams on one page) | `https://antigravity.google/docs/...`: each slash command has its own page, `commands/<name>/` (listed on `slash-commands/`); also `at-mentions/`, `features/`, `cli/...`, `ide/...` |
+| Codex | release tags of github.com/openai/codex, plus the release notes page for each tag | the source files at the pinned tag: `codex-rs/tui/src/slash_command.rs`, `codex-rs/tui/assets/tooltips.txt`, `codex-rs/tui/src/keymap.rs`, `codex-rs/cli/src/main.rs`; OpenAI's docs (`developers.openai.com/codex`, which now redirects to `learn.chatgpt.com/docs`) |
 
 ## Tools
 
