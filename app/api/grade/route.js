@@ -1,7 +1,7 @@
 import { rateLimit } from '@/lib/rate-limit'
 import { getDb } from '@/lib/mongo'
 import { cleanHost } from '@/lib/site-grader/crawl'
-import { gradeHost, getCached, freeView } from '@/lib/site-grader/service'
+import { gradeHost, getCached, freeView, benchmarkFor } from '@/lib/site-grader/service'
 
 export const runtime = 'nodejs'
 export const maxDuration = 60
@@ -20,7 +20,7 @@ export async function GET(request) {
   if (!host) return Response.json({ error: 'Enter a website address, like example.com' }, { status: 400 })
   const doc = await getCached(host)
   if (!doc) return Response.json({ cached: false }, { status: 404 })
-  return Response.json(freeView(doc, { withFixes: false }))
+  return Response.json({ ...freeView(doc, { withFixes: false }), benchmark: await benchmarkFor(doc.result.combined) })
 }
 
 // POST { url, email? } grades the site (from cache when fresh). The scores are
@@ -34,8 +34,16 @@ export async function POST(request) {
   const email = typeof body.email === 'string' && EMAIL.test(body.email.trim()) ? body.email.trim().toLowerCase() : null
   if (body.email && !email) return Response.json({ error: 'That email address does not look right.' }, { status: 400 })
 
+  if (body.compare && !email) return Response.json({ error: 'Enter your email to compare with a competitor.' }, { status: 400 })
+
   const out = await gradeHost(host, request)
   if (out.error) return Response.json({ error: out.error }, { status: out.status })
+
+  // A competitor's site, graded for the side-by-side: scores only, and it
+  // needs the email step first so it cannot be used to double the free crawls.
+  if (body.compare) {
+    return Response.json(freeView(out.doc, { withFixes: false }))
+  }
 
   if (email) {
     const db = await getDb()
@@ -44,5 +52,5 @@ export async function POST(request) {
       { $set: { score: out.doc.result.combined, updated_at: new Date() }, $setOnInsert: { email, host, created_at: new Date() } },
       { upsert: true })
   }
-  return Response.json(freeView(out.doc, { withFixes: !!email }))
+  return Response.json({ ...freeView(out.doc, { withFixes: !!email }), benchmark: await benchmarkFor(out.doc.result.combined) })
 }

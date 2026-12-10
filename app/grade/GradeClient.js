@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Loader2, Lock, Check, X, Minus } from 'lucide-react'
+import { Loader2, Lock, Check, X, Minus, Zap } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { trackEvent } from '@/lib/analytics'
@@ -11,6 +11,7 @@ const PILLARS = [
   ['aeo', 'AEO', 'Answer engines'],
   ['geo', 'GEO', 'AI engines'],
 ]
+const EFFORT = { quick: 'under a day', medium: 'days to weeks', long: 'months' }
 const tone = (n) => (n == null ? 'text-text-muted' : n >= 80 ? 'text-[#C6F24E]' : n >= 60 ? 'text-amber-300' : 'text-rose-400')
 const bar = (n) => (n == null ? 'bg-slate-600' : n >= 80 ? 'bg-[#C6F24E]' : n >= 60 ? 'bg-amber-300' : 'bg-rose-400')
 
@@ -26,6 +27,10 @@ export default function GradeClient({ priceUsd }) {
   const [report, setReport] = useState(null)
   const [busy, setBusy] = useState('') // '' | grade | email | buy | paid
   const [error, setError] = useState('')
+  const [unlocked, setUnlocked] = useState('') // the email that unlocked the fixes
+  const [rivalUrl, setRivalUrl] = useState('')
+  const [rival, setRival] = useState(null)
+  const [sideError, setSideError] = useState('')
 
   // A shared link (/grade?url=site.com) shows a grade that is already cached.
   // It never starts a crawl; the visitor presses the button for that.
@@ -54,8 +59,26 @@ export default function GradeClient({ priceUsd }) {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(withEmail ? { url, email } : { url }),
     })
-    if (ok) { setReport(data); trackEvent(withEmail ? 'grade_email' : 'grade_run', { score: data.combined }) }
+    if (ok) { setReport(data); setRival(null); if (withEmail) setUnlocked(email); trackEvent(withEmail ? 'grade_email' : 'grade_run', { score: data.combined }) }
     else setError(data.error || 'Something went wrong. Try again.')
+    setBusy('')
+  }
+
+  async function runAi() {
+    setSideError(''); setBusy('ai')
+    const { ok, data } = await call('/api/grade/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ host: report.host, email: unlocked }) })
+    if (ok) { setReport((r) => ({ ...r, ai: data })); trackEvent('grade_ai', { named: data.namedIn }) }
+    else setSideError(data.error || 'The AI test failed. Try again.')
+    setBusy('')
+  }
+
+  async function compare(e) {
+    e.preventDefault()
+    if (!rivalUrl.trim()) return
+    setSideError(''); setBusy('rival')
+    const { ok, data } = await call('/api/grade', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: rivalUrl, email: unlocked, compare: true }) })
+    if (ok) { setRival(data); trackEvent('grade_compare', {}) }
+    else setSideError(data.error || 'Could not grade that site.')
     setBusy('')
   }
 
@@ -100,6 +123,11 @@ export default function GradeClient({ priceUsd }) {
                   <span className="text-text-muted text-lg"> /100</span>
                   <p className="text-text-secondary text-sm">Grade {report.grade}</p>
                 </div>
+              </div>
+              <div className="mb-6 text-sm">
+                <p className="text-white font-semibold">{report.band?.name}</p>
+                <p className="text-text-secondary">{report.band?.note}</p>
+                {report.benchmark && <p className="text-text-muted mt-1">Higher than {report.benchmark.beats}% of the {report.benchmark.sites} sites graded here so far.</p>}
               </div>
               <div className="grid sm:grid-cols-3 gap-4">
                 {PILLARS.map(([k, label, note]) => {
@@ -155,7 +183,7 @@ export default function GradeClient({ priceUsd }) {
                     <CardContent className="py-4">
                       <div className="flex justify-between gap-3 mb-1">
                         <h3 className="text-white font-semibold">{f.title}</h3>
-                        <span className="text-xs text-rose-300 flex-shrink-0">-{f.lost} {f.pillar.toUpperCase()}</span>
+                        <span className="text-xs text-rose-300 flex-shrink-0">-{f.lost} {f.pillar.toUpperCase()} · {EFFORT[f.effort]}</span>
                       </div>
                       <p className="text-sm text-text-muted mb-2 break-words">Found: {f.evidence}</p>
                       <p className="text-sm text-text-secondary">{f.fix}</p>
@@ -165,6 +193,109 @@ export default function GradeClient({ priceUsd }) {
               </div>
             </div>
           )}
+
+          {report.fixes.length > 0 && report.quickWins?.length > 0 && (
+            <Card className="bg-slate-900/60 border-slate-700/50 mb-6">
+              <CardContent className="py-6">
+                <h2 className="text-white font-bold mb-1 flex items-center"><Zap className="w-4 h-4 mr-2 text-[#C6F24E]" />Quick wins</h2>
+                <p className="text-sm text-text-secondary mb-4">Fixes one person can ship in under a day, biggest first.</p>
+                <ul className="space-y-1.5">
+                  {report.quickWins.map((f, i) => (
+                    <li key={i} className="flex justify-between gap-3 text-sm text-text-secondary"><span>{i + 1}. {f.title}</span><span className="text-xs text-text-muted flex-shrink-0">-{f.lost} {f.pillar.toUpperCase()}</span></li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          )}
+
+          {report.fixes.length > 0 && (report.ai || (report.aiAvailable && unlocked)) && (
+            <Card className="bg-slate-900/60 border-slate-700/50 mb-6">
+              <CardContent className="py-6">
+                <h2 className="text-white font-bold mb-1">Does AI name you?</h2>
+                {!report.ai ? (
+                  <>
+                    <p className="text-sm text-text-secondary mb-4">We work out five questions a buyer in your category would ask, put them to an AI model, and check whether your brand is in the answers.</p>
+                    <Button onClick={runAi} disabled={!!busy} className="bg-white text-slate-950 hover:bg-slate-200 font-semibold">
+                      {busy === 'ai' ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Asking the model</> : 'Run the AI test'}
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-sm text-text-secondary mb-4">
+                      <span className={`text-2xl font-bold mr-2 ${report.ai.namedIn ? 'text-[#C6F24E]' : 'text-rose-400'}`}>{report.ai.namedIn} of {report.ai.total}</span>
+                      answers named {report.ai.brand}{report.ai.category ? ` (${report.ai.category}${report.ai.location ? ', ' + report.ai.location : ''})` : ''}.
+                    </p>
+                    <ul className="space-y-3 mb-4">
+                      {report.ai.prompts.filter((p) => p.answered).map((p, i) => (
+                        <li key={i} className="flex gap-2.5 text-sm">
+                          {p.named ? <Check className="w-4 h-4 mt-0.5 text-[#C6F24E] flex-shrink-0" /> : <X className="w-4 h-4 mt-0.5 text-rose-400 flex-shrink-0" />}
+                          <div className="min-w-0">
+                            <p className="text-text-secondary">{p.q}</p>
+                            {p.others.length > 0 && <p className="text-xs text-text-muted">Named instead: {p.others.join(', ')}</p>}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                    {report.ai.rivals.length > 0 && (
+                      <p className="text-sm text-text-secondary mb-3">Named most often: {report.ai.rivals.map((r) => `${r.name} (${r.count})`).join(', ')}
+                        {!report.paid && report.ai.rivalCount > report.ai.rivals.length ? `, and ${report.ai.rivalCount - report.ai.rivals.length} more in the full report` : ''}.</p>
+                    )}
+                    <p className="text-xs text-text-muted">Model: {report.ai.model}, answering from what it learned in training, with no web search. It shows whether AI models know your brand. It is not a live reading of ChatGPT, Perplexity or Gemini, and answers vary between runs.</p>
+                  </>
+                )}
+              </CardContent>
+            </Card>
+          )}
+
+          {report.fixes.length > 0 && unlocked && (
+            <Card className="bg-slate-900/60 border-slate-700/50 mb-6">
+              <CardContent className="py-6">
+                <h2 className="text-white font-bold mb-1">Compare with a competitor</h2>
+                <p className="text-sm text-text-secondary mb-4">Grade their site the same way and see where they are ahead.</p>
+                <form onSubmit={compare} className="flex flex-col sm:flex-row gap-3">
+                  <input
+                    value={rivalUrl} onChange={(e) => setRivalUrl(e.target.value)} placeholder="competitor.com" aria-label="Competitor website"
+                    autoCapitalize="none" autoCorrect="off" spellCheck={false}
+                    className="flex-1 min-w-0 rounded-md bg-slate-950/60 border border-slate-700 px-4 py-2.5 text-white placeholder:text-text-muted focus:outline-none focus:border-[#C6F24E]"
+                  />
+                  <Button type="submit" disabled={!!busy || !rivalUrl.trim()} className="bg-white text-slate-950 hover:bg-slate-200 font-semibold">
+                    {busy === 'rival' ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Reading their site</> : 'Compare'}
+                  </Button>
+                </form>
+                {rival && (
+                  <div className="mt-5">
+                    <table className="w-full text-sm">
+                      <thead><tr className="text-text-muted text-xs text-left"><th className="font-normal pb-2"></th><th className="font-normal pb-2 text-right break-all">{report.host}</th><th className="font-normal pb-2 text-right break-all">{rival.host}</th></tr></thead>
+                      <tbody>
+                        {[['Overall', report.combined, rival.combined], ...PILLARS.map(([k, label]) => [label, report.pillars[k].score, rival.pillars[k].score])].map(([label, a, b]) => (
+                          <tr key={label} className="border-t border-slate-800">
+                            <td className="py-2 text-text-secondary">{label}</td>
+                            <td className={`py-2 text-right font-semibold ${a >= b ? 'text-[#C6F24E]' : 'text-white'}`}>{a ?? 'n/a'}</td>
+                            <td className={`py-2 text-right font-semibold ${b > a ? 'text-[#C6F24E]' : 'text-white'}`}>{b ?? 'n/a'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    {(() => {
+                      const gaps = PILLARS.flatMap(([k, label]) => report.pillars[k].cats.map((c) => {
+                        const theirs = rival.pillars[k].cats.find((x) => x.name === c.name)?.score
+                        return theirs != null && c.score != null ? { name: `${c.name} (${label})`, diff: theirs - c.score, yours: c.score, theirs } : null
+                      })).filter((g) => g && g.diff >= 10).sort((a, b) => b.diff - a.diff).slice(0, 6)
+                      return gaps.length ? (
+                        <div className="mt-4">
+                          <p className="text-sm text-white font-semibold mb-2">Where they are ahead</p>
+                          <ul className="space-y-1.5">
+                            {gaps.map((g) => <li key={g.name} className="flex justify-between gap-3 text-sm text-text-secondary"><span>{g.name}</span><span className="text-xs text-text-muted flex-shrink-0">you {g.yours} · them {g.theirs}</span></li>)}
+                          </ul>
+                        </div>
+                      ) : <p className="text-sm text-text-secondary mt-4">They are not ahead by 10 points or more in any category.</p>
+                    })()}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          )}
+          {sideError && <p role="alert" className="text-sm text-rose-400 mb-6">{sideError}</p>}
 
           {!report.paid && report.lockedFixes.length > 0 && report.fixes.length > 0 && (
             <Card className="bg-slate-900/60 border-[#C6F24E]/30 mb-6">
@@ -176,7 +307,7 @@ export default function GradeClient({ priceUsd }) {
                   ))}
                   {report.lockedFixes.length > 8 && <li className="text-sm text-text-muted">and {report.lockedFixes.length - 8} more</li>}
                 </ul>
-                <p className="text-sm text-text-secondary mb-4">The full report shows what we found on your site for every check and the exact fix for each. One payment for this site, no subscription.</p>
+                <p className="text-sm text-text-secondary mb-4">The full report shows what we found on your site for every check, the exact fix for each with the effort it takes, and every brand the AI model named instead of you. One payment for this site, no subscription.</p>
                 <Button onClick={buy} disabled={!!busy} className="bg-[#C6F24E] text-slate-950 hover:bg-[#d4f777] font-semibold">
                   {busy === 'buy' ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}Get the full report · ${priceUsd}
                 </Button>

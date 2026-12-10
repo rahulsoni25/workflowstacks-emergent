@@ -1,7 +1,7 @@
 import { getStripe } from '@/lib/stripe'
 import { getDb } from '@/lib/mongo'
 import { rateLimit } from '@/lib/rate-limit'
-import { gradeHost, fullView } from '@/lib/site-grader/service'
+import { gradeHost, fullView, benchmarkFor, aiCheckFor } from '@/lib/site-grader/service'
 
 export const runtime = 'nodejs'
 export const maxDuration = 60
@@ -32,5 +32,7 @@ export async function GET(request) {
 
   const out = await gradeHost(purchase.host, null)
   if (out.error) return Response.json({ error: out.error }, { status: out.status })
-  return Response.json(fullView(out.doc))
+  // A buyer gets the AI test without asking for it; if it fails the report still loads.
+  if (!out.doc.ai) { const t = await aiCheckFor(out.doc); if (t.ai) out.doc.ai = t.ai }
+  return Response.json({ ...fullView(out.doc), benchmark: await benchmarkFor(out.doc.result.combined) })
 }
