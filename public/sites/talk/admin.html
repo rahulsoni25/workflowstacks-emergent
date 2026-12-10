@@ -94,7 +94,14 @@ ol.steps{margin:8px 0 0;padding-inline-start:22px;display:grid;gap:6px}
 <label>YouTube <small>Link or @handle</small><input id="f-s-youtube"></label>
 <label>TikTok <small>Link or @handle</small><input id="f-s-tiktok"></label>
 <label>X <small>Link or @handle</small><input id="f-s-x"></label>
-<label class="check"><input id="f-leadForm" type="checkbox"> “Leave your details” form (name, mobile, email, consent)</label>
+<label class="check"><input id="f-leadForm" type="checkbox"> Collect visitors' details (name, mobile, email, with consent): the form at the bottom of the page, plus the step below</label>
+<label>Ask for their details <small>Needs “Collect visitors' details” on. A phone that has sent its details isn't asked again.</small><select id="f-askDetails">
+<option value="save">When they tap Save contact (“swap contacts”)</option>
+<option value="before">Before the video plays, with a Skip link</option>
+<option value="required">Before the video plays, required (no Skip)</option>
+<option value="off">Only the form at the bottom of the page</option>
+</select></label>
+<label>Email new contacts to <small>Each one arrives with their contact card attached. Blank = report and sheet only.</small><input id="f-notifyEmail" type="email" autocomplete="off" placeholder="you@company.com"></label>
 <label class="check"><input id="f-voiceReply" type="checkbox"> “Voice reply” button: takes the WhatsApp button's place and opens WhatsApp so the visitor can answer with a voice note</label>
 <label>Welcome-back video (English) <small>Optional. Plays when the same phone scans again; without it they see “Welcome back” and the first video. Upload it so it isn't served from this site's host.</small><div class="up"><input id="f-ren" placeholder="https://…"><button class="alt" type="button" data-up="f-ren" data-accept="video/*">Upload</button></div></label>
 <label>Welcome-back video (Arabic) <small>Optional</small><div class="up"><input id="f-rar" placeholder="https://…"><button class="alt" type="button" data-up="f-rar" data-accept="video/*">Upload</button></div></label>
@@ -161,7 +168,7 @@ function render(){
  const rows=codes.filter(c=>!q||[c.name,c.client,c.code,c.greeting,c.title].join(' ').toLowerCase().includes(q));
  $('list').innerHTML=rows.length?rows.map(c=>`<article class="row${c.active?'':' inactive'}">
  <div class="top"><b>${esc(c.name||'(no name)')}${c.greeting?` · Hi ${esc(c.greeting)}`:''}</b><span class="code">${esc(c.code)}</span></div>
- <div class="meta">${c.builtin?'Built-in demo (save it to edit) · ':''}${c.client?esc(c.client)+' · ':''}${c.builtin?'':`${c.scans||0} scan${c.scans===1?'':'s'} · `}${c.active?'Active':'Off'}${c.videos?.ar?' · EN + AR':''}${c.alertPhone?' · WhatsApp alerts on':''}${c.builtin?'':` · ${c.taps||0} tap${c.taps===1?'':'s'} · ${c.leads||0} lead${c.leads===1?'':'s'}`}${c.leadForm?' · form on':''}${c.questions?.length?` · ${c.questions.length} question${c.questions.length===1?'':'s'}`:''}${c.sheetUrl?' · own sheet':''} · since ${esc(when(c.createdAt))}</div>
+ <div class="meta">${c.builtin?'Built-in demo (save it to edit) · ':''}${c.client?esc(c.client)+' · ':''}${c.builtin?'':`${c.scans||0} scan${c.scans===1?'':'s'} · `}${c.active?'Active':'Off'}${c.videos?.ar?' · EN + AR':''}${c.alertPhone?' · WhatsApp alerts on':''}${c.builtin?'':` · ${c.taps||0} tap${c.taps===1?'':'s'} · ${c.leads||0} lead${c.leads===1?'':'s'}`}${c.leadForm?` · details: ${({before:'before video',required:'before video (required)',off:'form only'})[c.askDetails]||'on save'}`:''}${c.notifyEmail?' · emails new contacts':''}${c.questions?.length?` · ${c.questions.length} question${c.questions.length===1?'':'s'}`:''}${c.sheetUrl?' · own sheet':''} · since ${esc(when(c.createdAt))}</div>
  <div class="acts">
   <a class="btn alt" href="/t/${encodeURIComponent(c.code)}?preview=1" target="_blank" rel="noopener">Preview</a>
   <button class="alt" data-edit="${esc(c.code)}">Edit / swap video</button>
@@ -190,7 +197,7 @@ function formBody(){
   alertMinutes:Number($('f-alertMinutes').value)||10,active:$('f-active').checked,
   contact:{name:$('f-cName').value,company:$('f-cCompany').value,role:$('f-cRole').value,phone:$('f-cPhone').value,email:$('f-cEmail').value.trim(),website:$('f-cWebsite').value.trim()},
   whatsapp:$('f-wa').value,waText:$('f-waText').value,socials:Object.fromEntries(SOC.map(k=>[k,$('f-s-'+k).value.trim()])),
-  leadForm:$('f-leadForm').checked,sheetUrl:$('f-sheetUrl').value.trim(),
+  leadForm:$('f-leadForm').checked,sheetUrl:$('f-sheetUrl').value.trim(),askDetails:$('f-askDetails').value,notifyEmail:$('f-notifyEmail').value.trim(),
   voiceReply:$('f-voiceReply').checked,returnVideos:{en:$('f-ren').value.trim(),ar:$('f-rar').value.trim()},
   questions:Array.from({length:QN},(_,i)=>({q:{en:qv(i,'qen'),ar:qv(i,'qar')},a:{en:qv(i,'aen'),ar:qv(i,'aar')},video:{en:qv(i,'ven'),ar:qv(i,'var')}}))};
 }
@@ -202,7 +209,7 @@ function fill(c){
  $('f-alertMinutes').value=c?.alertMinutes||10;$('f-active').checked=c?c.active!==false:true;
  const k=c?.contact||{};$('f-cName').value=k.name||'';$('f-cCompany').value=k.company||'';$('f-cRole').value=k.role||'';$('f-cPhone').value=k.phone||'';$('f-cEmail').value=k.email||'';$('f-cWebsite').value=k.website||'';
  $('f-wa').value=c?.whatsapp||'';$('f-waText').value=c?.waText||'';SOC.forEach(s=>$('f-s-'+s).value=c?.socials?.[s]||'');
- $('f-leadForm').checked=Boolean(c?.leadForm);$('f-sheetUrl').value=c?.sheetUrl||'';
+ $('f-leadForm').checked=Boolean(c?.leadForm);$('f-sheetUrl').value=c?.sheetUrl||'';$('f-askDetails').value=['save','before','required','off'].includes(c?.askDetails)?c.askDetails:'save';$('f-notifyEmail').value=c?.notifyEmail||'';
  $('f-voiceReply').checked=Boolean(c?.voiceReply);$('f-ren').value=c?.returnVideos?.en||'';$('f-rar').value=c?.returnVideos?.ar||'';
  for(let i=0;i<QN;i++){const x=c?.questions?.[i]||{};$(`q${i}-qen`).value=x.q?.en||'';$(`q${i}-qar`).value=x.q?.ar||'';$(`q${i}-aen`).value=x.a?.en||'';$(`q${i}-aar`).value=x.a?.ar||'';$(`q${i}-ven`).value=x.video?.en||'';$(`q${i}-var`).value=x.video?.ar||''}
  $('formTitle').textContent=c?`Edit ${c.code}`:'New code';$('saved').textContent='';

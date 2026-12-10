@@ -3,7 +3,7 @@ import {
   CODES, SCANS, CODE_RE, normCode, isBot, deviceOf, locationOf, visitorId,
   prefersArabic, sendScanAlert, whatsappConfigured, findCard,
   SOCIALS, cardActions, cleanSrc, wantsSheet, sendToSheets, afterResponse,
-  readVisit, visitCookie, todayKey, askItems, askName, BRAND,
+  readVisit, visitCookie, todayKey, askItems, askName, BRAND, askMode,
 } from '../../../lib/talk'
 
 // Copyright (c) 2026 WorkflowStacks. All rights reserved. See LICENSE.
@@ -30,6 +30,13 @@ import {
 // text, a pre-recorded clip, or both) is already in the page, so a tap makes
 // no request to this site. Clip plays are not counted; the play and watched
 // beacons stay for the card's main video only.
+//
+// Getting the visitor's details (cards with leadForm on; lib/talk.js:
+// askMode): a sheet asks for name, mobile and/or email with consent, either
+// when they tap Save contact ("swap contacts", the default) or before the
+// video plays (with or without Skip). It posts to the same /api/talk/lead as
+// the call-back form, so it adds no new request type; the owner can be
+// emailed each one. A phone that has sent its details isn't asked again.
 export const dynamic = 'force-dynamic'
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
@@ -50,6 +57,22 @@ const ICONS = {
   website: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/>',
   reply: '<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/>',
 }
+// Styles for the details sheet, sent only to cards that ask for details.
+const SHEET_CSS = `.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.sbox{position:relative;width:100%;max-width:460px;max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 18px calc(14px + env(safe-area-inset-bottom))}
+.sbox h2{margin:0;padding-inline-end:40px;font-size:20px;line-height:1.25}
+.ssub{margin:6px 0 14px;color:var(--soft);font-size:15px}
+.x{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
+.sheet.swap .t-scan,.sheet.scan .t-swap{display:none!important}
+.sbox form{display:grid;gap:12px}
+.sbox label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--soft)}
+.sbox input:not([type=checkbox]){font:16px system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:12px;border-radius:12px;border:1px solid #3a3a44;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.sbox .agree{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-weight:500}
+.sbox .agree input{width:22px;height:22px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--acc)}
+.sbox .msg{padding:10px 0 0}
+.salt{display:flex;flex-direction:column;align-items:center;margin-top:4px}
+.x:focus-visible,.sbox input:focus-visible{outline:3px solid #fff;outline-offset:3px}`
+
 // Styles for Ask the Card, sent only to cards that have questions.
 const ASK_CSS = `.ask{width:100%;max-width:460px;margin-top:18px}
 .ask h2{font-size:19px;margin:0}
@@ -106,6 +129,11 @@ const STRINGS = {
     errName: 'Please add your name.', errContact: 'Please add a mobile number or an email.',
     errEmail: 'That email looks off.', errPhone: 'That number looks off.',
     errConsent: 'Please tick the box to agree.', errFail: 'Could not send. Please try again.',
+    swapTitle: (n) => `Swap contacts with ${n}`, swapSub: (n) => `Share yours back so ${n} can save you too.`,
+    swapSend: 'Send & save contact', swapJust: 'Just save contact', swapWa: 'Or send your details on WhatsApp',
+    swapped: (n) => `Thank you! Saving ${n}'s contact…`,
+    scanTitle: (n) => `Share your details with ${n}`, scanSub: (n) => `So ${n} can save you and follow up. The video plays next.`,
+    scanSend: 'Send & watch', scanSkip: 'Skip and watch', close: 'Close',
   },
   // Arabic: to be checked by a native speaker before client use.
   ar: {
@@ -129,6 +157,11 @@ const STRINGS = {
     errName: 'يرجى كتابة اسمك.', errContact: 'يرجى إضافة رقم جوال أو بريد إلكتروني.',
     errEmail: 'البريد الإلكتروني غير صحيح.', errPhone: 'رقم الجوال غير صحيح.',
     errConsent: 'يرجى وضع علامة في المربع للموافقة.', errFail: 'تعذّر الإرسال. حاول مرة أخرى.',
+    swapTitle: (n) => `تبادل جهات الاتصال مع ${n}`, swapSub: (n) => `شارك بياناتك ليحفظك ${n} أيضاً.`,
+    swapSend: 'أرسل واحفظ جهة الاتصال', swapJust: 'احفظ جهة الاتصال فقط', swapWa: 'أو أرسل بياناتك عبر واتساب',
+    swapped: (n) => `شكراً لك! جارٍ حفظ جهة اتصال ${n}…`,
+    scanTitle: (n) => `شارك بياناتك مع ${n}`, scanSub: (n) => `ليحفظك ${n} ويتابع معك. سيبدأ الفيديو بعد ذلك.`,
+    scanSend: 'أرسل وشاهد', scanSkip: 'تخطَّ وشاهد', close: 'إغلاق',
   },
 }
 
@@ -205,9 +238,28 @@ export async function GET(request, { params }) {
   const owner = card.contact?.company || card.contact?.name || card.name || ''
   const lead = Boolean(card.leadForm)
   const label = (a) => (a === 'reply' && seen.replied ? t.replyAgain : t[a])
-  const tile = (a) => `<a class="act${a === 'reply' ? ' hot' : ''}" href="${esc(go(a))}" rel="noopener"${a === 'save' ? '' : ' target="_blank"'}>${icon(a)}<span>${esc(label(a))}</span></a>`
+  const tile = (a) => `<a class="act${a === 'reply' ? ' hot' : ''}" data-a="${a}" href="${esc(go(a))}" rel="noopener"${a === 'save' ? '' : ' target="_blank"'}>${icon(a)}<span>${esc(label(a))}</span></a>`
   const tiles = actions.length ? `<nav class="acts" style="--n:${actions.length}" aria-label="${esc(title)}">${actions.map(tile).join('')}</nav>` : ''
   const replyHint = actions.includes('reply') ? `<p class="rhint">${esc(t.replyHint)}</p>` : ''
+
+  // The details sheet: "swap contacts" on Save contact, or before the video.
+  const askWhen = askMode(card)
+  const who = askName(card) || owner
+  const waAction = actions.includes('reply') ? 'reply' : actions.includes('whatsapp') ? 'whatsapp' : ''
+  const both = (a, b) => `<span class="t-swap">${esc(a)}</span><span class="t-scan">${esc(b)}</span>`
+  const sheet = askWhen === 'off' ? '' : `<div class="sheet" id="swap" role="dialog" aria-modal="true" aria-labelledby="swh" hidden><div class="sbox">
+<button class="x" id="swx" type="button" aria-label="${esc(t.close)}">×</button>
+<h2 id="swh">${both(t.swapTitle(who), t.scanTitle(who))}</h2><p class="ssub">${both(t.swapSub(who), t.scanSub(who))}</p>
+<form id="sf" novalidate>
+<label>${esc(t.fName)}<input name="fullname" autocomplete="name" maxlength="80" required></label>
+<label>${esc(t.fPhone)}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" dir="ltr"></label>
+<label>${esc(t.fEmail)}<input name="email" type="email" autocomplete="email" maxlength="120" dir="ltr"></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="agree"><input name="consent" type="checkbox"><span>${esc(t.consent(owner))}</span></label>
+<button class="send" type="submit">${both(t.swapSend, t.scanSend)}</button>
+</form><p class="msg" id="sm" role="status" aria-live="polite"></p>
+<div class="salt">${actions.includes('save') ? `<a class="again t-swap" id="sjust" href="${esc(go('save'))}">${esc(t.swapJust)}</a>` : ''}${askWhen === 'before' ? `<button class="again t-scan" id="sskip" type="button">${esc(t.scanSkip)}</button>` : ''}${waAction ? `<a class="again t-swap" href="${esc(go(waAction))}" target="_blank" rel="noopener">${esc(t.swapWa)}</a>` : ''}</div>
+</div></div>`
 
   // A returning visitor gets the welcome-back video when the card has one.
   const backVideo = returning ? card.returnVideos?.[lang] : ''
@@ -288,6 +340,7 @@ ${qa.length ? ASK_CSS : ''}
 .msg:empty{display:none}
 .msg.err{color:#ff8a80}.msg.done{color:var(--acc);padding-top:4px}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+${sheet ? SHEET_CSS : ''}
 .over:focus-visible,.lang:focus-visible,.cta:focus-visible,.act:focus-visible,.soc:focus-visible,.again:focus-visible,.lead summary:focus-visible,.send:focus-visible,.lead input:focus-visible,.lead textarea:focus-visible{outline:3px solid #fff;outline-offset:3px}
 footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--soft);font-size:12.5px;max-width:460px}
 footer a{color:var(--soft)}
@@ -317,12 +370,14 @@ ${lead ? `<details class="lead" id="lead"><summary>${esc(t.leadOpen)}</summary>
 <label class="agree"><input name="consent" type="checkbox"><span>${esc(t.consent(owner))}</span></label>
 <button class="send" type="submit">${esc(t.send)}</button>
 </form><p class="msg" id="lm" role="status" aria-live="polite"></p></details>` : ''}
+${sheet}
 <footer><p>${esc(t.privacy)} ${esc(t.privacyVisit)}${lead ? ` ${esc(t.privacyLead)}` : ''}</p><p><a href="/print-that-talks?src=player"><bdi>${esc(BRAND.product)}</bdi></a> ${esc(t.by)} <bdi>${esc(BRAND.owner)}</bdi> · ${esc(t.powered)} <a href="${esc(BRAND.poweredByUrl)}" target="_blank" rel="noopener"><bdi>${esc(BRAND.poweredBy)}</bdi></a></p></footer>
 <script>
 (function(){var v=document.getElementById('v'),o=document.getElementById('o'),e=document.getElementById('end');
-var GO=${js(goBase)},Q=${js(goQs)},TRACK=${!preview},played=false,watched=false,cur=-1;
+var GO=${js(goBase)},Q=${js(goQs)},TRACK=${!preview},played=false,watched=false,cur=-1,gate=null;
 function ping(a){if(!TRACK||!navigator.sendBeacon)return;try{navigator.sendBeacon(GO+a+Q)}catch(x){}}
-o.addEventListener('click',function(){o.hidden=true;v.controls=true;v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){o.hidden=false})});
+function start(){o.hidden=true;v.controls=true;v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){o.hidden=false})}
+o.addEventListener('click',function(){if(gate&&gate())return;start()});
 v.addEventListener('play',function(){if(e)e.hidden=true;if(cur<0&&!played){played=true;ping('play')}});
 v.addEventListener('ended',function(){v.controls=true;if(cur>=0)return;if(!watched){watched=true;ping('watched')}if(e){e.hidden=false;var f=e.querySelector('a');if(f)f.focus()}});
 var ag=document.getElementById('again');if(ag)ag.addEventListener('click',function(){e.hidden=true;v.currentTime=0;v.play()});
@@ -340,20 +395,45 @@ if(box){var bq=document.getElementById('aq'),bt=document.getElementById('at'),bb
  bb.addEventListener('click',function(){main();Array.prototype.forEach.call(qs,function(c){c.setAttribute('aria-pressed','false')});box.hidden=true;o.focus()});
 }` : ''}
 
-var f=document.getElementById('lf');if(!f)return;
-var T=${js({ sending: t.sending, thanks: t.thanks(owner), preview: t.preview, name: t.errName, contact: t.errContact, email: t.errEmail, phone: t.errPhone, consent: t.errConsent, fail: t.errFail })};
-var D=${js({ code, l: lang, src, preview })};
-f.addEventListener('submit',function(ev){ev.preventDefault();var m=document.getElementById('lm'),b=f.querySelector('.send'),x=f.elements;
- function say(c,s){m.className='msg'+(c?' '+c:'');m.textContent=s}
- if(!x.fullname.value.trim()){say('err',T.name);x.fullname.focus();return}
- if(!x.consent.checked){say('err',T.consent);x.consent.focus();return}
- b.disabled=true;say('',T.sending);
- var body={code:D.code,l:D.l,src:D.src,preview:D.preview,name:x.fullname.value,phone:x.phone.value,email:x.email.value,message:x.message.value,consent:x.consent.checked,website:x.website.value};
- fetch('/api/talk/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+var f=document.getElementById('lf'),sw=document.getElementById('swap');if(!f&&!sw)return;
+var T=${js({ sending: t.sending, thanks: t.thanks(owner), swapped: t.swapped(who), preview: t.preview, name: t.errName, contact: t.errContact, email: t.errEmail, phone: t.errPhone, consent: t.errConsent, fail: t.errFail })};
+var D=${js({ code, l: lang, src, preview, ask: askWhen })};
+// A phone that has sent its details isn't asked again (per-browser note).
+var KEY='tc_lead_'+D.code,sent=false;try{sent=localStorage.getItem(KEY)==='1'}catch(z){}
+function remember(){sent=true;if(D.preview)return;try{localStorage.setItem(KEY,'1')}catch(z){}}
+function sayer(m){return function(c,s){m.className='msg'+(c?' '+c:'');m.textContent=s}}
+// The same checks as /api/talk/lead; returns the body to send, or null.
+function check(form,say){var x=form.elements,ph=x.phone.value.trim(),em=x.email.value.trim();
+ if(!x.fullname.value.trim()){say('err',T.name);x.fullname.focus();return null}
+ if(!ph&&!em){say('err',T.contact);x.phone.focus();return null}
+ if(ph&&!/^[+()\\d\\s.-]{6,30}$/.test(ph)){say('err',T.phone);x.phone.focus();return null}
+ if(em&&!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(em)){say('err',T.email);x.email.focus();return null}
+ if(!x.consent.checked){say('err',T.consent);x.consent.focus();return null}
+ return{code:D.code,l:D.l,src:D.src,preview:D.preview,name:x.fullname.value,phone:ph,email:em,message:x.message?x.message.value:'',consent:true,website:x.website.value}}
+function post(body,done,failed){fetch('/api/talk/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true})
  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok&&j.ok,j:j}})})
- .then(function(r){if(r.ok){f.hidden=true;say('done',r.j.preview?T.preview:T.thanks)}else{b.disabled=false;say('err',T[r.j.error]||T.fail)}})
- .catch(function(){b.disabled=false;say('err',T.fail)});
-});})();
+ .then(function(r){if(r.ok)done(r.j);else failed(r.j.error)}).catch(function(){failed('fail')})}
+if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var say=sayer(document.getElementById('lm')),b=f.querySelector('.send'),body=check(f,say);if(!body)return;body.kind='form';
+ b.disabled=true;say('',T.sending);post(body,function(j){remember();f.hidden=true;say('done',j.preview?T.preview:T.thanks)},function(er){b.disabled=false;say('err',T[er]||T.fail)})});
+if(!sw)return;
+var sf=document.getElementById('sf'),sm=sayer(document.getElementById('sm')),sb=sf.querySelector('.send'),just=document.getElementById('sjust'),skip=document.getElementById('sskip'),last=null,mode='swap';
+function show(m,from){mode=m;last=from||null;sw.className='sheet '+m;sw.hidden=false;sm('','');sb.disabled=false;setTimeout(function(){try{sf.elements.fullname.focus()}catch(z){}},60)}
+function hide(){sw.hidden=true;if(last)try{last.focus()}catch(z){}}
+document.getElementById('swx').addEventListener('click',hide);
+sw.addEventListener('click',function(ev){if(ev.target===sw)hide()});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!sw.hidden)hide()});
+// Before the video (askDetails before/required): the play button opens the sheet first.
+if(D.ask==='before'||D.ask==='required')gate=function(){if(sent)return false;show('scan',o);return true};
+if(skip)skip.addEventListener('click',function(){hide();start()});
+// Save contact: swap contacts first.
+Array.prototype.forEach.call(document.querySelectorAll('a[data-a="save"]'),function(a){a.addEventListener('click',function(ev){if(sent)return;ev.preventDefault();show('swap',a)})});
+sf.addEventListener('submit',function(ev){ev.preventDefault();var body=check(sf,sm);if(!body)return;body.kind=mode;
+ // Before the video: play now (this tap allows sound) and send alongside.
+ // Not asked again on this visit; the phone keeps the note only once it's sent.
+ if(mode==='scan'){sent=true;hide();start();post(body,remember,function(){sent=false});return}
+ sb.disabled=true;sm('',T.sending);
+ post(body,function(j){remember();sm('done',j.preview?T.preview:T.swapped);if(just)setTimeout(function(){location.href=just.href},900)},function(er){sb.disabled=false;sm('err',T[er]||T.fail)})});
+})();
 </script>
 </body></html>`
   return new Response(html, { status: 200, headers: setCookie ? { ...HEADERS, 'Set-Cookie': setCookie } : HEADERS })

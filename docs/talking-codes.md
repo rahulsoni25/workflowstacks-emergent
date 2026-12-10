@@ -41,12 +41,14 @@ and the language switch (it reloads with `?sw=1`).
   scanners; it rotates daily and the IP is never stored.
 - `talk_codes` CRM fields: contact {name, company, role, phone, email,
   website}, whatsapp, waText, socials {instagram, linkedin, facebook, youtube,
-  tiktok, x}, leadForm, sheetUrl; counters taps, leads.
+  tiktok, x}, leadForm, askDetails (`save`, `before`, `required` or `off`),
+  notifyEmail, sheetUrl; counters taps, leads.
 - `talk_events`: code, action, at, city, region, country, device, lang, src,
   vid. One row per tap or video beacon (`play`, `watched`). Anonymous, like
   scans.
-- `talk_leads`: the same fields plus name, phone, email, message, consent.
-  Only what the visitor typed and chose to send.
+- `talk_leads`: the same fields plus name, phone, email, message, consent,
+  kind (`form`, `swap` or `scan`: where they sent it from). Only what the
+  visitor typed and chose to send.
 
 ## CRM
 
@@ -60,7 +62,42 @@ choose to:
   mobile or an email, and a consent tick are required. Stored in `talk_leads`
   and the sheet.
 - **Save contact**: downloads the owner's contact card (vCard). This gives the
-  visitor the owner's details, not the other way round.
+  visitor the owner's details, not the other way round, so cards with
+  `leadForm` on ask for theirs at the same moment (below).
+
+### Swap contacts and ask on scan
+
+A web page can't read who scanned it, and UAE data protection law needs the
+visitor's consent, so the card asks. `askDetails` sets when (admin page, "Ask
+for their details"; needs `leadForm`):
+
+- `save` (default): tapping **Save contact** opens a "Swap contacts with
+  <name>" sheet first. "Just save contact" skips it; "Or send your details on
+  WhatsApp" opens the card's reply or WhatsApp button. After sending, the
+  vCard opens as before.
+- `before`: tapping play opens the sheet ("Share your details with <name>")
+  with a **Skip and watch** link. The Save contact sheet still works.
+- `required`: the same, with no Skip: the video plays only after they send.
+  Everything else on the page (buttons, Save contact) still works.
+- `off`: only the form at the bottom of the page.
+
+The fields, checks and consent tick are the same as the form, and the row goes
+to `talk_leads` with `kind` `swap` or `scan`. The sheet's Leads tab has fixed
+columns, so the kind goes in front of the message there ("[Contact swap]").
+A phone that has sent its details keeps a note (`localStorage`,
+`tc_lead_<CODE>`, not in preview) and isn't asked again; clearing the browser
+data asks again.
+
+**Email to the owner**: when the card has `notifyEmail`, each lead is emailed
+there after the response (Resend, `sendLeadEmail` in `lib/talk.js`): name,
+mobile with a WhatsApp link, email, when (Dubai time), city, device and how
+they came in, with their contact card (`.vcf`) attached and Reply-To set to
+their email. Built-in `FLUO01` emails rahul@fluodigital.com (the address in
+its public vCard); `AST01` has none until the owner sets one. Without
+`RESEND_API_KEY` nothing is sent and the lead is still stored.
+
+The report's Leads table and Leads CSV have a "How" column (Call-back form,
+Contact swap, On scan).
 
 Each button shows only when its field is filled in. `FLUO01` and `AST01`
 (built in, in `lib/talk.js`) both have every button and the form on. AST's
@@ -232,3 +269,9 @@ turning alerts on for many cards.
   is 1,455 bytes larger per scan; a card without questions is 141 bytes
   larger (the new brand line). Its styles and script are sent only to cards
   that have questions.
+- Swap contacts / ask on scan adds no calls per visit: a lead was already one
+  call, and the sheet only changes when it's offered. One Resend email per
+  lead when `notifyEmail` is set (from the same lead call, after the
+  response). Measured 2026-12-10 (gzip): a card with `leadForm` on is about
+  1.4 KB larger per scan (FLUO01 5,858 → 7,296 bytes; AST01 4,577 → 6,040).
+  Its styles are sent only to cards with `leadForm` on.
