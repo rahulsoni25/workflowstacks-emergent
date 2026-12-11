@@ -1,5 +1,5 @@
 import { getDb } from '../../../../lib/mongo'
-import { SCANS, EVENTS, LEADS, CODE_RE, normCode, isAdmin, sameKey, findCard, TAP_ACTIONS, EVENT_LABELS } from '../../../../lib/talk'
+import { SCANS, EVENTS, LEADS, CODE_RE, normCode, isAdmin, sameKey, findCard, TAP_ACTIONS, EVENT_LABELS, LEAD_KIND_LABELS } from '../../../../lib/talk'
 
 // Scan report for a Talking Code: scans, button taps, video plays and the
 // details visitors chose to send (leads).
@@ -49,7 +49,7 @@ export async function GET(request) {
   if (url.searchParams.get('format') === 'csv') {
     const type = url.searchParams.get('type')
     const [rows, cols, name] = type === 'leads'
-      ? [leads, ['at', 'code', 'name', 'phone', 'email', 'message', 'city', 'country', 'device', 'lang', 'src'], 'leads']
+      ? [leads.map((l) => ({ ...l, how: LEAD_KIND_LABELS[l.kind] || LEAD_KIND_LABELS.form })), ['at', 'code', 'how', 'name', 'phone', 'email', 'message', 'city', 'country', 'device', 'lang', 'src'], 'leads']
       : type === 'taps'
         ? [events.map((e) => ({ ...e, event: EVENT_LABELS[e.action] || e.action })), ['at', 'code', 'event', 'city', 'region', 'country', 'device', 'lang', 'src'], 'taps']
         : [scans, ['at', 'code', 'city', 'region', 'country', 'device', 'lang', 'src', 'visit'], 'scans']

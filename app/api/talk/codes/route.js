@@ -3,7 +3,10 @@ import {
   CODES, CODE_RE, ensureIndexes, normCode, randomCode, newReportKey, clip, cleanMediaUrl, cleanPhone, isAdmin, playableVideo,
   r2Configured, whatsappConfigured, BUILTIN_CODES,
   cleanContact, cleanSocials, cleanSheetUrl, masterSheetConfigured, cleanWebUrl, SOCIALS, withBuiltinDefaults,
+  cleanQuestions, cleanEmail, ASK_MODES,
 } from '../../../../lib/talk'
+
+// Copyright (c) 2026 WorkflowStacks. All rights reserved. See LICENSE.
 
 // Admin API for Talking Codes (the QR codes behind Print That Talks).
 // GET lists every code; POST creates or updates one, or creates a batch of
@@ -47,6 +50,11 @@ function fieldsFrom(body) {
   // Voice reply button, and the video a returning visitor sees.
   if ('voiceReply' in body) f.voiceReply = Boolean(body.voiceReply)
   if ('returnVideos' in body) f.returnVideos = { en: cleanMediaUrl(body.returnVideos?.en), ar: cleanMediaUrl(body.returnVideos?.ar) }
+  // Ask the Card: tappable questions with a text answer and/or a clip.
+  if ('questions' in body) f.questions = cleanQuestions(body.questions)
+  // Getting the visitor's details: when to ask, and where to email them.
+  if ('askDetails' in body) f.askDetails = ASK_MODES.includes(body.askDetails) ? body.askDetails : 'save'
+  if ('notifyEmail' in body) f.notifyEmail = cleanEmail(body.notifyEmail)
   return f
 }
 
@@ -79,10 +87,14 @@ export async function POST(request) {
       return Response.json({ ok: false, error: `The ${p.label} link must be a profile on ${p.hosts[0]}${p.base ? ' or an @handle' : ''}.` }, { status: 400 })
     }
   }
+  if (body.notifyEmail && !fields.notifyEmail) {
+    return Response.json({ ok: false, error: 'The email for new contacts doesn\'t look right.' }, { status: 400 })
+  }
   if (body.sheetUrl && !fields.sheetUrl) {
     return Response.json({ ok: false, error: 'The Google Sheet link must be the Apps Script web app URL (https://script.google.com/macros/s/…/exec).' }, { status: 400 })
   }
-  for (const [lang, raw] of [['English', body.videos?.en], ['Arabic', body.videos?.ar], ['English welcome-back', body.returnVideos?.en], ['Arabic welcome-back', body.returnVideos?.ar]]) {
+  const clips = (Array.isArray(body.questions) ? body.questions.slice(0, 20) : []).flatMap((x, i) => [[`question ${i + 1} English`, x?.video?.en], [`question ${i + 1} Arabic`, x?.video?.ar]])
+  for (const [lang, raw] of [['English', body.videos?.en], ['Arabic', body.videos?.ar], ['English welcome-back', body.returnVideos?.en], ['Arabic welcome-back', body.returnVideos?.ar], ...clips]) {
     if (raw && (!cleanMediaUrl(raw) || !playableVideo(cleanMediaUrl(raw)))) {
       return Response.json({ ok: false, error: `The ${lang} video must be a direct video file (a link ending in .mp4). YouTube, Google Drive, Instagram and web page links won't play on the card.` }, { status: 400 })
     }

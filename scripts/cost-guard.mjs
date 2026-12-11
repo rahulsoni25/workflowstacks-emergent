@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Fails when a change would put the site back over Vercel's Hobby caps.
+// Fails when a change would raise the Vercel bill (the site is on Pro; these
+// rules first kept it under the Hobby caps).
 // The rules and the reasons are in docs/COSTS.md. No dependencies: run with
 // `node scripts/cost-guard.mjs` (or `npm run cost-guard`).
 //
