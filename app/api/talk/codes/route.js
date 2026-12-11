@@ -3,7 +3,7 @@ import {
   CODES, CODE_RE, ensureIndexes, normCode, randomCode, newReportKey, clip, cleanMediaUrl, cleanPhone, isAdmin, playableVideo,
   r2Configured, whatsappConfigured, BUILTIN_CODES,
   cleanContact, cleanSocials, cleanSheetUrl, masterSheetConfigured, cleanWebUrl, SOCIALS, withBuiltinDefaults,
-  cleanQuestions, cleanEmail, ASK_MODES,
+  cleanQuestions, cleanEmail, ASK_MODES, cleanMenuText, menuProblem,
 } from '../../../../lib/talk'
 
 // Copyright (c) 2026 WorkflowStacks. All rights reserved. See LICENSE.
@@ -55,6 +55,11 @@ function fieldsFrom(body) {
   // Getting the visitor's details: when to ask, and where to email them.
   if ('askDetails' in body) f.askDetails = ASK_MODES.includes(body.askDetails) ? body.askDetails : 'save'
   if ('notifyEmail' in body) f.notifyEmail = cleanEmail(body.notifyEmail)
+  // Talking menu: the dishes as typed (one line each, lib/talk.js:
+  // parseMenu), the currency for prices, and a short note under the title.
+  if ('menu' in body) f.menu = { en: cleanMenuText(body.menu?.en), ar: cleanMenuText(body.menu?.ar) }
+  if ('currency' in body) f.currency = clip(body.currency, 6).toUpperCase()
+  if ('note' in body) f.note = clip(body.note, 240)
   return f
 }
 
@@ -89,6 +94,10 @@ export async function POST(request) {
   }
   if (body.notifyEmail && !fields.notifyEmail) {
     return Response.json({ ok: false, error: 'The email for new contacts doesn\'t look right.' }, { status: 400 })
+  }
+  for (const [k, label] of [['en', 'English menu'], ['ar', 'Arabic menu']]) {
+    const problem = menuProblem(body.menu?.[k], label)
+    if (problem) return Response.json({ ok: false, error: problem }, { status: 400 })
   }
   if (body.sheetUrl && !fields.sheetUrl) {
     return Response.json({ ok: false, error: 'The Google Sheet link must be the Apps Script web app URL (https://script.google.com/macros/s/…/exec).' }, { status: 400 })

@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Talking Menus — QR Video Menus for Restaurants &amp; Cafés in Dubai | Print That Talks</title>
+<meta name="description" content="QR video menus for restaurants and cafés in Dubai: a welcome from your chef, every dish with allergen filters, and orders by WhatsApp. No app. Change the menu without reprinting.">
+<link rel="canonical" href="https://workflowstacks.com/print-that-talks/menus">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#14111C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23FF4A1C'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Print That Talks">
+<meta property="og:locale" content="en_AE">
+<meta property="og:title" content="Talking menus — a menu that talks back">
+<meta property="og:description" content="QR video menus for restaurants and cafés in Dubai: a welcome from your chef, every dish with allergen filters, and orders by WhatsApp. No app. Change the menu without reprinting.">
+<meta property="og:url" content="https://workflowstacks.com/print-that-talks/menus">
+<meta property="og:image" content="https://workflowstacks.com/sites/print-that-talks/menus.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="670">
+<meta property="og:image:alt" content="Restaurant table card with a QR code beside a plated dish, and a phone showing the chef presenting it">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Talking menus — a menu that talks back">
+<meta name="twitter:description" content="QR video menus for restaurants and cafés in Dubai: a welcome from your chef, every dish with allergen filters, and orders by WhatsApp. No app. Change the menu without reprinting.">
+<meta name="twitter:image" content="https://workflowstacks.com/sites/print-that-talks/menus.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="/sites/print-that-talks/menus.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
+<style>
+  /* Base styles copied from /print-that-talks (public/sites/print-that-talks/index.html) */
+  :root{
+    color-scheme: dark;
+    --ground:#14111C; --surface:#1E1927; --surface2:#271F33;
+    --line:rgba(244,238,230,.13); --line-strong:rgba(244,238,230,.26);
+    --text:#F4EEE6; --muted:#A99DB4; --dim:#8B8296; /* 5.09:1 on ground, 4.68:1 on surface */
+    --tally:#FF4A1C; --amber:#F2A65A; --mint:#7FD1B9;
+    --maxw:1180px; --bar-h:69px; --t:160ms;
+    /* breakpoints: sm 560 · md 720 · lg 900 · xl 960 */
+    --fd:"Instrument Serif",Georgia,serif;
+    --fb:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --fm:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important} /* the attribute must beat .plans{display:grid} and friends */
+  /* Light sections: the same tokens re-mapped, so every component rule below
+     works unchanged in either scheme. Measured on the cream (#F4EEE6): text
+     16.2:1, muted 7.6:1, dim 4.9:1, accent #8F4E0C 5.6:1 (and cream on the
+     accent 5.6:1 for the plan flag). Sections alternate dark / light from the
+     hero down; the hero stays dark because the video reads best there. */
+  section.light{
+    --ground:#F4EEE6; --surface:#FFFFFF; --surface2:#EAE3D9;
+    --line:rgba(20,17,28,.12); --line-strong:rgba(20,17,28,.5);
+    --text:#14111C; --muted:#4E4760; --dim:#6B6479; --amber:#8F4E0C;
+    background:var(--ground); color:var(--text);
+  }
+  html{scroll-padding-top:calc(var(--bar-h) + 12px + env(safe-area-inset-top,0px))}
+  @media(prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+  body{
+    margin:0; background:var(--ground); color:var(--text);
+    font-family:var(--fb); font-size:17px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%; max-width:var(--maxw); margin:0 auto;
+    padding-left:max(clamp(20px,3.5vw,36px), env(safe-area-inset-left,0px)); padding-right:max(clamp(20px,3.5vw,36px), env(safe-area-inset-right,0px))}
+  h1,h2,h3{text-wrap:balance; margin:0}
+  figure{margin:0}
+  p,li,figcaption{text-wrap:pretty}
+  .skip{position:absolute; left:16px; top:-100px; z-index:60; background:var(--text); color:var(--ground); font-weight:600; padding:10px 14px; border-radius:2px; text-decoration:none}
+  .skip:focus{top:12px}
+  a{color:inherit}
+  .eyebrow{font-family:var(--fm); font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin:0; text-wrap:balance}
+  .serif{font-family:var(--fd); font-weight:400; letter-spacing:-.01em; line-height:1.04}
+  .em{font-style:italic; color:var(--amber)}
+
+  /* header */
+  header.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:50;
+    background:rgba(20,17,28,.86); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex; align-items:center; gap:16px; justify-content:space-between; padding-block:12px}
+  .mark{display:flex; align-items:center; gap:10px; font-weight:600; letter-spacing:-.01em; font-size:16px}
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--tally); box-shadow:0 0 0 4px rgba(255,74,28,.18)}
+  /* display is owned by .hide-sm below — a `display:flex` here would outrank
+     it (.bar nav beats .hide-sm) and keep the nav visible on phones. */
+  .bar nav{align-items:center; gap:22px; font-size:14px; color:var(--muted)}
+  .bar nav a{display:inline-block; padding:11px 0; text-decoration:none; border-bottom:1px solid transparent; transition:color var(--t) ease}
+  .bar nav a:hover{color:var(--text)}
+  .bar nav a[aria-current="true"]{color:var(--text); border-bottom-color:var(--amber)}
+  .hide-sm{display:none}
+  @media(min-width:720px){ .hide-sm{display:flex} }
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:var(--fb); font-weight:600; font-size:15px; line-height:1;
+    padding:13px 20px; min-height:44px; border-radius:2px; border:1px solid transparent; cursor:pointer; text-decoration:none;
+    transition:transform var(--t) ease, background-color var(--t) ease, border-color var(--t) ease, filter var(--t) ease}
+  .btn-primary{background:var(--tally); color:#170B06; border-color:var(--tally)}
+  .btn-ghost{background:transparent; color:var(--text); border-color:var(--line-strong)}
+  @media(hover:hover){
+    .btn-primary:hover{transform:translateY(-1px); background:#FF5F35}
+    .btn-ghost:hover{border-color:var(--text)}
+  }
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn-primary:active{filter:brightness(.92)}
+  .btn-ghost:active{background:rgba(244,238,230,.08)}
+  .btn-sm{padding:10px 15px; font-size:14px}
+  .btn,.switch button,summary,input,select,textarea,.bar nav a,.contact a{touch-action:manipulation}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:3px}
+
+  /* hero */
+  .hero{padding-block:clamp(36px,6vw,72px) clamp(40px,6vw,80px); border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid; gap:clamp(32px,5vw,56px); grid-template-columns:1fr; align-items:start}
+  @media(min-width:960px){ .hero-grid{grid-template-columns:1.08fr .92fr} }
+  h1.hook{font-family:var(--fd); font-weight:400; font-size:clamp(44px,7.2vw,78px); line-height:1.02; letter-spacing:-.015em; margin-top:18px}
+  /* The plain-words line inside the h1: what the page is, for people and search engines alike. */
+  .h1-kw{display:block; font-family:var(--fb); font-weight:500; font-size:clamp(15px,1.6vw,18px); line-height:1.45; letter-spacing:0; color:var(--amber); margin-top:16px; max-width:30em}
+  .sub{color:var(--muted); font-size:clamp(17px,2vw,20px); max-width:33em; margin-top:20px}
+  .sub b{color:var(--text); font-weight:600}
+
+  /* form */
+  .form-card{margin-top:30px; background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:clamp(20px,3vw,28px)}
+  .form-card h2{font-family:var(--fb); font-size:17px; font-weight:600; letter-spacing:-.01em}
+  .form-note{color:var(--dim); font-size:13.5px; margin:6px 0 18px}
+  .fields{display:grid; gap:12px; grid-template-columns:1fr}
+  @media(min-width:560px){ .fields{grid-template-columns:1fr 1fr} .span2{grid-column:1/-1} }
+  label{display:block; font-family:var(--fm); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin-bottom:6px}
+  input,select,textarea{width:100%; font-family:var(--fb); font-size:16px; color:var(--text); min-height:44px;
+    background:var(--ground); border:1px solid rgba(244,238,230,.40); border-radius:2px; padding:12px 13px; transition:border-color var(--t) ease}
+  textarea{resize:vertical; min-height:74px}
+  input[aria-invalid="true"]{border-color:var(--tally)}
+  input:focus,select:focus,textarea:focus{border-color:var(--amber)}
+  .opt{text-transform:none; letter-spacing:0}
+  .ferr{color:var(--tally); font-size:13.5px; margin:6px 0 0}
+  .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+  .err{color:var(--tally); font-size:13.5px; margin-top:10px; min-height:1px}
+  .submit-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:18px}
+  .submit-row small{color:var(--dim); font-size:13px}
+  .privacy{color:var(--dim); font-size:13px; margin:14px 0 0}
+  .privacy a{color:var(--muted); text-decoration:underline; text-underline-offset:3px; transition:color var(--t) ease; display:inline-block; padding:12px 0; margin:-12px 0}
+  .privacy a:hover{color:var(--text)}
+
+  .sent{border:1px solid var(--mint); background:rgba(127,209,185,.07); border-radius:3px; padding:22px; margin-top:30px}
+  .sent h3{font-family:var(--fb); font-size:17px; font-weight:600}
+  .sent p{color:var(--muted); font-size:15px; margin:8px 0 0}
+  .msg-box{font-family:var(--fm); font-size:13px; color:var(--muted); background:var(--ground);
+    border:1px solid var(--line); border-radius:2px; padding:14px; margin-top:14px; white-space:pre-wrap; overflow-wrap:anywhere}
+  .sent-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+  #copy{min-width:144px}
+
+  /* phone / video */
+  .stage{position:relative; justify-self:center; width:min(300px,78vw)}
+  @media(min-width:960px){ .stage{position:sticky; top:calc(var(--bar-h) + 24px)} }
+  @media(min-width:1200px){ .stage{width:min(340px,78vw)} }
+  .phone{position:relative; border:1px solid var(--line-strong); border-radius:22px; padding:9px; background:var(--surface2)}
+  .phone video,.phone img{display:block; width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:14px; background:#000}
+  .rec{position:absolute; top:20px; left:20px; display:flex; align-items:center; gap:7px;
+    font-family:var(--fm); font-size:11px; letter-spacing:.12em; color:#fff; background:rgba(0,0,0,.45);
+    padding:5px 9px; border-radius:2px; backdrop-filter:blur(4px)}
+  .rec i{width:7px; height:7px; border-radius:50%; background:var(--tally); animation:blink 1.6s steps(1,end) infinite}
+  .vid-toggle{position:absolute; right:16px; bottom:16px; min-width:76px; min-height:44px; padding:0 12px; font-family:var(--fm); font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+    color:#fff; background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.35); border-radius:2px; cursor:pointer; backdrop-filter:blur(4px)}
+  @keyframes blink{50%{opacity:.25}}
+  .slate{display:flex; justify-content:space-between; gap:12px; font-family:var(--fm); font-size:11.5px;
+    letter-spacing:.08em; color:var(--dim); margin-top:12px; text-transform:uppercase}
+  .stage figcaption{color:var(--muted); font-size:14px; margin-top:12px; text-align:center}
+  .stage figcaption b{color:var(--text); font-weight:600}
+  @media(prefers-reduced-motion:reduce){ .rec i{animation:none} .btn:hover,.btn:active{transform:none} }
+
+  /* generic sections */
+  section{padding-block:clamp(52px,7vw,88px); border-bottom:1px solid var(--line)}
+  .lede{font-family:var(--fd); font-weight:400; font-size:clamp(30px,4.2vw,48px); line-height:1.08; letter-spacing:-.01em; margin-top:14px}
+  .said{color:var(--muted); max-width:56ch; margin-top:18px}
+
+  .facts{display:grid; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:34px; grid-template-columns:1fr}
+  @media(min-width:900px){ .facts{grid-template-columns:repeat(3,1fr)} }
+  .fact{background:var(--ground); padding:26px 22px}
+  .fact .n{font-family:var(--fd); font-size:clamp(28px,3.4vw,40px); line-height:1; color:var(--amber)}
+  .fact p{color:var(--muted); font-size:15px; margin:10px 0 0}
+
+  .samples{display:grid; gap:18px; grid-template-columns:1fr; margin-top:34px}
+  @media(min-width:720px){ .samples{grid-template-columns:repeat(3,1fr)} }
+  .sample{background:var(--surface); border:1px solid var(--line); border-radius:3px; overflow:hidden; display:flex; flex-direction:column}
+  .sample img{display:block; width:100%; height:auto; object-fit:cover; aspect-ratio:4/5} /* height:auto beats the intrinsic height attribute */
+  .sample .cap{padding:16px 18px}
+  .sample .cap h3{font-family:var(--fb); font-size:16px; font-weight:600}
+  .sample .cap p{color:var(--muted); font-size:14px; margin:6px 0 0}
+  .tag{font-family:var(--fm); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim)}
+
+  .steps{display:grid; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:34px; grid-template-columns:1fr}
+  @media(min-width:900px){ .steps{grid-template-columns:repeat(3,1fr)} }
+  .step{background:var(--ground); padding:28px 24px}
+  .step .k{font-family:var(--fm); font-size:12px; letter-spacing:.16em; color:var(--amber)}
+  .step h3{font-family:var(--fb); font-size:19px; font-weight:600; margin-top:12px}
+  .step p{color:var(--muted); font-size:15px; margin:8px 0 0}
+
+  /* pricing */
+  .switch{display:inline-flex; margin-top:28px; border:1px solid var(--line-strong); border-radius:2px; flex-wrap:wrap}
+  .switch button{background:transparent; border:0; color:var(--muted); font-family:var(--fb); font-weight:600; font-size:14px;
+    padding:0 17px; min-height:44px; cursor:pointer; border-right:1px solid var(--line); transition:background-color var(--t) ease, color var(--t) ease}
+  .switch button:last-child{border-right:0}
+  .switch button:hover:not([aria-selected="true"]){color:var(--text); background:var(--surface2)}
+  .switch button:active{background:var(--surface)}
+  .switch button[aria-selected="true"]{background:var(--text); color:var(--ground)}
+  @media(max-width:419px){ .switch{display:flex; width:100%} .switch button{flex:1 1 0; padding-inline:8px; white-space:nowrap} }
+  .plans{display:grid; gap:16px; grid-template-columns:1fr; margin-top:26px}
+  @media(min-width:900px){ .plans{grid-template-columns:repeat(3,1fr)} }
+  .plan{background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:26px 24px; display:flex; flex-direction:column; gap:14px}
+  .plan.feature{border-color:var(--amber)}
+  .plan .flag{font-family:var(--fm); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ground); background:var(--amber); padding:4px 8px; border-radius:2px; align-self:flex-start; margin-bottom:-6px}
+  .plan .name{font-family:var(--fm); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--amber)}
+  .plan .price{font-family:var(--fd); font-size:44px; line-height:1; letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+  .plan .unit{font-family:var(--fb); font-size:14px; letter-spacing:0; text-transform:none; color:var(--muted)}
+  .plan ul{list-style:none; margin:0; padding:0; display:grid; gap:9px}
+  .plan li{color:var(--muted); font-size:15px; padding-left:18px; position:relative}
+  .plan li::before{content:"—"; position:absolute; left:0; color:var(--dim)}
+  .plan li b{color:var(--text); font-weight:600}
+  .fineprint{color:var(--dim); font-size:13.5px; margin-top:22px; max-width:70ch}
+
+  .flow{display:grid; gap:18px; grid-template-columns:1fr; margin-top:34px}
+  @media(min-width:900px){ .flow{grid-template-columns:repeat(4,1fr)} }
+  .flow div{border-top:2px solid var(--line-strong); padding-top:16px}
+  .flow div:first-child{border-top-color:var(--tally)}
+  .flow h3{font-family:var(--fb); font-size:16px; font-weight:600}
+  .flow p{color:var(--muted); font-size:14.5px; margin:8px 0 0}
+
+  details{border-bottom:1px solid var(--line); padding:0}
+  details summary{cursor:pointer; font-weight:600; font-size:17px; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 0; min-height:44px; transition:color var(--t) ease}
+  details summary:hover,details summary:active{color:var(--amber)}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+" / ""; color:var(--amber); font-family:var(--fm)}
+  details summary:hover::after{color:var(--text)}
+  details[open] summary::after{content:"–" / ""}
+  details p{color:var(--muted); font-size:15.5px; margin:0 0 18px; max-width:66ch}
+  .section-body{margin-top:28px}
+  section.last{border-bottom:0}
+
+  .close-grid{display:grid; gap:34px; grid-template-columns:1fr; align-items:start}
+  @media(min-width:900px){ .close-grid{grid-template-columns:1fr 1fr} }
+  .contact{display:grid; gap:14px; margin-top:26px}
+  .contact > div{border-top:1px solid var(--line); padding-top:14px}
+  .contact .k{font-family:var(--fm); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+  .contact .v{font-size:17px; margin-top:4px; user-select:all}
+  .contact a.v{display:inline-block; text-decoration:none; padding:9px 0; margin:-5px 0; min-height:44px; transition:color var(--t) ease}
+  .contact a.v:hover{color:var(--amber)}
+  @media(max-width:719px){ .fact p,.sample .cap p,.step p,.plan li,.flow p,.sent p{font-size:16px} }
+  footer{border-top:1px solid var(--line); padding-block:30px; color:var(--dim); font-size:13.5px}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between}
+</style>
+
+<style>
+  /* Talking menus additions on top of the Print That Talks base styles */
+  .hero-fig{position:relative}
+  .hero-fig img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--line-strong); border-radius:3px}
+  .hero-fig figcaption{color:var(--muted); font-size:14px; margin-top:12px}
+  .hero-fig figcaption b{color:var(--text); font-weight:600}
+  .scanchip{position:absolute; left:14px; top:14px; display:flex; align-items:center; gap:8px; font-family:var(--fm); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#fff; background:rgba(0,0,0,.55); padding:6px 10px; border-radius:2px; backdrop-filter:blur(4px)}
+  .scanchip i{width:7px; height:7px; border-radius:50%; background:var(--tally)}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+  .cta-note{color:var(--dim); font-size:13.5px; margin-top:12px}
+  .crumbs{font-size:14px; color:var(--dim); margin:0 0 14px}
+  .crumbs a{color:var(--muted); text-underline-offset:3px; display:inline-block; padding:10px 0; margin:-10px 0}
+  .crumbs a:hover{color:var(--text)}
+  .feat{display:grid; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:34px; grid-template-columns:1fr}
+  @media(min-width:720px){ .feat{grid-template-columns:1fr 1fr} }
+  @media(min-width:1100px){ .feat{grid-template-columns:repeat(4,1fr)} }
+  .feat > div{background:var(--ground); padding:26px 22px}
+  .feat .k{font-family:var(--fm); font-size:12px; letter-spacing:.16em; color:var(--amber)}
+  .feat h3{font-family:var(--fb); font-size:18px; font-weight:600; margin-top:12px}
+  .feat p{color:var(--muted); font-size:15px; margin:8px 0 0}
+  .demo{display:grid; gap:clamp(30px,5vw,56px); grid-template-columns:1fr; align-items:start}
+  @media(min-width:960px){ .demo{grid-template-columns:.8fr 1.2fr} }
+  .qrwrap{display:none; margin-top:26px; align-items:center; gap:18px}
+  @media(min-width:720px){ .qrwrap{display:flex} }
+  .qrwrap .qr{width:132px; height:132px; flex:0 0 auto; background:#fff; padding:8px; border-radius:3px}
+  .qrwrap .qr svg{display:block; width:100%; height:100%}
+  .qrwrap p{color:var(--muted); font-size:14.5px; margin:0; max-width:24ch}
+  .sample-note{border:1px dashed var(--line-strong); border-radius:3px; padding:14px 16px; color:var(--muted); font-size:14.5px; margin-top:24px}
+  .sample-note b{color:var(--text); font-weight:600}
+  .shots{display:grid; grid-auto-flow:column; grid-auto-columns:min(62vw,230px); gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px; margin:0}
+  @media(min-width:960px){ .shots{grid-auto-flow:row; grid-template-columns:repeat(3,1fr); grid-auto-columns:auto; overflow:visible} }
+  .shots figure{scroll-snap-align:start}
+  .shots .phone{padding:7px; border-radius:20px}
+  .shots .phone img{height:auto; aspect-ratio:540/919; border-radius:13px} /* height:auto beats the height attribute */
+  .shots figcaption{color:var(--muted); font-size:14px; margin-top:10px}
+  .shots figcaption b{color:var(--text); font-weight:600; display:block}
+  .gets{display:grid; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:34px; grid-template-columns:1fr}
+  @media(min-width:900px){ .gets{grid-template-columns:1fr 1fr} }
+  .gets > div{background:var(--ground); padding:26px 24px}
+  .gets h3{font-family:var(--fb); font-size:18px; font-weight:600}
+  .gets p{color:var(--muted); font-size:15.5px; margin:8px 0 0}
+  .prints{display:grid; gap:18px; grid-template-columns:1fr; margin-top:34px; align-items:start}
+  @media(min-width:720px){ .prints{grid-template-columns:1.2fr .8fr} }
+  .print{background:var(--surface); border:1px solid var(--line); border-radius:3px; overflow:hidden}
+  .print img{display:block; width:100%; height:auto}
+  .print .cap{padding:16px 18px 18px; display:flex; flex-direction:column; gap:6px}
+  .print h3{font-family:var(--fb); font-size:16px; font-weight:600}
+  .print p{color:var(--muted); font-size:14px; margin:0}
+  .print a.dl{align-self:flex-start; margin-top:6px}
+  .price-line{font-family:var(--fd); font-size:clamp(30px,4vw,44px); line-height:1.08; margin-top:14px}
+  .price-line .unit{font-family:var(--fb); font-size:16px; color:var(--muted)}
+  @media(max-width:719px){ .feat p,.gets p,.print p,.shots figcaption{font-size:16px} }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://workflowstacks.com/print-that-talks/menus#webpage","url":"https://workflowstacks.com/print-that-talks/menus","name":"Talking Menus \u2014 QR Video Menus for Restaurants & Caf\u00e9s in Dubai | Print That Talks","description":"QR video menus for restaurants and caf\u00e9s in Dubai: a welcome from your chef, every dish with allergen filters, and orders by WhatsApp. No app. Change the menu without reprinting.","inLanguage":"en","isPartOf":{"@id":"https://workflowstacks.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://workflowstacks.com/sites/print-that-talks/menus.jpg","width":1200,"height":670},"datePublished":"2026-12-11","dateModified":"2026-12-11","breadcrumb":{"@id":"https://workflowstacks.com/print-that-talks/menus#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://workflowstacks.com/print-that-talks/menus#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Print That Talks","item":"https://workflowstacks.com/print-that-talks"},{"@type":"ListItem","position":2,"name":"Talking menus","item":"https://workflowstacks.com/print-that-talks/menus"}]},{"@type":"Service","@id":"https://workflowstacks.com/print-that-talks/menus#service","name":"Talking menus","serviceType":"QR video menus for restaurants and caf\u00e9s","description":"QR video menus for restaurants and caf\u00e9s in Dubai: a welcome from your chef, every dish with allergen filters, and orders by WhatsApp. No app. Change the menu without reprinting.","url":"https://workflowstacks.com/print-that-talks/menus","image":"https://workflowstacks.com/sites/print-that-talks/menus.jpg","brand":{"@type":"Brand","name":"Print That Talks"},"provider":{"@type":"Organization","name":"FluoDigital","url":"https://workflowstacks.com/ai-avatar","telephone":"+971522086253"},"areaServed":{"@type":"City","name":"Dubai"},"availableLanguage":["English","Arabic"],"isRelatedTo":{"@id":"https://workflowstacks.com/print-that-talks#service"}},{"@type":"FAQPage","@id":"https://workflowstacks.com/print-that-talks/menus#faq","mainEntity":[{"@type":"Question","name":"Do guests need an app?","acceptedAnswer":{"@type":"Answer","text":"No. They point their phone camera at the QR code and the menu opens in the browser."}},{"@type":"Question","name":"Can we change dishes and prices after printing?","acceptedAnswer":{"@type":"Answer","text":"Yes. The QR code points to your menu page, so changes show as soon as they're saved, and nothing needs reprinting."}},{"@type":"Question","name":"Does it take payments or connect to our POS?","acceptedAnswer":{"@type":"Answer","text":"No. An order is a list the guest shows at the table, or a WhatsApp message to your number. Payment works the way it does today."}},{"@type":"Question","name":"Can guests rely on the allergen filters?","acceptedAnswer":{"@type":"Answer","text":"They're a guide. The filters use the tags you set for each dish, and the page asks guests to tell their server about allergies before ordering."}},{"@type":"Question","name":"Do we need a chef video?","acceptedAnswer":{"@type":"Answer","text":"You can use a video you already have, have our editors make one of up to 30 seconds, or create your digital twin."}},{"@type":"Question","name":"Can it be in Arabic?","acceptedAnswer":{"@type":"Answer","text":"Yes. The page and buttons switch to Arabic, you can add an Arabic menu, and orders are written in the guest's language."}},{"@type":"Question","name":"What does the report show?","acceptedAnswer":{"@type":"Answer","text":"Scans, which printed piece was scanned, how many watched the film to the end, taps on Book a table and Send order, and guest-list sign-ups."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <div class="mark"><span class="dot" aria-hidden="true"></span> Print That Talks <span style="color:var(--dim); font-weight:500">· Menus</span></div>
+    <nav class="hide-sm" aria-label="Sections">
+      <a href="#guests">For guests</a>
+      <a href="#demo">Try it</a>
+      <a href="#restaurant">For restaurants</a>
+      <a href="#print">Print files</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm wa" data-src="header" href="https://wa.me/971522086253?text=Hi%20Rahul%2C%20I%27d%20like%20a%20talking%20menu%20demo%20for%20my%20restaurant.">Get a demo</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="crumbs"><a href="/print-that-talks">Print That Talks</a> / Talking menus</p>
+        <p class="eyebrow">Talking menus · restaurants &amp; cafés · Dubai</p>
+        <h1 class="hook">A menu that <span class="em">talks back.</span> <span class="h1-kw">QR video menus for restaurants and cafés: a welcome from your chef, every dish with allergen filters, and orders by WhatsApp.</span></h1>
+        <p class="sub">Put a QR code on your table cards and menus. When guests scan it with their phone camera, <b>your chef welcomes them on video</b>, they browse the full menu, hide dishes with nuts or dairy, and build an order to show the server or send on WhatsApp. No app, and you can change the menu without reprinting.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/t/MENU01?src=menus-page">Open the sample menu</a>
+          <a class="btn btn-ghost wa" data-src="hero" href="https://wa.me/971522086253?text=Hi%20Rahul%2C%20I%27d%20like%20a%20talking%20menu%20demo%20for%20my%20restaurant.">Get a demo on WhatsApp</a>
+        </div>
+        <p class="cta-note">The sample opens on this device. Demo Kitchen is not a real restaurant.</p>
+      </div>
+      <figure class="hero-fig">
+        <img src="/sites/print-that-talks/menus.jpg" width="1200" height="670" alt="Restaurant table card with a QR code beside a plated dish, and a phone showing the chef presenting it" fetchpriority="high">
+        <span class="scanchip"><i aria-hidden="true"></i> Scanned · chef on video</span>
+        <figcaption><b>The table card says hello</b> before the waiter arrives.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="light" id="guests">
+    <div class="wrap">
+      <p class="eyebrow">What guests get</p>
+      <h2 class="lede">Scan, watch, choose. <span class="em">All in the browser.</span></h2>
+      <div class="feat">
+        <div><span class="k">01</span><h3>A welcome on video</h3><p>A short film plays when they scan: your chef, your story, tonight's special. Dishes can have their own clips too.</p></div>
+        <div><span class="k">02</span><h3>Every dish, clearly</h3><p>Sections, prices and tags for vegetarian, vegan, gluten-free, nuts, dairy, spicy, popular and chef's pick.</p></div>
+        <div><span class="k">03</span><h3>Allergen filters</h3><p>One tap on "No nuts" or "Gluten-free" shows only the dishes that fit, based on the tags you set. The page reminds guests to tell their server about allergies.</p></div>
+        <div><span class="k">04</span><h3>An order list</h3><p>They add dishes, see the total, and show the list at the table or send it to you on WhatsApp in one tap.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap demo">
+      <div>
+        <p class="eyebrow">Try it</p>
+        <h2 class="lede">Open the sample menu <span class="em">on your phone.</span></h2>
+        <p class="said">Demo Kitchen is a working sample with 13 dishes. Filter it, build an order, and see the WhatsApp message it writes.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/t/MENU01?src=menus-page">Open the sample menu</a>
+        </div>
+        <div class="qrwrap">
+          <div class="qr" role="img" aria-label="QR code that opens the sample menu"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#14111C" d="M2 2.5h7m1 0h1m5 0h1m1 0h2m5 0h1m2 0h7M2 3.5h1m5 0h1m5 0h1m3 0h2m1 0h1m1 0h1m2 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h5m5 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h4m1 0h3m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h5m1 0h1m3 0h4m1 0h1m2 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h3m2 0h1m2 0h4m2 0h1m3 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h2m4 0h5m2 0h4M2 10.5h1m3 0h1m1 0h8m3 0h6m1 0h6m2 0h1M2 11.5h1m1 0h1m2 0h1m4 0h2m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m3 0h2M2 12.5h2m1 0h2m1 0h1m4 0h1m3 0h3m2 0h2m1 0h2m4 0h1M2 13.5h3m1 0h2m1 0h1m3 0h2m1 0h2m1 0h3m1 0h1m3 0h2m4 0h1M2 14.5h2m2 0h1m1 0h2m1 0h1m3 0h2m3 0h6m1 0h2m1 0h2m2 0h1M2 15.5h3m2 0h1m1 0h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h3m3 0h1m2 0h1M3 16.5h1m1 0h1m1 0h3m1 0h6m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m1 0h1M5 17.5h2m2 0h1m3 0h2m4 0h1m1 0h3m2 0h6M2 18.5h1m1 0h1m3 0h1m1 0h1m1 0h1m4 0h3m2 0h5m1 0h1m1 0h2m1 0h1M3 19.5h5m2 0h1m3 0h1m1 0h5m3 0h2m5 0h2m1 0h1M3 20.5h2m1 0h3m1 0h1m4 0h1m1 0h1m2 0h1m1 0h4m1 0h3m1 0h1m1 0h1M2 21.5h2m1 0h2m6 0h1m2 0h1m6 0h2m2 0h1m1 0h1m4 0h1M4 22.5h1m3 0h1m3 0h1m2 0h4m2 0h4m1 0h1m1 0h4M2 23.5h1m2 0h1m3 0h1m3 0h1m1 0h2m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2M5 24.5h1m1 0h5m1 0h3m1 0h1m4 0h1m2 0h3m5 0h1M4 25.5h4m3 0h2m2 0h6m1 0h2m1 0h7m2 0h1M2 26.5h2m1 0h4m1 0h2m1 0h2m1 0h1m2 0h1m1 0h4m1 0h6m1 0h2M10 27.5h1m1 0h4m1 0h1m2 0h1m3 0h3m3 0h1m1 0h3M2 28.5h7m1 0h3m1 0h2m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h2m1 0h1M2 29.5h1m5 0h1m3 0h2m1 0h3m1 0h2m1 0h2m2 0h1m3 0h1m2 0h1M2 30.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m2 0h5m1 0h6m2 0h1M2 31.5h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h2m5 0h1m2 0h4M2 32.5h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 33.5h1m5 0h1m3 0h1m6 0h5m1 0h4M2 34.5h7m1 0h2m3 0h3m1 0h1m1 0h1m1 0h4m1 0h1m2 0h1m2 0h1"/></svg></div>
+          <p>On a computer? Scan this with your phone camera.</p>
+        </div>
+        <p class="sample-note"><b>It's a sample.</b> The restaurant, dishes and prices are examples, and the film stands in for your chef's video. Bookings, orders and sign-ups from the sample go to FluoDigital.</p>
+      </div>
+      <div class="shots">
+        <figure>
+          <div class="phone"><img src="/sites/print-that-talks/menus/phone-welcome.jpg" width="540" height="919" loading="lazy" alt="Phone showing the Demo Kitchen page: a video player with a Tap to play button and Save contact, Book a table and Website buttons"></div>
+          <figcaption><b>Welcome</b>The film, then one tap to book a table.</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="/sites/print-that-talks/menus/phone-filters.jpg" width="540" height="919" loading="lazy" alt="Phone showing the menu with the Vegetarian, Gluten-free and No nuts filters on, leaving Lentil soup, Fresh lemon mint and Arabic coffee"></div>
+          <figcaption><b>Filters</b>Vegetarian, gluten-free and no nuts on.</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="/sites/print-that-talks/menus/phone-order.jpg" width="540" height="919" loading="lazy" alt="Phone showing Your order: 2 hummus, 1 mixed grill and 2 karak tea, total AED 154, with a Send order on WhatsApp button"></div>
+          <figcaption><b>Order</b>Quantities, a total, and Send on WhatsApp.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="restaurant">
+    <div class="wrap">
+      <p class="eyebrow">What the restaurant gets</p>
+      <h2 class="lede">A menu you can change tonight, <span class="em">and a report of who looked.</span></h2>
+      <div class="gets">
+        <div><h3>Change it without reprinting</h3><p>The QR code points to your menu page, not a fixed file. A new price, a sold-out dish or a new special goes live as soon as it's saved, and the printed cards stay the same.</p></div>
+        <div><h3>A scan report</h3><p>How many scans, from which printed piece (table card, menu, window poster), how many watched the film to the end, and how many tapped Book a table or sent an order.</p></div>
+        <div><h3>Bookings and a guest list</h3><p>"Book a table" opens WhatsApp with a message ready. Guests can join your guest list for offers, with their consent, and each one arrives by email.</p></div>
+        <div><h3>English and Arabic</h3><p>The page, the buttons and the menu can be in both languages, and the WhatsApp order is written in the guest's language.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 class="lede">Four steps <span class="em">from paper to talking.</span></h2>
+      <div class="flow">
+        <div><h3>1 · Send us your menu</h3><p>Dishes, prices and allergens, plus your WhatsApp number for orders and bookings.</p></div>
+        <div><h3>2 · We set up the page</h3><p>With your own video, one our editors make, or your digital twin.</p></div>
+        <div><h3>3 · Print the QR</h3><p>On table cards, menus and window posters, with your printer or a partner print studio.</p></div>
+        <div><h3>4 · Read the report</h3><p>See scans, orders and bookings, and change the menu whenever you like.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="print">
+    <div class="wrap">
+      <p class="eyebrow">Print files</p>
+      <h2 class="lede">Ready for the printer, <span class="em">with 3 mm bleed.</span></h2>
+      <p class="said">The sample menu and table card, as print PDFs. Each QR code carries its own tag, so the report shows which one was scanned.</p>
+      <div class="prints">
+        <figure class="print">
+          <img src="/sites/print-that-talks/menus/menu-a4.jpg" width="1400" height="1964" loading="lazy" alt="A4 sample menu for Demo Kitchen: starters, mains, desserts and drinks with prices and allergen marks, and a dark panel with a QR code saying This menu talks">
+          <figcaption class="cap"><h3>A4 menu</h3><p>210 × 297 mm, two columns, allergen marks and a QR panel.</p><a class="btn btn-ghost btn-sm dl" href="/sites/print-that-talks/menus/menu-a4-print.pdf" download>Download the PDF</a></figcaption>
+        </figure>
+        <figure class="print">
+          <img src="/sites/print-that-talks/menus/table-card.jpg" width="900" height="1249" loading="lazy" alt="A6 dark table card for Demo Kitchen saying Our menu talks, with a large QR code">
+          <figcaption class="cap"><h3>A6 table card</h3><p>105 × 148 mm, one large QR code.</p><a class="btn btn-ghost btn-sm dl" href="/sites/print-that-talks/menus/table-card-print.pdf" download>Download the PDF</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <p class="price-line">From AED 499 <span class="unit">per video, excluding 5% VAT, with 12 months of hosting</span></p>
+      <p class="said">Talking menus are part of Print That Talks. Tell us about your menu and we'll send you a quote.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary wa" data-src="pricing" href="https://wa.me/971522086253?text=Hi%20Rahul%2C%20I%27d%20like%20a%20talking%20menu%20demo%20for%20my%20restaurant.">Ask for a quote</a>
+        <a class="btn btn-ghost" href="/print-that-talks#pricing">See all plans</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="lede">Questions restaurants ask.</h2>
+      <div class="section-body">
+        <details><summary>Do guests need an app?</summary><p>No. They point their phone camera at the QR code and the menu opens in the browser.</p></details>
+        <details><summary>Can we change dishes and prices after printing?</summary><p>Yes. The QR code points to your menu page, so changes show as soon as they&#x27;re saved, and nothing needs reprinting.</p></details>
+        <details><summary>Does it take payments or connect to our POS?</summary><p>No. An order is a list the guest shows at the table, or a WhatsApp message to your number. Payment works the way it does today.</p></details>
+        <details><summary>Can guests rely on the allergen filters?</summary><p>They&#x27;re a guide. The filters use the tags you set for each dish, and the page asks guests to tell their server about allergies before ordering.</p></details>
+        <details><summary>Do we need a chef video?</summary><p>You can use a video you already have, have our editors make one of up to 30 seconds, or create your digital twin.</p></details>
+        <details><summary>Can it be in Arabic?</summary><p>Yes. The page and buttons switch to Arabic, you can add an Arabic menu, and orders are written in the guest&#x27;s language.</p></details>
+        <details><summary>What does the report show?</summary><p>Scans, which printed piece was scanned, how many watched the film to the end, taps on Book a table and Send order, and guest-list sign-ups.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="last" id="close">
+    <div class="wrap">
+      <h2 class="lede">Give your menu <span class="em">a voice.</span></h2>
+      <p class="said">Message us on WhatsApp with your restaurant's name for a demo.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary wa" data-src="close" href="https://wa.me/971522086253?text=Hi%20Rahul%2C%20I%27d%20like%20a%20talking%20menu%20demo%20for%20my%20restaurant.">Get a demo on WhatsApp</a>
+        <a class="btn btn-ghost" href="/t/MENU01?src=menus-page">Open the sample menu</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Print That Talks by WorkflowStacks · Powered by FluoDigital</span>
+    <span><a href="/print-that-talks">Print That Talks</a> · © 2026 WorkflowStacks</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  window.dataLayer = window.dataLayer || [];
+  Array.prototype.forEach.call(document.querySelectorAll('a.wa'), function(a){
+    a.addEventListener('click', function(){ window.dataLayer.push({ event: 'contact_click', channel: 'whatsapp', page: 'print-that-talks-menus', source: a.getAttribute('data-src') || '' }); });
+  });
+  var navLinks = document.querySelectorAll('.bar nav a[href^="#"]');
+  if ('IntersectionObserver' in window && navLinks.length) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return;
+      Array.prototype.forEach.call(navLinks, function(a){ if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }); },
+      {rootMargin:'-40% 0px -55% 0px'});
+    Array.prototype.forEach.call(navLinks, function(a){ var t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>

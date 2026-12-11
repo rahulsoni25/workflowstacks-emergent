@@ -107,6 +107,17 @@ ol.steps{margin:8px 0 0;padding-inline-start:22px;display:grid;gap:6px}
 <label>Welcome-back video (Arabic) <small>Optional</small><div class="up"><input id="f-rar" placeholder="https://…"><button class="alt" type="button" data-up="f-rar" data-accept="video/*">Upload</button></div></label>
 <label>Client's own Google Sheet <small>Optional. The Apps Script web app link from the client's sheet; your master sheet gets every code anyway.</small><input id="f-sheetUrl" placeholder="https://script.google.com/macros/s/…/exec"></label>
 </fieldset>
+<h3>Talking menu (restaurants and cafés)</h3>
+<p class="hint" style="margin:0 0 12px">Fill in a menu and the card becomes a menu: dishes under the video with filters (vegetarian, vegan, gluten-free, no nuts), an order list guests can send on WhatsApp, and “Book a table” on the WhatsApp button. One line per dish: <code>Name | Description | Price | tags | clip link</code>; a line starting with <code>#</code> starts a section. Tags: veg, vegan, gf, spicy, nuts, dairy, popular, chef, new. Only the name is required. Leave empty for a normal card.</p>
+<fieldset class="grid">
+<label>Menu (English)<textarea id="f-menuEn" style="min-height:220px;font-family:ui-monospace,monospace;font-size:14px" placeholder="# Starters&#10;Hummus | Chickpeas, tahini, lemon | 28 | veg, popular&#10;# Mains&#10;Mixed grill | Chicken, kofta and beef | 78 | chef"></textarea></label>
+<label>Menu (Arabic) <small>Optional; without it Arabic visitors see the English menu</small><textarea id="f-menuAr" dir="rtl" style="min-height:220px;font-size:14px"></textarea></label>
+</fieldset>
+<fieldset class="grid" style="margin-top:14px;align-items:start">
+<label>Currency <small>Shown before prices that are plain numbers</small><input id="f-currency" maxlength="6" placeholder="AED"></label>
+<label>Note under the title <small>Optional, e.g. “Prices include VAT”</small><input id="f-note" maxlength="240"></label>
+<label>Dish clip upload <small>Upload a clip, then paste the link at the end of the dish's line</small><div class="up"><input id="f-mclip" placeholder="Link appears here after upload"><button class="alt" type="button" data-up="f-mclip" data-accept="video/*">Upload</button></div></label>
+</fieldset>
 <h3>Ask the Card: questions visitors can tap</h3>
 <p class="hint" style="margin:0 0 12px">Up to 6, shown under the video as “Ask &lt;first name&gt;”. Each needs a question plus a short answer, a clip, or both; the answer text is also the clip's caption. A question shows only in the language it is filled in for. Answers are already in the page, so a tap adds no request to this site and is not counted. Upload clips so they play from R2, not this site's host.</p>
 <div id="qa" class="list"></div>
@@ -168,7 +179,7 @@ function render(){
  const rows=codes.filter(c=>!q||[c.name,c.client,c.code,c.greeting,c.title].join(' ').toLowerCase().includes(q));
  $('list').innerHTML=rows.length?rows.map(c=>`<article class="row${c.active?'':' inactive'}">
  <div class="top"><b>${esc(c.name||'(no name)')}${c.greeting?` · Hi ${esc(c.greeting)}`:''}</b><span class="code">${esc(c.code)}</span></div>
- <div class="meta">${c.builtin?'Built-in demo (save it to edit) · ':''}${c.client?esc(c.client)+' · ':''}${c.builtin?'':`${c.scans||0} scan${c.scans===1?'':'s'} · `}${c.active?'Active':'Off'}${c.videos?.ar?' · EN + AR':''}${c.alertPhone?' · WhatsApp alerts on':''}${c.builtin?'':` · ${c.taps||0} tap${c.taps===1?'':'s'} · ${c.leads||0} lead${c.leads===1?'':'s'}`}${c.leadForm?` · details: ${({before:'before video',required:'before video (required)',off:'form only'})[c.askDetails]||'on save'}`:''}${c.notifyEmail?' · emails new contacts':''}${c.questions?.length?` · ${c.questions.length} question${c.questions.length===1?'':'s'}`:''}${c.sheetUrl?' · own sheet':''} · since ${esc(when(c.createdAt))}</div>
+ <div class="meta">${c.builtin?'Built-in demo (save it to edit) · ':''}${c.client?esc(c.client)+' · ':''}${c.builtin?'':`${c.scans||0} scan${c.scans===1?'':'s'} · `}${c.active?'Active':'Off'}${c.videos?.ar?' · EN + AR':''}${c.alertPhone?' · WhatsApp alerts on':''}${c.builtin?'':` · ${c.taps||0} tap${c.taps===1?'':'s'} · ${c.leads||0} lead${c.leads===1?'':'s'}`}${c.leadForm?` · details: ${({before:'before video',required:'before video (required)',off:'form only'})[c.askDetails]||'on save'}`:''}${c.notifyEmail?' · emails new contacts':''}${c.questions?.length?` · ${c.questions.length} question${c.questions.length===1?'':'s'}`:''}${(c.menu?.en||c.menu?.ar)?` · menu (${((c.menu.en||c.menu.ar).match(/^(?!\s*#)\s*[^|\n]*\S/gm)||[]).length} dishes)`:''}${c.sheetUrl?' · own sheet':''} · since ${esc(when(c.createdAt))}</div>
  <div class="acts">
   <a class="btn alt" href="/t/${encodeURIComponent(c.code)}?preview=1" target="_blank" rel="noopener">Preview</a>
   <button class="alt" data-edit="${esc(c.code)}">Edit / swap video</button>
@@ -199,6 +210,7 @@ function formBody(){
   whatsapp:$('f-wa').value,waText:$('f-waText').value,socials:Object.fromEntries(SOC.map(k=>[k,$('f-s-'+k).value.trim()])),
   leadForm:$('f-leadForm').checked,sheetUrl:$('f-sheetUrl').value.trim(),askDetails:$('f-askDetails').value,notifyEmail:$('f-notifyEmail').value.trim(),
   voiceReply:$('f-voiceReply').checked,returnVideos:{en:$('f-ren').value.trim(),ar:$('f-rar').value.trim()},
+  menu:{en:$('f-menuEn').value,ar:$('f-menuAr').value},currency:$('f-currency').value.trim(),note:$('f-note').value,
   questions:Array.from({length:QN},(_,i)=>({q:{en:qv(i,'qen'),ar:qv(i,'qar')},a:{en:qv(i,'aen'),ar:qv(i,'aar')},video:{en:qv(i,'ven'),ar:qv(i,'var')}}))};
 }
 function fill(c){
@@ -211,6 +223,7 @@ function fill(c){
  $('f-wa').value=c?.whatsapp||'';$('f-waText').value=c?.waText||'';SOC.forEach(s=>$('f-s-'+s).value=c?.socials?.[s]||'');
  $('f-leadForm').checked=Boolean(c?.leadForm);$('f-sheetUrl').value=c?.sheetUrl||'';$('f-askDetails').value=['save','before','required','off'].includes(c?.askDetails)?c.askDetails:'save';$('f-notifyEmail').value=c?.notifyEmail||'';
  $('f-voiceReply').checked=Boolean(c?.voiceReply);$('f-ren').value=c?.returnVideos?.en||'';$('f-rar').value=c?.returnVideos?.ar||'';
+ $('f-menuEn').value=c?.menu?.en||'';$('f-menuAr').value=c?.menu?.ar||'';$('f-currency').value=c?.currency||'';$('f-note').value=c?.note||'';$('f-mclip').value='';
  for(let i=0;i<QN;i++){const x=c?.questions?.[i]||{};$(`q${i}-qen`).value=x.q?.en||'';$(`q${i}-qar`).value=x.q?.ar||'';$(`q${i}-aen`).value=x.a?.en||'';$(`q${i}-aar`).value=x.a?.ar||'';$(`q${i}-ven`).value=x.video?.en||'';$(`q${i}-var`).value=x.video?.ar||''}
  $('formTitle').textContent=c?`Edit ${c.code}`:'New code';$('saved').textContent='';
 }

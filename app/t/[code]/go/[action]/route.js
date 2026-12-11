@@ -9,7 +9,9 @@ import {
 // Counts a tap on a player button, then opens it.
 //   GET  /t/<CODE>/go/<action>  save → the contact as a vCard file;
 //        whatsapp, website, cta, instagram, linkedin… → redirect to the link
-//        saved on the card (never one from the URL, so no open redirect).
+//        saved on the card (never one from the URL, so no open redirect);
+//        order?items=… → WhatsApp with the dishes typed in, built from the
+//        card's own menu (lib/talk.js: orderHref).
 //   POST /t/<CODE>/go/play|watched  beacons from the player; 204.
 // ?preview=1 opens without counting. Taps are anonymous, like scans.
 // The Google Sheet copy is sent after the response. force-dynamic, so the
@@ -54,7 +56,7 @@ export async function GET(request, { params }) {
   }
 
   const lang = new URL(request.url).searchParams.get('l')
-  const target = actionTarget(card, action, lang)
+  const target = actionTarget(card, action, lang, new URL(request.url))
   if (!target) return Response.redirect(new URL(back, request.url), 302)
   const rl = rateLimit(request, 30, 60_000, 'talk-go')
   if (!rl) await record(db, request, card, code, action)
