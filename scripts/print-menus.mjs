@@ -5,7 +5,7 @@
 //   table-card   A6 table card, 105 × 148 mm trim, QR → /t/MENU01?src=table-card
 // Each has 3 mm bleed on every side, as a print PDF plus a PNG preview, in
 // docs/menus/, and a JPEG plus a copy of the PDF (for download) for the sales
-// page in public/sites/print-that-talks/menus/. The `src` tag lets the scan report
+// page in public/sites/talking-menus/. The `src` tag lets the scan report
 // tell the pieces apart.
 //
 // The dishes are read from MENU01 in lib/talk.js, so the print matches the
@@ -24,7 +24,7 @@ const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
 
 const OUT = 'docs/menus'
-const WEB = 'public/sites/print-that-talks/menus'
+const WEB = 'public/sites/talking-menus'
 const SITE = 'https://workflowstacks.com'
 mkdirSync(OUT, { recursive: true })
 mkdirSync(WEB, { recursive: true })
@@ -98,7 +98,7 @@ h2{font-size:28pt;line-height:1;margin-bottom:2.4mm;color:var(--amber)}
 .foot{margin-top:7mm;border-top:.35mm solid var(--ink);padding-top:2.6mm;display:grid;grid-template-columns:1.7fr 1fr;gap:8mm;font-size:7pt;color:var(--muted);line-height:1.55}
 .foot b{color:var(--ink)}
 </style></head><body><div class="page"><div class="in">
-<div class="eyebrow mono">Sample menu · Print That Talks</div>
+<div class="eyebrow mono">Sample menu · Talking Menus</div>
 <h1 class="serif">Demo Kitchen</h1>
 <div class="sub serif">A menu that talks back</div>
 <div class="rule"></div>
@@ -111,7 +111,7 @@ h2{font-size:28pt;line-height:1;margin-bottom:2.4mm;color:var(--amber)}
 <div class="mono">No app needed</div></div></div></div>
 </div>
 <div class="foot"><div><b>V</b> vegetarian · <b>VG</b> vegan · <b>GF</b> gluten-free · <b>N</b> contains nuts · <b>D</b> contains dairy · <b>S</b> spicy · <b>★</b> chef's pick<br>Allergies? Please tell your server before you order. Prices in AED.</div>
-<div style="text-align:right">Sample menu: Demo Kitchen is not a real restaurant,<br>and the dishes and prices are examples.<br><b>Print That Talks</b> by WorkflowStacks · Powered by FluoDigital</div></div>
+<div style="text-align:right">Sample menu: Demo Kitchen is not a real restaurant,<br>and the dishes and prices are examples.<br><b>Talking Menus</b> by WorkflowStacks · Powered by FluoDigital</div></div>
 </div></div></body></html>`
 
 // ----------------------------------------------------------- A6 table card
@@ -128,13 +128,13 @@ h1{font-size:42pt;line-height:.95;font-style:italic;margin-top:4mm}
 .does span::before{content:"";display:inline-block;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--tally);margin-right:1.8mm;vertical-align:.3mm}
 .foot{margin-top:auto;font-size:5.8pt;line-height:1.5;color:rgba(244,238,230,.6)}
 </style></head><body><div class="page"><div class="in">
-<div class="eyebrow mono">Sample · Print That Talks</div>
+<div class="eyebrow mono">Sample · Talking Menus</div>
 <div class="name">Demo Kitchen</div>
 <h1 class="serif">Our menu talks.</h1>
 <div class="qrbox">${await qr('table-card')}</div>
 <div class="cam">Point your phone camera at the code. No app needed.</div>
 <div class="does"><span>Watch the welcome</span><span>See every dish</span><span>Filter allergens</span><span>Order on WhatsApp</span></div>
-<div class="foot">Sample table card: Demo Kitchen is not a real restaurant.<br>Print That Talks by WorkflowStacks · Powered by FluoDigital</div>
+<div class="foot">Sample table card: Demo Kitchen is not a real restaurant.<br>Talking Menus by WorkflowStacks · Powered by FluoDigital</div>
 </div></div></body></html>`
 
 const PIECES = [

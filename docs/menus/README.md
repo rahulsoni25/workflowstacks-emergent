@@ -1,6 +1,6 @@
-# Talking menu print files (sample)
+# Talking Menus print files (sample)
 
-Print files for `MENU01`, "Demo Kitchen", the sample talking menu. Demo
+Print files for `MENU01`, "Demo Kitchen", the Talking Menus sample. Demo
 Kitchen is not a real restaurant: the dishes and prices are examples, and
 every piece says so.
 
@@ -10,7 +10,8 @@ every piece says so.
 | `table-card-print.pdf` | 105 × 148 mm (A6) | 111 × 154 mm | `https://workflowstacks.com/t/MENU01?src=table-card` |
 
 `menu-a4.png` and `table-card.png` are previews (bleed included). The sales
-page uses JPEG copies and the PDFs from `public/sites/print-that-talks/menus/`.
+page (`/talking-menus`) uses JPEG copies and the PDFs from
+`public/sites/talking-menus/`.
 The `src` tag lets the scan report show which piece was scanned.
 
 Both QR codes were read back with a QR decoder at full and half preview size

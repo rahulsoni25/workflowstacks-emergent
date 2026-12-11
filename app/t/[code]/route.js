@@ -3,7 +3,7 @@ import {
   CODES, SCANS, CODE_RE, normCode, isBot, deviceOf, locationOf, visitorId,
   prefersArabic, sendScanAlert, whatsappConfigured, findCard,
   SOCIALS, cardActions, cleanSrc, wantsSheet, sendToSheets, afterResponse,
-  readVisit, visitCookie, todayKey, askItems, askName, BRAND, askMode,
+  readVisit, visitCookie, todayKey, askItems, askName, BRAND, askMode, productFor,
   menuFor, menuCurrency, priceLabel, priceValue,
 } from '../../../lib/talk'
 
@@ -184,7 +184,7 @@ const STRINGS = {
     swapped: (n) => `Thank you! Saving ${n}'s contact…`,
     scanTitle: (n) => `Share your details with ${n}`, scanSub: (n) => `So ${n} can save you and follow up. The video plays next.`,
     scanSend: 'Send & watch', scanSkip: 'Skip and watch', close: 'Close',
-    menu: 'Menu', menuJump: 'Menu ↓', book: 'Book a table', guestList: 'Join our guest list for offers', menuAsk: 'Good to know',
+    menu: 'Menu', menuJump: 'Menu ↓', book: 'Book a table', guestList: 'Join our guest list for offers', menuAsk: 'Ask the chef',
     tags: { veg: 'Vegetarian', vegan: 'Vegan', gf: 'Gluten-free', spicy: 'Spicy', nuts: 'Contains nuts', dairy: 'Contains dairy', popular: 'Popular', chef: 'Chef\'s pick', new: 'New' },
     filters: { veg: 'Vegetarian', vegan: 'Vegan', gf: 'Gluten-free', nonuts: 'No nuts' }, filterLabel: 'Show only',
     allergy: 'Allergies? Please tell your server before you order: the tags are a guide.',
@@ -221,7 +221,7 @@ const STRINGS = {
     swapped: (n) => `شكراً لك! جارٍ حفظ جهة اتصال ${n}…`,
     scanTitle: (n) => `شارك بياناتك مع ${n}`, scanSub: (n) => `ليحفظك ${n} ويتابع معك. سيبدأ الفيديو بعد ذلك.`,
     scanSend: 'أرسل وشاهد', scanSkip: 'تخطَّ وشاهد', close: 'إغلاق',
-    menu: 'القائمة', menuJump: 'القائمة ↓', book: 'احجز طاولة', guestList: 'انضم إلى قائمة ضيوفنا للعروض', menuAsk: 'معلومات مفيدة',
+    menu: 'القائمة', menuJump: 'القائمة ↓', book: 'احجز طاولة', guestList: 'انضم إلى قائمة ضيوفنا للعروض', menuAsk: 'اسأل الشيف',
     tags: { veg: 'نباتي', vegan: 'نباتي صرف', gf: 'خالٍ من الغلوتين', spicy: 'حار', nuts: 'يحتوي على مكسرات', dairy: 'يحتوي على ألبان', popular: 'الأكثر طلباً', chef: 'اختيار الشيف', new: 'جديد' },
     filters: { veg: 'نباتي', vegan: 'نباتي صرف', gf: 'خالٍ من الغلوتين', nonuts: 'بدون مكسرات' }, filterLabel: 'اعرض فقط',
     allergy: 'لديك حساسية؟ يرجى إبلاغ النادل قبل الطلب، فالعلامات للإرشاد فقط.',
@@ -308,6 +308,7 @@ export async function GET(request, { params }) {
   // Talking menu: the dishes in this language (or the other, if only one).
   const menu = menuFor(card, lang)
   const isMenu = menu.length > 0
+  const product = productFor(card)
   const dishClips = menu.some((x) => x.items.some((i) => i.video))
   const label = (a) => (a === 'reply' && seen.replied ? t.replyAgain : isMenu && a === 'whatsapp' ? t.book : t[a])
   const tile = (a) => `<a class="act${a === 'reply' ? ' hot' : ''}" data-a="${a}" href="${esc(go(a))}" rel="noopener"${a === 'save' ? '' : ' target="_blank"'}>${icon(a)}<span>${esc(label(a))}</span></a>`
@@ -380,7 +381,7 @@ ${card.whatsapp ? `<a class="send" id="osend" href="${esc(go('order'))}" target=
     : card.greeting ? `<span class="hi">${esc(t.hi)} ${esc(card.greeting)} 👋</span>` : ''
 
   const html = `<!doctype html>
-<!-- ${BRAND.product} · (c) 2026 ${BRAND.owner}. All rights reserved. Powered by ${BRAND.poweredBy}. -->
+<!-- ${product.name} · (c) 2026 ${BRAND.owner}. All rights reserved. Powered by ${BRAND.poweredBy}. -->
 <html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="robots" content="noindex,nofollow">
@@ -471,7 +472,7 @@ ${lead ? `<details class="lead" id="lead"><summary>${esc(isMenu ? t.guestList : 
 <button class="send" type="submit">${esc(t.send)}</button>
 </form><p class="msg" id="lm" role="status" aria-live="polite"></p></details>` : ''}
 ${sheet}
-<footer><p>${esc(t.privacy)} ${esc(t.privacyVisit)}${lead ? ` ${esc(t.privacyLead)}` : ''}</p><p><a href="/print-that-talks?src=player"><bdi>${esc(BRAND.product)}</bdi></a> ${esc(t.by)} <bdi>${esc(BRAND.owner)}</bdi> · ${esc(t.powered)} <a href="${esc(BRAND.poweredByUrl)}" target="_blank" rel="noopener"><bdi>${esc(BRAND.poweredBy)}</bdi></a></p></footer>
+<footer><p>${esc(t.privacy)} ${esc(t.privacyVisit)}${lead ? ` ${esc(t.privacyLead)}` : ''}</p><p><a href="${esc(product.url)}?src=player"><bdi>${esc(product.name)}</bdi></a> ${esc(t.by)} <bdi>${esc(BRAND.owner)}</bdi> · ${esc(t.powered)} <a href="${esc(BRAND.poweredByUrl)}" target="_blank" rel="noopener"><bdi>${esc(BRAND.poweredBy)}</bdi></a></p></footer>
 <script>
 (function(){var v=document.getElementById('v'),o=document.getElementById('o'),e=document.getElementById('end');
 var GO=${js(goBase)},Q=${js(goQs)},TRACK=${!preview},played=false,watched=false,cur=-1,gate=null;

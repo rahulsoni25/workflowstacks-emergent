@@ -1,9 +1,10 @@
-# Talking Codes (Print That Talks platform)
+# Talking Codes (the Print That Talks and Talking Menus platform)
 
-Print That Talks, Talking Codes and Ask the Card are WorkflowStacks products,
-powered by FluoDigital. Copyright (c) 2026 WorkflowStacks, all rights
+Print That Talks, Talking Menus, Talking Codes and Ask the Card are
+WorkflowStacks products, powered by FluoDigital. Copyright (c) 2026 WorkflowStacks, all rights
 reserved; see `LICENSE`. The brand line on every player comes from `BRAND` in
-`lib/talk.js`.
+`lib/talk.js`: a card with a menu says "Talking Menus" and links to
+`/talking-menus`, every other card says "Print That Talks" (`productFor`).
 
 Every printed QR points at `workflowstacks.com/t/<CODE>`, never at a video
 file. The code is a record that says which video plays now, so a client's
@@ -167,13 +168,23 @@ language it is filled in for.
   over to Voice reply when it can't answer. It would run off this site's host
   and count questions there.
 
-### Talking menu
+### Talking Menus
 
-A card with a menu (`menu.en` / `menu.ar` on the card; admin page, "Talking
-menu") becomes a restaurant menu. Sales page: `/print-that-talks/menus`
-(`public/sites/print-that-talks/menus/`). Sample: `MENU01`, "Demo Kitchen", a
-made-up restaurant; its page, print files and sales page all say so, and its
+Talking Menus is its own product (name, page, logo and teal accent) on this
+same platform. A card with a menu (`menu.en` / `menu.ar` on the card; admin
+page, "Talking menu") becomes a restaurant menu page and carries the Talking
+Menus brand line, emails and contact-card note. Sales page: `/talking-menus`
+(`public/sites/talking-menus/`). Sample: `MENU01`, "Demo Kitchen", a made-up
+restaurant; its page, print files and sales page all say so, and its
 bookings, orders and sign-ups go to FluoDigital.
+
+What it leads with, as checked 2026-12-11: QR menus with dish videos,
+WhatsApp ordering and AI "ask the menu" chat each already exist elsewhere, so
+the page doesn't claim any of them as new. It leads with the chef's own
+digital twin (welcome and answers in English and Arabic, from the Twin plan),
+"Ask the chef" (Ask the Card on a menu), print files made for the
+restaurant, and the per-piece scan report. Keep "first" or "only" claims off
+the page unless they're checked again.
 
 - **Format**, one line per dish, parsed by `parseMenu` in `lib/talk.js`:
   `Name | Description | Price | tags | clip link`, and `# Section` starts a
@@ -195,7 +206,7 @@ bookings, orders and sign-ups go to FluoDigital.
   counted as "Sent order (WhatsApp)". It's only a message: no payment and no
   POS link.
 - On a menu card the WhatsApp button reads "Book a table", Ask the Card reads
-  "Good to know", and the details form reads "Join our guest list for offers".
+  "Ask the chef", and the details form reads "Join our guest list for offers".
 - Print files: `scripts/print-menus.mjs` (see `docs/menus/README.md`).
 
 ### Google Sheet
@@ -311,5 +322,5 @@ turning alerts on for many cards.
   Measured 2026-12-11 (gzip): MENU01's page (13 dishes, 4 questions) is
   10,314 bytes; FLUO01 7,296 and AST01 6,042, the same as before within a few
   bytes, because the menu's styles and script are sent only to cards with a
-  menu. `/print-that-talks/menus` is a static page; its print PDFs and images
-  are static files.
+  menu. `/talking-menus` is a static page; its print PDFs and images are
+  static files.
