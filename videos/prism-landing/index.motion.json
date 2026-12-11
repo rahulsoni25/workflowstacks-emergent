@@ -1,0 +1,10 @@
+{
+  "duration": 9,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#headline-text", "bySec": 3.7 },
+    { "kind": "before", "a": "#headline-text", "b": "#tagline-text" },
+    { "kind": "before", "a": "#tagline-text", "b": "#cta-button" },
+    { "kind": "staysInFrame", "selector": "#cta-button" },
+    { "kind": "keepsMoving" }
+  ]
+}
