@@ -15,6 +15,8 @@ import LaunchInTools from '@/components/LaunchInTools'
 import { installReadiness } from '@/lib/install-readiness'
 import { trackInstall } from '@/lib/track-install'
 import { trackEvent } from '@/lib/analytics'
+import { formatDate } from '@/lib/format-date'
+import Link from 'next/link'
 
 export default function AddToClaude({ skill, codeflow = null }) {
   const slug = skill.slug || skill.id
@@ -54,9 +56,23 @@ export default function AddToClaude({ skill, codeflow = null }) {
   const copy = async (key, text) => {
     try {
       await navigator.clipboard.writeText(text)
-      setCopied(key)
-      setTimeout(() => setCopied(''), 2000)
-    } catch {}
+    } catch {
+      // Clipboard blocked (permissions, insecure context): fall back to the
+      // legacy path so the click still does what the button says.
+      try {
+        const ta = document.createElement('textarea')
+        ta.value = text
+        ta.setAttribute('readonly', '')
+        ta.style.position = 'fixed'
+        ta.style.opacity = '0'
+        document.body.appendChild(ta)
+        ta.select()
+        document.execCommand('copy')
+        ta.remove()
+      } catch { return }
+    }
+    setCopied(key)
+    setTimeout(() => setCopied(''), 4000)
   }
 
   const fetchPrompt = async () => {
@@ -114,7 +130,7 @@ export default function AddToClaude({ skill, codeflow = null }) {
           </CardTitle>
           <Badge className="bg-teal-500/15 text-teal-300 border-teal-500/30 border text-xs">New</Badge>
         </div>
-        <p className="text-text-muted text-sm mt-1">Skip the builder — one click puts this in Claude, Cursor, Antigravity and more.</p>
+        <p className="text-text-muted text-sm mt-1">Pick one way to add this to Claude, Cursor, Antigravity and more. Not sure? Use the first button.</p>
         {/* Readiness: set expectations BEFORE the click — what stands between
             "installed" and "working product" for this particular repo. */}
         <div className="mt-2">
@@ -122,18 +138,24 @@ export default function AddToClaude({ skill, codeflow = null }) {
             <span className={`inline-flex items-center gap-1 text-xs font-medium border rounded-full px-2.5 py-1 ${readiness.tone}`}>{readiness.label}</span>
             {readiness.verified && (
               <span className="inline-flex items-center gap-1 text-xs font-medium border rounded-full px-2.5 py-1 bg-emerald-500/15 text-emerald-300 border-emerald-500/30">
-                ✓ Install verified{readiness.verified.at ? ` ${new Date(readiness.verified.at).toLocaleDateString('en-US')}` : ''}
+                ✓ Install verified{readiness.verified.at ? ` ${formatDate(readiness.verified.at)}` : ''}
               </span>
             )}
           </div>
           <p className="text-xs text-text-muted mt-1.5">{readiness.detail}</p>
-          <button
-            onClick={saveToLibrary}
-            disabled={saved}
-            className={`mt-2 text-xs transition-colors ${saved ? 'text-teal-300 cursor-default' : 'text-text-muted hover:text-teal-300'}`}
-          >
-            {saved ? '✓ Saved to My Library — Claude can recall it via the connector' : '＋ Save to My Library'}
-          </button>
+          {saved ? (
+            <p className="mt-2 text-xs text-teal-300" role="status">
+              ✓ Saved to My Library on this browser.{' '}
+              <Link href="/library" className="inline-block py-1 underline underline-offset-2 hover:text-teal-200">Open My Library</Link>
+            </p>
+          ) : (
+            <button
+              onClick={saveToLibrary}
+              className="mt-1 min-h-[28px] text-xs text-text-muted transition-colors hover:text-teal-300"
+            >
+              ＋ Save to My Library
+            </button>
+          )}
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -189,9 +211,15 @@ export default function AddToClaude({ skill, codeflow = null }) {
               {copied === 'code' ? <><CheckCircle2 className="w-3.5 h-3.5 mr-1" />Copied</> : <><Copy className="w-3.5 h-3.5 mr-1" />Copy</>}
             </Button>
           </div>
-          <div className="bg-slate-950/60 rounded-lg p-2.5 border border-slate-800 overflow-x-auto">
-            <code className="text-teal-300 font-mono text-xs whitespace-nowrap">{codeCmd}</code>
+          {/* Wrapped, never clipped: a careful developer reads the whole
+              command, including where curl downloads from, before pasting. */}
+          <div className="bg-slate-950/60 rounded-lg p-2.5 border border-slate-800">
+            <code className="block text-teal-300 font-mono text-xs whitespace-pre-wrap [overflow-wrap:anywhere]">{codeCmd}</code>
           </div>
+          <p className="text-xs text-text-muted mt-1.5">
+            Saves one file, SKILL.md, into your Claude Code skills folder. It is our compiled guide for this tool, downloaded from workflowstacks.com, not a copy of the repository.
+            {skill.github_url ? <> To install the project itself, follow <a href={skill.github_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-teal-300">its README on GitHub</a>.</> : null}
+          </p>
         </div>
 
         {/* 4 — Agentic editors: one click clones the repo / hands the agent the build prompt */}
@@ -207,8 +235,8 @@ export default function AddToClaude({ skill, codeflow = null }) {
               {copied === 'mcp' ? <><CheckCircle2 className="w-3.5 h-3.5 mr-1" />Copied</> : <><Copy className="w-3.5 h-3.5 mr-1" />Copy</>}
             </Button>
           </div>
-          <div className="bg-slate-950/60 rounded-lg p-2.5 border border-slate-800 overflow-x-auto">
-            <code className="text-teal-300 font-mono text-xs whitespace-nowrap">{mcpCmd}</code>
+          <div className="bg-slate-950/60 rounded-lg p-2.5 border border-slate-800">
+            <code className="block text-teal-300 font-mono text-xs whitespace-pre-wrap [overflow-wrap:anywhere]">{mcpCmd}</code>
           </div>
           <div className="flex items-center justify-between mt-1.5 gap-2">
             <p className="text-xs text-text-muted">Adds a WorkflowStacks connector to Claude Code: search and load any skill here by chatting.</p>

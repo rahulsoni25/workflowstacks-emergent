@@ -62,6 +62,16 @@ export default function BundleSalesClient({ bundle }) {
           </div>
         )}
 
+        {/* Say plainly what the money buys and what runs it, before the list
+            of features: a buyer who has never heard of n8n must not find out
+            after paying. */}
+        <div className="mb-8 rounded-lg border border-slate-700/50 bg-slate-900/40 p-4 text-sm leading-relaxed text-text-secondary">
+          <span className="font-semibold text-white">What you get: </span>
+          one workflow file (.json) that you import into{' '}
+          <a href="https://n8n.io" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">n8n</a>,
+          a free, open-source automation tool. It runs in your own n8n account, on your own keys. It is not a hosted app or a subscription.
+        </div>
+
         <Card className="bg-slate-900/60 border-slate-700/50 mb-8">
           <CardContent className="py-6">
             <h2 className="text-white font-bold mb-4">What's inside</h2>
@@ -122,6 +132,10 @@ export default function BundleSalesClient({ bundle }) {
           </Button>
         </div>
         {state === 'error' && <p className="text-sm text-amber-400 mt-3 text-center">{error}</p>}
+        <p className="mt-3 text-center text-xs text-text-muted">
+          Question before you buy, or a problem after?{' '}
+          <a href="mailto:support@workflowstacks.com" className="inline-block py-1 underline underline-offset-2 hover:text-white">support@workflowstacks.com</a>
+        </p>
 
         <Card className="bg-gradient-to-br from-teal-500/10 to-transparent border-teal-500/25 mt-6">
           <CardContent className="py-5 flex flex-wrap items-center justify-between gap-4">
@@ -130,10 +144,11 @@ export default function BundleSalesClient({ bundle }) {
               <div>
                 <h2 className="text-white font-semibold text-sm mb-1">Don’t want to touch the setup?</h2>
                 <p className="text-text-muted text-sm">Buy it, and we’ll set it up in your tools — keys, connections, tested — within 7 days.</p>
+                <p className="text-text-muted text-xs mt-1">Setup is a separate done-for-you service, quoted from $500. It is not included in the ${bundle.price_usd}.</p>
               </div>
             </div>
             <Link href={`/build-for-me?goal=${encodeURIComponent('Set up the ' + bundle.title + ' tool for me')}`}>
-              <Button className="bg-white/5 hover:bg-white/10 text-white border border-[#323A3C] whitespace-nowrap">Add done-for-you setup</Button>
+              <Button className="bg-white/5 hover:bg-white/10 text-white border border-[#323A3C] whitespace-nowrap">Get a setup quote (from $500)</Button>
             </Link>
           </CardContent>
         </Card>

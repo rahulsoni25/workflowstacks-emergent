@@ -111,7 +111,9 @@ export default function SubmitClient({ publishedCount = 0 }) {
     setCheck((c) => (c && c.repo.full_name.toLowerCase() !== normalizedRepo.toLowerCase() ? null : c))
   }, [normalizedRepo])
 
-  const payout = Math.round(Number(price || 0) * PAYOUT_PCT)
+  // Exact, not rounded up: $29 at 85% is $24.65, and a creator will check.
+  const payoutRaw = Number(price || 0) * PAYOUT_PCT
+  const payout = Number.isInteger(payoutRaw) ? String(payoutRaw) : payoutRaw.toFixed(2)
   const typeSlug = (TYPES.find((t) => t[0] === type) || TYPES[0])[1]
 
   const checks = [
@@ -241,6 +243,9 @@ export default function SubmitClient({ publishedCount = 0 }) {
                   </div>
                 )}
                 {checkError && <Mono className="text-xs text-[#E8B36A]">{checkError}</Mono>}
+                {repo.trim() && !normalizedRepo && (
+                  <span role="alert" className="t-mono text-xs text-[#E8B36A]">Use the form owner/repo, for example acme/seo-skill. A full github.com link also works.</span>
+                )}
                 {meta && (
                   <>
                     <div className="anim-rise grid grid-cols-2 gap-px overflow-hidden rounded-[10px] border border-[#262B2D] bg-[#262B2D] sm:grid-cols-4">

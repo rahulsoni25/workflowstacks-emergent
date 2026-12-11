@@ -18,7 +18,7 @@ import { trackInstall } from '@/lib/track-install'
 
 // trackId: skill id/slug for install telemetry; omitted on surfaces without a
 // single skill (builder blueprints).
-export default function LaunchInTools({ getPrompt, repoUrl = '', label = 'Open in another AI app', className = '', gridClass = 'grid-cols-2', trackId = '' }) {
+export default function LaunchInTools({ getPrompt, repoUrl = '', label = 'Open in an AI app', className = '', gridClass = 'grid-cols-2', trackId = '' }) {
   const [hint, setHint] = useState('')
 
   const tools = [

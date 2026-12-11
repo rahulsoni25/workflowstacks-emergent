@@ -275,7 +275,7 @@ export default function CodeflowCard({ codeflow: cf, name }) {
                 </div>
               )}
               {cf.truncated && <p className="text-xs text-amber-300/80">Very large repository — GitHub returned a partial file list, so counts are lower bounds.</p>}
-              <p className="text-xs text-text-muted">Line counts are estimates from file sizes ({cf.size.loc_human} lines of code). Computed {cf.computed_at ? new Date(cf.computed_at).toLocaleDateString('en-US') : 'recently'} from the default branch.</p>
+              <p className="text-xs text-text-muted">Line counts are estimates from file sizes ({cf.size.loc_human} lines of code). Computed {cf.computed_at ? new Date(cf.computed_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : 'recently'} from the default branch.</p>
             </div>
           )}
         </div>

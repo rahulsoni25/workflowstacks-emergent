@@ -37,6 +37,17 @@ function lightStem(t) {
     .replace(/(ies)$/i, 'y')
     .replace(/(ing|ed|es|s)$/i, '')
 }
+// Words nearly every listing contains. They cannot tell two listings apart, so
+// they never decide which rows are fetched — "seo audit skill for claude code"
+// must be answered by "seo" and "audit", not by the 2,000 rows that say "claude".
+const GENERIC = new Set([
+  'skill', 'agent', 'claude', 'code', 'tool', 'mcp', 'server', 'app', 'bot',
+  'workflow', 'automat', 'automate', 'plugin', 'model', 'llm', 'gpt', 'chatgpt', 'gemini',
+])
+// A token matches at the START of a word only: "seo" hits "seo" and
+// "seo-audit" but not "paseo". Tokens are [a-z0-9] after tokenize(), so they
+// are safe inside a pattern.
+const wordStart = (tok) => `(^|[^a-z0-9])${tok}`
 function tokenize(q) {
   return Array.from(new Set(
     String(q || '')
@@ -96,7 +107,9 @@ export async function POST(request) {
 
   // Build an OR of regex matches (case-insensitive) against the candidate fields.
   // For 700-ish docs this is plenty fast and avoids text-index conflicts entirely.
-  const fieldRegexes = (field) => tokens.map(t => ({ [field]: { $regex: t, $options: 'i' } }))
+  const core = tokens.filter(t => !GENERIC.has(t))
+  const fetchTokens = core.length ? core : tokens
+  const fieldRegexes = (field) => fetchTokens.map(t => ({ [field]: { $regex: wordStart(t), $options: 'i' } }))
   const ors = [
     ...fieldRegexes('explainer.use_case_example'),
     ...fieldRegexes('explainer.what_you_can_make'),
@@ -121,7 +134,8 @@ export async function POST(request) {
   try {
     candidates = await database.collection('skills')
       .find({ $or: ors, hidden: { $ne: true }, published: { $ne: false }, ...TOOLS_ONLY }, { projection })
-      .limit(150) // pull a wider set, then rank in JS
+      .sort({ github_stars: -1 }) // when the cap bites, drop the obscure rows, not arbitrary ones
+      .limit(400) // pull a wider set, then rank in JS
       .toArray()
   } catch (e) {
     return Response.json({ query, results: [], error: e.message }, { status: 500 })
@@ -148,17 +162,27 @@ export async function POST(request) {
     if (Array.isArray(v)) return v.join(' ')
     return typeof v === 'string' ? v : ''
   }
+  const tokenRes = tokens.map(tok => ({ tok, re: new RegExp(wordStart(tok), 'i'), generic: core.length > 0 && GENERIC.has(tok) }))
   function scoreOne(s) {
     let score = 0
+    const hit = new Set()
     for (const [path, w] of Object.entries(WEIGHTS)) {
-      const t = fieldText(s, path).toLowerCase()
+      const t = fieldText(s, path)
       if (!t) continue
-      for (const tok of tokens) {
-        if (t.includes(tok)) score += w
+      for (const { tok, re, generic } of tokenRes) {
+        if (!re.test(t)) continue
+        // Generic words only nudge the order; they never carry a result.
+        score += generic ? w * 0.15 : w
+        if (!generic) hit.add(tok)
       }
     }
-    // Tiny tiebreaker: popular skills win when scores are close
-    score += Math.log10(Math.max(1, s.github_stars || 0)) * 0.5
+    if (hit.size === 0) return 0
+    // A listing that covers every distinctive word beats one that repeats a
+    // single word in many fields.
+    const wanted = tokenRes.filter(t => !t.generic).length
+    score *= 0.4 + 0.6 * (hit.size / wanted)
+    // Popular skills win when scores are close
+    score += Math.log10(Math.max(1, s.github_stars || 0)) * 5
     return score
   }
   const ranked = candidates
