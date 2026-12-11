@@ -1,48 +1,78 @@
-# Storylines — Prism landing page hero
+# Storylines: Prism landing film, 30 s
 
-Brief: "prism landing page". No product material exists in this repo, so the prism itself is the
-subject and all copy is placeholder (variables: headline, tagline, cta). Silent, 1920×1080, 9 s:
-a hero video autoplays muted at the top of a landing page and holds its last frame.
+Three different films for the same brief: a 30 s landing-page video with a story, playing muted
+on the page. Nothing in the repository names a Prism product, so every line of copy is a
+placeholder variable and the story is carried by the one thing everyone already knows about a
+prism. The 9 s hero that preceded this is in git history (commit 2c8a7d3).
 
-## A. Studio prism — RECOMMENDED (built)
+The one thing: white light looks like one thing; a prism shows what is inside it.
+What the viewer should remember: "it was all there, I just couldn't see it apart."
 
-One stranger-proof image: white light enters a glass prism and leaves as a spectrum. Device: the
-object is the explanation. Form: one continuous take. The viewer sees a real-looking studio set
-(floor, horizon, shadow, reflection) with one big object, one event, then the page builds beside it.
+## A. White light (recommended, built)
 
-- First two seconds: tight on the prism on a graphite sweep; a white beam shoots in from the left,
-  hits the glass, light fills it, and seven bands fan out of the right face, violet to red.
-- Beats: hook (beam) → payoff (spectrum) → camera pulls back → headline letters land → tagline inks
-  in → button wipes in → hold (the page).
-- Look: photographic seamless sweep in graphite, Inter 900 headline, glass and light are the only
-  materials; the spectrum is the only colour.
-- Sound: none (muted hero). If sound is wanted later: one low whoosh on the beam, a soft chord on
-  the spectrum, nothing else.
+**Device:** life before and after, with the object as the explanation. **Form:** one continuous
+take on one studio stage. The viewer watches a beam of light run across a set and die in a
+white smear, then a glass prism drops into the beam and the light splits into seven colours
+that line up, get names, and flood the frame. It feels like the school experiment done with
+a film crew's light.
 
-## B. Paper spectrum — the bold one
+**First two seconds:** a 4 px white beam already crosses a graphite studio at three quarters
+height and runs off the right edge into a soft white smear. The camera eases 8% toward the
+smear. At 0.3 s "White light looks like one thing" lands word by word, each word blurring in,
+top left in 96 px Inter.
 
-Flat poster world. Device: type carries the argument. Form: object-to-object chain. On pure white
-the prism is a black outline triangle; seven cut-paper strips slide out of it, each carrying one
-word of the tagline, and they stack into the sections of a landing page; the last strip folds into
-the button.
+**Beats:** hook (the beam, the smear, the line) → tension (the smear spreads, "Nothing
+separates") → reveal (the prism drops in, the beam splits, "Prism") → proof: Separate (the fan
+opens), Sort (the rays become stripes), Name (labels land) → payoff (the stripes grow until
+they are the whole frame) → carry (the colours compress into a bar; the prism shrinks into the
+mark) → claim ("See the whole spectrum") → end card (wordmark wipes in, button).
 
-- First two seconds: a black triangle alone on white; a hairline enters from the left; the first
-  strip (red) slides out of the right face carrying the first word.
-- Beats: hairline → strips out one by one → strips stack into a page → last strip folds into the
-  button → hold.
-- Look: #FFFFFF paper, pure black ink, 7 flat spectrum colours, Archivo Black for the words, no
-  serif, no cream.
-- Sound: paper slides and one soft thud per strip.
+**Look:** graphite seamless sweep with a key light and a floor; Inter 900; the only saturated
+colour is the spectrum; glass is a 12% white fill with a lit edge.
 
-## C. Through the glass — endless zoom
+**Sound:** silent by design; the page autoplays muted. A music bed would enter on the prism
+landing and hold its loudest bar for the flood.
 
-Device: the feature as the hook. Form: an endless zoom. The camera dives into the prism's face;
-inside, the white beam splits into colour rooms, each colour a world where one word lands; the last
-dive exits the far face onto the finished hero page.
+Picked because a stranger follows it with no words at all, the before and after is the whole
+argument, and it extends the hero already built instead of replacing it.
 
-- First two seconds: the camera already moving toward the glass face, the white beam ahead of it.
-- Beats: dive in → red room (word) → green room (word) → violet room (word) → out the far face onto
-  the page → hold.
-- Look: WebGL glass with real refraction; each room one saturated colour with white type.
-- Sound: a rising tone through the rooms, resolving on the page.
-- Cost: needs Three.js and a custom dispersion shader; heavier to render on software GL.
+## B. Seven triangles (the bold one)
+
+**Device:** match cuts. **Form:** cut on the beat. One white triangle holds dead centre while
+the world around it changes every 0.8 s: a road sign, a play button, a mountain, a sail, a
+tent, a slice of cake, a roof. On the eighth cut the triangle is glass, a beam hits it, and the
+seven colours that pour out are the seven worlds' colours. Feels like a poster that keeps
+re-printing itself.
+
+**First two seconds:** a white triangle on a flat #E8E8E6 ground; a hard cut at 0.8 s puts a
+red road-sign border on it ("Everyone sees a triangle"); at 1.6 s it is a black play button on
+a white screen.
+
+**Beats:** seven worlds (hook and tension, 0 to 6.4 s) → the eighth is glass (reveal, "Prism")
+→ the colours leave the prism one per world they came from (proof) → every world returns at
+once as seven colour fields (payoff) → "See the whole spectrum" → end card.
+
+**Look:** flat poster, no gradients: one ground colour per world, black ink, Archivo Black
+caps, hard cuts, no camera moves.
+
+**Sound:** needs music; the cuts are on the beat (about 150 BPM, a cut every two beats).
+Silent, it loses half its idea, which is why it is not first.
+
+## C. Through the glass
+
+**Device:** the result first. **Form:** an endless zoom. The film opens inside the spectrum:
+seven colour bands fill the frame and the camera pulls back until they are a fan leaving a
+prism; then it dives into the glass, and inside the glass is the beam, and inside the beam is
+the next prism. Feels like falling through the idea.
+
+**First two seconds:** seven full-frame colour bands, slightly out of focus, sharpening as the
+camera begins to pull back; a white hairline (the beam) appears at the left edge at 1.5 s.
+
+**Beats:** inside the colours → pull back to the prism (reveal) → "Prism" → dive through the
+glass to the beam (proof, three dives: Separate, Sort, Name) → the final pull-back shows the
+whole stage (payoff) → claim → end card.
+
+**Look:** WebGL refraction, real dispersion, dark glass; Inter 900. **Sound:** a low
+continuous tone that rises on each dive; silent, it still works because the zoom carries it.
+Not first because the endless zoom needs WebGL and a day of tuning before it looks like glass
+rather than a screensaver.

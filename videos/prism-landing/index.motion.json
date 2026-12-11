@@ -1,9 +1,10 @@
 {
-  "duration": 9,
+  "duration": 30,
   "assertions": [
-    { "kind": "appearsBy", "selector": "#headline-text", "bySec": 3.7 },
-    { "kind": "before", "a": "#headline-text", "b": "#tagline-text" },
-    { "kind": "before", "a": "#tagline-text", "b": "#cta-button" },
+    { "kind": "appearsBy", "selector": "#hook-text", "bySec": 0.6 },
+    { "kind": "before", "a": "#hook-text", "b": "#title-text" },
+    { "kind": "before", "a": "#title-text", "b": "#verb1-text" },
+    { "kind": "before", "a": "#verb3-text", "b": "#claim-text" },
     { "kind": "staysInFrame", "selector": "#cta-button" },
     { "kind": "keepsMoving" }
   ]
