@@ -1,13 +1,22 @@
-// Use-case search — "find me a skill for [job to be done]".
-// Powered by the explainer fields we generated (use_case_example,
-// what_you_can_make, how_it_helps) joined with native skill fields.
+// Use-case search — "find me a skill for [job to be done]". Serves the homepage
+// match card (app/HomeClient.js) and the builder's use-case box
+// (app/builder/page.js).
 //
-// Uses MongoDB $text search with English stemming so "transcribe", "transcribed",
-// "transcription" all hit. Score-ranked. Returns matched-snippet so the UI can
-// show WHY each result is relevant.
+// Ranked by lib/catalog-search.js, the engine behind /api/skills?search= (the
+// /skills box and the MCP search_skills tool): words are stemmed and matched
+// at a word start ("art" no longer hits "start"), weighted by how rare they
+// are, and every match is scored rather than an arbitrary first 150.
+// Descriptions count only in their first 400 characters, so the few listings
+// whose description is a page dump can't match every query.
+//
+// This route also scores the generated explainer fields (use_case_example,
+// what_you_can_make, how_it_helps, what_it_is), which describe the job a
+// listing does in plain words, and returns a snippet from them showing WHY
+// each result matched.
 
 import { MongoClient } from 'mongodb'
 import { TOOLS_ONLY } from '../../../lib/catalog-gates'
+import { CATALOG_FIELDS, EXPLAINER_FIELDS, candidatePipeline, parseQuery, searchCatalog } from '../../../lib/catalog-search'
 
 const client = new MongoClient(process.env.MONGO_URL)
 let db
@@ -20,159 +29,102 @@ async function connectDB() {
   return db
 }
 
-// Tokenize + stem the query for fuzzier matching. Drops noise words and short
-// tokens, lowercases everything, and reduces "transcribed/transcribing/transcription"
-// to their shared root so all three forms hit the same skill.
-const NOISE = new Set([
-  'the','a','an','my','your','our','for','of','to','from','with','in','on','at',
-  'is','are','be','can','do','i','we','you','it','that','this','and','or','but',
-  'how','what','when','where','want','need','please','help','make','build','create',
-  'use','using','about','some','any','find','show','give','let','tell','best','top','good',
-])
-function lightStem(t) {
-  // Cheap suffix stripping — good enough for our domain
-  return t
-    .replace(/(ization|isation|ations|ation)$/i, 'ate')
-    .replace(/(ribed|ribing|ription)$/i, 'ribe')
-    .replace(/(ies)$/i, 'y')
-    .replace(/(ing|ed|es|s)$/i, '')
-}
-function tokenize(q) {
-  return Array.from(new Set(
-    String(q || '')
-      .toLowerCase()
-      .replace(/[^a-z0-9\s]/g, ' ')
-      .split(/\s+/)
-      .filter(t => t.length >= 3 && !NOISE.has(t))
-      .map(lightStem)
-      .filter(t => t.length >= 3)
-  ))
+// The explainer fields count like the raw description; see EXPLAINER_FIELDS
+// in lib/catalog-search.js for why they aren't weighted higher.
+const SEARCH_FIELDS = [...CATALOG_FIELDS, ...EXPLAINER_FIELDS]
+
+// Candidates in /api/skills' default (trending) order, so the candidate cap
+// in candidatePipeline keeps the most popular matches.
+const ORDER_STAGES = [{ $sort: { popularity_score: -1, github_stars: -1 } }]
+
+const PROJECTION = {
+  id: 1, slug: 1, name: 1, title_human: 1, description: 1, description_human: 1,
+  category: 1, creator: 1, owner: 1, language: 1, github_stars: 1, github_forks: 1, github_url: 1,
+  github_topics: 1, explainer: 1, hidden: 1,
+  // Shown on the homepage match card: health score, real install clicks, price.
+  rewrite_score: 1, installs: 1, is_premium: 1, price: 1,
 }
 
-// Pick the best matched snippet to show the user WHY this hit. We look for the
-// query terms inside the explainer fields and return a short excerpt around them.
-function buildSnippet(skill, query) {
-  const q = (query || '').toLowerCase().trim()
-  if (!q || !skill.explainer) return null
-  const candidates = [
-    { field: 'use_case_example', text: skill.explainer.use_case_example },
-    { field: 'what_you_can_make', text: skill.explainer.what_you_can_make },
-    { field: 'how_it_helps', text: skill.explainer.how_it_helps },
-    { field: 'what_it_is', text: skill.explainer.what_it_is },
-  ]
-  const tokens = q.split(/\s+/).filter(t => t.length >= 3)
-  for (const c of candidates) {
-    if (!c.text) continue
-    const lower = c.text.toLowerCase()
+const SNIPPET_FIELDS = ['use_case_example', 'what_you_can_make', 'how_it_helps', 'what_it_is']
+
+// Pick the best matched snippet to show the user WHY this hit: the first
+// explainer field (in SNIPPET_FIELDS order) where a query word starts a word,
+// matched with the same stemmed patterns the ranking used, with a short
+// excerpt around it.
+function buildSnippet(skill, tokens) {
+  const ex = skill.explainer
+  if (!ex) return null
+  for (const field of SNIPPET_FIELDS) {
+    const text = ex[field]
+    if (typeof text !== 'string' || !text) continue
     for (const t of tokens) {
-      const i = lower.indexOf(t)
-      if (i >= 0) {
-        const start = Math.max(0, i - 60)
-        const end = Math.min(c.text.length, i + 140)
-        return { field: c.field, snippet: (start > 0 ? '…' : '') + c.text.slice(start, end) + (end < c.text.length ? '…' : '') }
+      const m = t.wordRe.exec(text)
+      if (m) {
+        const start = Math.max(0, m.index - 60)
+        const end = Math.min(text.length, m.index + 140)
+        return { field, snippet: (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '') }
       }
     }
   }
   // Fallback: first 160 chars of use_case_example or what_you_can_make
-  const fallback = skill.explainer.use_case_example || skill.explainer.what_you_can_make
-  return fallback ? { field: 'use_case_example', snippet: fallback.slice(0, 160) + (fallback.length > 160 ? '…' : '') } : null
+  const field = typeof ex.use_case_example === 'string' && ex.use_case_example ? 'use_case_example' : 'what_you_can_make'
+  const fallback = ex[field]
+  return typeof fallback === 'string' && fallback
+    ? { field, snippet: fallback.slice(0, 160) + (fallback.length > 160 ? '…' : '') }
+    : null
 }
 
 export async function POST(request) {
   let body = {}
   try { body = await request.json() } catch {}
   const query = (body.query || '').toString().trim()
-  const limit = Math.min(Math.max(parseInt(body.limit || 12, 10), 1), 30)
+  const requested = parseInt(body.limit, 10)
+  const limit = Number.isFinite(requested) ? Math.min(Math.max(requested, 1), 30) : 12
 
   if (!query) {
     return Response.json({ query: '', results: [], total: 0, message: 'Empty query' })
   }
-
-  const database = await connectDB()
-  const tokens = tokenize(query)
-  if (tokens.length === 0) {
+  const probe = parseQuery(query)
+  if (!probe.tokens.length && !probe.repo) {
     return Response.json({ query, results: [], total: 0, message: 'Query too generic — add more specific words' })
   }
 
-  // Build an OR of regex matches (case-insensitive) against the candidate fields.
-  // For 700-ish docs this is plenty fast and avoids text-index conflicts entirely.
-  const fieldRegexes = (field) => tokens.map(t => ({ [field]: { $regex: t, $options: 'i' } }))
-  const ors = [
-    ...fieldRegexes('explainer.use_case_example'),
-    ...fieldRegexes('explainer.what_you_can_make'),
-    ...fieldRegexes('explainer.how_it_helps'),
-    ...fieldRegexes('explainer.what_it_is'),
-    ...fieldRegexes('title_human'),
-    ...fieldRegexes('name'),
-    ...fieldRegexes('description_human'),
-    ...fieldRegexes('description'),
-    ...fieldRegexes('category'),
-    ...fieldRegexes('github_topics'),
-  ]
-  const projection = {
-    id: 1, slug: 1, name: 1, title_human: 1, description: 1, description_human: 1,
-    category: 1, creator: 1, owner: 1, language: 1, github_stars: 1, github_forks: 1, github_url: 1,
-    github_topics: 1, explainer: 1, hidden: 1,
-    // Shown on the homepage match card: health score, real install clicks, price.
-    rewrite_score: 1, installs: 1, is_premium: 1, price: 1,
-  }
-
-  let candidates = []
+  const baseQuery = { hidden: { $ne: true }, published: { $ne: false }, ...TOOLS_ONLY }
+  let found
+  let pageDocs
   try {
-    candidates = await database.collection('skills')
-      .find({ $or: ors, hidden: { $ne: true }, published: { $ne: false }, ...TOOLS_ONLY }, { projection })
-      .limit(150) // pull a wider set, then rank in JS
-      .toArray()
+    const col = (await connectDB()).collection('skills')
+    found = await searchCatalog(
+      query,
+      (parsed) => col.aggregate(candidatePipeline(baseQuery, parsed, ORDER_STAGES)).toArray(),
+      { fields: SEARCH_FIELDS, catalogSize: col.countDocuments(baseQuery).catch(() => 0) }
+    )
+    const ids = found.results.slice(0, limit).map((d) => d._id)
+    pageDocs = ids.length ? await col.find({ _id: { $in: ids } }, { projection: PROJECTION }).toArray() : []
   } catch (e) {
     return Response.json({ query, results: [], error: e.message }, { status: 500 })
   }
 
-  // Weighted relevance score: more matches in higher-value fields = higher rank.
-  // The same weights as the original text-index plan, applied per-token.
-  const WEIGHTS = {
-    'explainer.use_case_example': 20,
-    'explainer.what_you_can_make': 16,
-    'explainer.how_it_helps': 10,
-    'explainer.what_it_is': 8,
-    title_human: 14,
-    name: 12,
-    description_human: 6,
-    description: 4,
-    category: 6,
-    github_topics: 5,
-  }
-  function fieldText(s, path) {
-    const parts = path.split('.')
-    let v = s
-    for (const p of parts) v = v ? v[p] : null
-    if (Array.isArray(v)) return v.join(' ')
-    return typeof v === 'string' ? v : ''
-  }
-  function scoreOne(s) {
-    let score = 0
-    for (const [path, w] of Object.entries(WEIGHTS)) {
-      const t = fieldText(s, path).toLowerCase()
-      if (!t) continue
-      for (const tok of tokens) {
-        if (t.includes(tok)) score += w
-      }
-    }
-    // Tiny tiebreaker: popular skills win when scores are close
-    score += Math.log10(Math.max(1, s.github_stars || 0)) * 0.5
-    return score
-  }
-  const ranked = candidates
-    .map(s => ({ ...s, score: scoreOne(s) }))
-    .filter(s => s.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
+  const byId = new Map(pageDocs.map((d) => [String(d._id), d]))
+  const tokens = found.parsed.tokens
+  const results = []
+  found.results.slice(0, limit).forEach((d, i) => {
+    const doc = byId.get(String(d._id))
+    if (!doc) return
+    results.push({ ...doc, score: Number(found.scores[i].toFixed(3)), matched: buildSnippet(doc, tokens) })
+  })
 
-  // Attach matched snippet for UI display
-  for (const r of ranked) {
-    r.matched = buildSnippet(r, query)
-  }
-
-  return Response.json({ query, tokens, total: ranked.length, results: ranked })
+  return Response.json({
+    query,
+    // The query words as typed, minus any nothing in the catalog matched (the
+    // homepage shows them as 'matched "…"').
+    tokens: tokens.filter((t) => !found.unmatched.includes(t.text)).map((t) => t.text),
+    total: results.length,
+    results,
+    // Same flags as /api/skills: partial = no listing contains every word;
+    // fuzzy = a misspelled word was matched with one-edit tolerance.
+    match: { partial: found.partial, fuzzy: found.fuzzy, unmatched: found.unmatched },
+  })
 }
 
 // GET: tiny health check + sample queries the UI can prefill
