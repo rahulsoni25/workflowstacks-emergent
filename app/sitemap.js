@@ -64,7 +64,7 @@ const STATIC_ROUTES = [
   ...INSTALL_TARGET_SLUGS.map((slug) => `/for/${slug}`),
   '/learn', '/learn/how-it-works', '/learn/agents', '/learn/skills',
   '/learn/mcp', '/learn/creators', '/learn/security', '/learn/resources',
-  '/about', '/docs', '/help', '/enterprise', '/founder-launch', '/pricing', '/grade',
+  '/about', '/docs', '/help', '/enterprise', '/founder-launch', '/pricing', '/grade', '/cx-scan',
   '/privacy', '/terms',
   '/submit',
   // Standalone landing pages served from public/sites/ (see LANDING_PAGES in
