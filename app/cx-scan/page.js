@@ -1,26 +1,24 @@
 import Link from 'next/link'
 import { Check, X, Search, ShoppingCart, FileText, ShieldCheck } from 'lucide-react'
-import NewsletterSignup from '@/components/NewsletterSignup'
+import CxScanClient from './CxScanClient'
 
-// Landing page for the Customer Experience Scan. The scan is not live yet:
-// there is no scan form or checkout behind this page, only a notify-me form.
-// When the scan worker is live, replace the form with the scan box and remove
-// the "opening soon" wording.
+// Customer Experience Scan. The free scan is live on this page: one per person
+// (keyed by email), read over plain HTTP by lib/cx-scan, showing the score, the
+// eight area scores and the top three fixes. It uses no AI and no browser, so
+// it costs nothing to run beyond function time.
 //
-// The offer: every user gets one free scan with limited results (score, the
-// eight area scores and the top three fixes). The full scan is paid per scan.
-// The free scan uses measurements only, so it costs nothing to run; the AI
-// mystery shopper runs only in the paid scan. Change prices and limits here.
+// The full scan (every fix plus the AI mystery shopper in a real browser) is
+// not on sale yet: there is no checkout. The page says so wherever it is named.
 const PRICE = '$9.99'
 
 export const metadata = {
   title: 'Customer Experience Scan: An AI Mystery Shopper for Your Website | WorkflowStacks',
-  description: `Your first scan is free: a customer-experience score for your website and the top three fixes. The full scan adds an AI mystery shopper that tries to buy and shows where customers get stuck, ${PRICE} per scan.`,
+  description: `Free scan: a customer-experience score for your website, eight area scores and the top three fixes, in under a minute. The full scan adds an AI mystery shopper that tries to buy and shows where customers get stuck, ${PRICE} per scan.`,
   alternates: { canonical: '/cx-scan' },
 }
 
 const STEPS = [
-  [Search, 'We scan the whole site', 'Every page type is opened in a real browser and measured: speed, broken links, phone layout, contrast, tap targets, dead ends.'],
+  [Search, 'We read your site', 'The free scan reads your home page and up to seven more, checks the links between them and tries a wrong address. Over 30 checks in eight areas, in under a minute.'],
   [ShoppingCart, 'An AI shopper tries to buy', 'Full scan only. It arrives as a first-time visitor on a phone, finds your main product, checks the price, and goes as far as a customer can without an account.'],
   [FileText, 'You get the scorecard', 'A score out of 100 and what to fix first. In the full scan, every question is answered yes or no with the words it saw on screen and a screenshot.'],
 ]
@@ -29,19 +27,19 @@ const PLANS = [
   {
     name: 'First scan',
     price: 'Free',
-    note: 'One per user · no card',
-    cta: 'Tell me when it opens',
+    note: 'One per person · no card',
+    cta: 'Run my free scan',
     primary: false,
-    has: ['Customer-experience score out of 100', 'Score for each of the eight areas', 'Your top three fixes, with the evidence', 'Count of everything else found'],
-    hasNot: ['The rest of the fix list', 'AI mystery shopper and its 17 answers', 'Screenshots of each problem'],
+    has: ['Customer-experience score out of 100', 'Score for each of the eight areas', 'Your top three fixes, with what was found', 'Count of everything else found'],
+    hasNot: ['The rest of the fix list', 'Real-browser checks: load time, layout shift, contrast, tap size', 'AI mystery shopper and its 17 answers', 'Screenshots of each problem'],
   },
   {
     name: 'Full scan',
     price: PRICE,
-    note: 'Per scan · one payment · no subscription',
-    cta: 'Tell me when it opens',
+    note: 'Per scan · no subscription · opening soon',
+    cta: 'Start with the free scan',
     primary: true,
-    has: ['Everything in the free scan', 'Every fix, ordered by what to do first', 'AI mystery shopper: 17 questions answered with on-screen proof', 'A screenshot for every problem', 'Step-by-step replay of the shopper\'s visit'],
+    has: ['Everything in the free scan', 'Every fix, ordered by what to do first', 'Measured in a real browser on a phone', 'AI mystery shopper: 17 questions answered with on-screen proof', 'A screenshot for every problem', 'Step-by-step replay of the shopper\'s visit'],
     hasNot: [],
   },
 ]
@@ -69,13 +67,15 @@ const SAMPLE = {
 }
 
 const FAQ = [
-  ['What is in the free scan?', 'A whole-site scan scored out of 100 and on eight areas (first impression, findability, effort, speed, accessibility and phone use, content, trust, help), plus your top three fixes with the evidence. You see how many more issues were found, but not what they are. One free scan per user.'],
+  ['What is in the free scan?', 'A score out of 100 and a score for each of eight areas (first impression, finding things, effort, speed, accessibility and phone use, content, trust, help), plus your top three fixes with what was found. You see how many more issues there are, but not what they are. One free scan per person.'],
+  ['How does the free scan work?', 'It reads the source of your home page and up to seven more pages, checks the links between them, and tries an address that does not exist. It does not use a browser, so it cannot measure load time on screen, layout shift, contrast or tap sizes, and it cannot read pages that are built entirely by script. Those need the full scan.'],
   ['What does the full scan add?', 'Every fix in order, and the AI mystery shopper: 17 questions a first-time buyer needs answered, each with the words it saw on screen and a screenshot, plus a replay of its visit.'],
-  ['What does it cost after the free scan?', `${PRICE} for each full scan, paid one at a time. Scanning the same site again after you fix things is a new scan.`],
+  ['What does it cost after the free scan?', `${PRICE} for each full scan, paid one at a time. Scanning the same site again after you fix things is a new scan. Full scans are not open yet; if you ran a free scan we will email you once when they are.`],
+  ['What do you do with my email?', 'We use it to keep the free scan to one per person and to tell you once when full scans open. It is not added to the newsletter.'],
   ['Does the shopper buy anything or create an account?', 'No. It never signs in, never creates an account, never types personal or payment details and never places an order. It stops at the sign-in or payment step and reports what a customer sees there.'],
   ['Is this a real person?', 'No. It is an AI agent driving a real browser. It shows what can go wrong for a first-time visitor on one visit. It does not tell you how often real customers hit the same problem, so use it next to your analytics, not instead of them.'],
-  ['Which sites can it scan?', 'Sites you own or have permission to test. Sites behind strong bot protection can block the shopper; we check that before the scan starts.'],
-  ['How long does it take?', 'The scan and the shop run in a real browser, so the report is not instant. Expect a link by email, not a result on this page.'],
+  ['Which sites can it scan?', 'Sites you own or have permission to test. A site that blocks automated requests cannot be scanned; the scan tells you so and your free scan is not used up.'],
+  ['How long does it take?', 'The free scan takes up to 40 seconds and shows on this page. The full scan runs in a real browser and will arrive as a link by email.'],
   ['Is it a subscription?', 'No. You pay per full scan.'],
 ]
 
@@ -88,7 +88,7 @@ export default function CxScanPage() {
       <div className="container mx-auto px-4 py-14 max-w-5xl">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 items-center">
           <div>
-            <p className="text-xs tracking-widest uppercase text-[#C6F24E] font-semibold mb-3">Customer experience scan · opening soon</p>
+            <p className="text-xs tracking-widest uppercase text-[#C6F24E] font-semibold mb-3">Customer experience scan · free</p>
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">Find out where customers get stuck on your website.</h1>
             <p className="text-lg text-text-secondary mb-6 max-w-2xl">
               An AI mystery shopper visits your site as a first-time customer on a phone, tries to buy, and reports every point where a buyer would hesitate or leave, with a screenshot for each.
@@ -97,10 +97,10 @@ export default function CxScanPage() {
               <span className="text-3xl md:text-4xl font-bold text-white">First scan free</span>
               <span className="text-text-secondary">then {PRICE} per full scan · no subscription</span>
             </div>
-            <a href="#notify" className={`inline-flex items-center justify-center min-h-[48px] px-7 rounded-lg bg-[#C6F24E] text-[#0B1220] font-semibold hover:opacity-90 ${BTN}`}>
-              Tell me when it opens
+            <a href="#scan" className={`inline-flex items-center justify-center min-h-[48px] px-7 rounded-lg bg-[#C6F24E] text-[#0B1220] font-semibold hover:opacity-90 ${BTN}`}>
+              Run my free scan
             </a>
-            <p className="text-sm text-text-muted mt-3">Not open yet. Nothing is charged from this page.</p>
+            <p className="text-sm text-text-muted mt-3">No card. Nothing is charged from this page.</p>
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-2xl shadow-black/40" role="img" aria-label={`Sample scorecard from our test shop: ${SAMPLE.score} percent, ${SAMPLE.band}. ${SAMPLE.sections.map(([n, v]) => `${n} ${v} percent`).join(', ')}.`}>
@@ -128,6 +128,9 @@ export default function CxScanPage() {
           </div>
         </div>
 
+        <h2 className="text-2xl font-bold text-white mt-14 mb-4">Scan your website</h2>
+        <CxScanClient price={PRICE} />
+
         <h2 className="text-2xl font-bold text-white mt-16 mb-2">Start free, pay when you want the detail</h2>
         <p className="text-text-secondary mb-6">See your score and top three fixes first. Upgrade only if you want the rest.</p>
         <div className="grid md:grid-cols-2 gap-4">
@@ -153,7 +156,7 @@ export default function CxScanPage() {
                   </li>
                 ))}
               </ul>
-              <a href="#notify" className={`mt-auto inline-flex items-center justify-center min-h-[44px] px-6 rounded-lg font-semibold hover:opacity-90 ${BTN} ${p.primary ? 'bg-[#C6F24E] text-[#0B1220]' : 'border border-white/20 text-white'}`}>
+              <a href="#scan" className={`mt-auto inline-flex items-center justify-center min-h-[44px] px-6 rounded-lg font-semibold hover:opacity-90 ${BTN} ${p.primary ? 'bg-[#C6F24E] text-[#0B1220]' : 'border border-white/20 text-white'}`}>
                 {p.cta}
               </a>
             </div>
@@ -243,14 +246,6 @@ export default function CxScanPage() {
           </p>
         </div>
 
-        <h2 id="notify" className="text-2xl font-bold text-white mt-16 mb-4 scroll-mt-24">Get told when it opens</h2>
-        <NewsletterSignup
-          source="cx-scan-waitlist"
-          headline="First scan free when it opens"
-          sub="Leave your email and we will write once when the scan opens. You also get our Monday digest of the fastest-growing AI skills. Unsubscribe anytime."
-          cta="Tell me when it opens"
-        />
-
         <h2 className="text-2xl font-bold text-white mt-16 mb-6">Questions</h2>
         <div className="space-y-6">
           {FAQ.map(([q, a]) => (
@@ -263,9 +258,9 @@ export default function CxScanPage() {
 
         <div className="mt-16 rounded-2xl border border-[#C6F24E]/40 bg-[#C6F24E]/[0.05] p-8 text-center">
           <h2 className="text-2xl font-bold text-white mb-2">See your score before you spend anything</h2>
-          <p className="text-text-secondary mb-5">First scan free. Full scan {PRICE} when you want every fix and the mystery shopper.</p>
-          <a href="#notify" className={`inline-flex items-center justify-center min-h-[48px] px-7 rounded-lg bg-[#C6F24E] text-[#0B1220] font-semibold hover:opacity-90 ${BTN}`}>
-            Tell me when it opens
+          <p className="text-text-secondary mb-5">First scan free. Full scan {PRICE}, opening soon, when you want every fix and the mystery shopper.</p>
+          <a href="#scan" className={`inline-flex items-center justify-center min-h-[48px] px-7 rounded-lg bg-[#C6F24E] text-[#0B1220] font-semibold hover:opacity-90 ${BTN}`}>
+            Run my free scan
           </a>
         </div>
 
