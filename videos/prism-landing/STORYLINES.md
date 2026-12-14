@@ -8,13 +8,13 @@ the same with research." (app/story/page.js, Chapter 3). Earlier versions of thi
 placeholder copy because the product had not been identified; the current build swaps in the
 product's own lines, its four lenses (Content, Commerce, Communication, Culture), its type
 (Calistoga, Inter, JetBrains Mono) and its lens colours. SCRIPT.md maps every line to its
-source. The 9 s hero is in git history (2c8a7d3); the placeholder 30 s cut at a9fb1b7.
+source. The 9 s hero is in git history (2c8a7d3), the placeholder 30 s cut at a9fb1b7, and the first grounded cut, which told the prism story without any product screens, at 4fccc7a.
 
 The one thing: the insight is already in your data; PRISM separates it into four lenses and
 traces every number to its source.
 What the viewer should remember: "it was all there, sorted, with the row it came from."
 
-## A. White light (recommended, built; now on the product's own copy)
+## A. White light (recommended, built; now with the product's own screens)
 
 **Device:** life before and after, with the object as the explanation. **Form:** one continuous
 take on one studio stage. The viewer watches a beam of light run across a set and die in a
@@ -42,7 +42,7 @@ landing and hold its loudest bar for the flood.
 Picked because a stranger follows it with no words at all, the before and after is the whole
 argument, and it extends the hero already built instead of replacing it.
 
-**Grounded build (current):** same take, four bands instead of seven, in the story page's lens
+**Grounded build (4fccc7a, superseded):** same take, four bands instead of seven, in the story page's lens
 order and colours. Lines, in order: "The insight that wins the pitch / is already in your data."
 (story hero), "Nobody has time to find it." (story hero), "PRISM", "It doesn't invent anything."
 (Chapter 3), "Sorted into four lenses." (story hero) with Content, Commerce, Communication and
@@ -52,6 +52,8 @@ stronger pitch." (site title), the PRISM wordmark, "Start a brief", and the URL 
 "GWI · keywords · social · decks" (the story page's diagram labels) rides the beam into the
 prism. Type is the brand's Calistoga for display lines, Inter for labels and the button,
 JetBrains Mono for the feed, the source tag and the URL.
+
+**Product-detailed build (current):** same take, now with the product's own screens in front of it. A brief window (the landing page's product tour) with its three questions under "Thursday, 11:47 pm"; the four files from the story page under "Four files, thousands of rows." and "She has ten hours to find it."; the files fall into a beam that a prism splits into the four lenses ("PRISM"); "Friday, 12:05 am. Twenty minutes." with four named stripes, the steps Min 3, 5, 12 and 20 and the seven checkers; the Culture stripe becomes the top edge of the example card (insight, 1.4×, sheet and row, so-what, 7 of 7 checks); "Every number traced to its source."; the colours compress into the bar; "Every market signal. One stronger pitch."; the PRISM wordmark; "Start a brief"; the URL. The feed line is gone because the files themselves ride into the beam. The chatbot beat (Chapter 2) is cut for time and outlined in `SCRIPT.md` as part of a 45 to 60 second version.
 
 ## B. Seven triangles (the bold one)
 

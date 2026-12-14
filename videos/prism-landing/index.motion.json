@@ -1,10 +1,10 @@
 {
   "duration": 30,
   "assertions": [
-    { "kind": "appearsBy", "selector": "#hook-text", "bySec": 0.6 },
-    { "kind": "before", "a": "#hook-text", "b": "#title-text" },
-    { "kind": "before", "a": "#title-text", "b": "#line1-text" },
-    { "kind": "before", "a": "#line2-text", "b": "#line3-text" },
+    { "kind": "appearsBy", "selector": "#stamp1-text", "bySec": 0.6 },
+    { "kind": "before", "a": "#stamp1-text", "b": "#title-text" },
+    { "kind": "before", "a": "#title-text", "b": "#stamp4-text" },
+    { "kind": "before", "a": "#stamp4-text", "b": "#line3-text" },
     { "kind": "before", "a": "#line3-text", "b": "#claim-text" },
     { "kind": "staysInFrame", "selector": "#cta-button" },
     { "kind": "keepsMoving" }
