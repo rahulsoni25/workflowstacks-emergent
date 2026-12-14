@@ -3,8 +3,9 @@
   "assertions": [
     { "kind": "appearsBy", "selector": "#hook-text", "bySec": 0.6 },
     { "kind": "before", "a": "#hook-text", "b": "#title-text" },
-    { "kind": "before", "a": "#title-text", "b": "#verb1-text" },
-    { "kind": "before", "a": "#verb3-text", "b": "#claim-text" },
+    { "kind": "before", "a": "#title-text", "b": "#line1-text" },
+    { "kind": "before", "a": "#line2-text", "b": "#line3-text" },
+    { "kind": "before", "a": "#line3-text", "b": "#claim-text" },
     { "kind": "staysInFrame", "selector": "#cta-button" },
     { "kind": "keepsMoving" }
   ]

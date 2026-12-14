@@ -1,14 +1,20 @@
-# Storylines: Prism landing film, 30 s
+# Storylines: PRISM landing film, 30 s
 
 Three different films for the same brief: a 30 s landing-page video with a story, playing muted
-on the page. Nothing in the repository names a Prism product, so every line of copy is a
-placeholder variable and the story is carried by the one thing everyone already knows about a
-prism. The 9 s hero that preceded this is in git history (commit 2c8a7d3).
+on the page. The product is PRISM by Fluo Digital (github.com/rahulsoni25/prism-fluo, main at
+9ae6d50). Its own story page says why the metaphor fits: "A prism takes plain white light and
+splits it into the colours that were inside it all along. It doesn't invent anything. PRISM does
+the same with research." (app/story/page.js, Chapter 3). Earlier versions of this film used
+placeholder copy because the product had not been identified; the current build swaps in the
+product's own lines, its four lenses (Content, Commerce, Communication, Culture), its type
+(Calistoga, Inter, JetBrains Mono) and its lens colours. SCRIPT.md maps every line to its
+source. The 9 s hero is in git history (2c8a7d3); the placeholder 30 s cut at a9fb1b7.
 
-The one thing: white light looks like one thing; a prism shows what is inside it.
-What the viewer should remember: "it was all there, I just couldn't see it apart."
+The one thing: the insight is already in your data; PRISM separates it into four lenses and
+traces every number to its source.
+What the viewer should remember: "it was all there, sorted, with the row it came from."
 
-## A. White light (recommended, built)
+## A. White light (recommended, built; now on the product's own copy)
 
 **Device:** life before and after, with the object as the explanation. **Form:** one continuous
 take on one studio stage. The viewer watches a beam of light run across a set and die in a
@@ -35,6 +41,17 @@ landing and hold its loudest bar for the flood.
 
 Picked because a stranger follows it with no words at all, the before and after is the whole
 argument, and it extends the hero already built instead of replacing it.
+
+**Grounded build (current):** same take, four bands instead of seven, in the story page's lens
+order and colours. Lines, in order: "The insight that wins the pitch / is already in your data."
+(story hero), "Nobody has time to find it." (story hero), "PRISM", "It doesn't invent anything."
+(Chapter 3), "Sorted into four lenses." (story hero) with Content, Commerce, Communication and
+Culture landing by their stripes, "Every number traced to its source." (story hero) with the
+page's example card citation wiping in under the Culture stripe, "Every market signal. One
+stronger pitch." (site title), the PRISM wordmark, "Start a brief", and the URL line. The feed
+"GWI · keywords · social · decks" (the story page's diagram labels) rides the beam into the
+prism. Type is the brand's Calistoga for display lines, Inter for labels and the button,
+JetBrains Mono for the feed, the source tag and the URL.
 
 ## B. Seven triangles (the bold one)
 

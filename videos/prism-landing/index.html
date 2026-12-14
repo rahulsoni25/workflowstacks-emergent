@@ -1,37 +1,41 @@
 <!doctype html>
 <html lang="en" data-composition-variables='[
-  {"id":"hook","type":"string","label":"Hook line","default":"White light looks like one thing","maxLength":40},
-  {"id":"tension","type":"string","label":"Tension line","default":"Nothing separates","maxLength":24},
-  {"id":"name","type":"string","label":"Product name","default":"Prism","maxLength":12},
-  {"id":"verb1","type":"string","label":"Verb 1","default":"Separate","maxLength":14},
-  {"id":"verb2","type":"string","label":"Verb 2","default":"Sort","maxLength":14},
-  {"id":"verb3","type":"string","label":"Verb 3","default":"Name","maxLength":14},
-  {"id":"label1","type":"string","label":"Band label 1 (top)","default":"Red","maxLength":8},
-  {"id":"label2","type":"string","label":"Band label 2","default":"Orange","maxLength":8},
-  {"id":"label3","type":"string","label":"Band label 3","default":"Yellow","maxLength":8},
-  {"id":"label4","type":"string","label":"Band label 4","default":"Green","maxLength":8},
-  {"id":"label5","type":"string","label":"Band label 5","default":"Cyan","maxLength":8},
-  {"id":"label6","type":"string","label":"Band label 6","default":"Blue","maxLength":8},
-  {"id":"label7","type":"string","label":"Band label 7 (bottom)","default":"Violet","maxLength":8},
-  {"id":"claim","type":"string","label":"Claim","default":"See the whole spectrum","maxLength":40},
-  {"id":"cta","type":"string","label":"Button","default":"Get started","maxLength":20},
-  {"id":"color-ink","type":"color","label":"Text","default":"#F2F4F6"},
-  {"id":"font-display","type":"string","label":"Display font","default":"Inter"}
+  {"id":"hook","type":"string","label":"Hook line (a / forces a line break)","default":"The insight that wins the pitch / is already in your data.","maxLength":70},
+  {"id":"tension","type":"string","label":"Tension line","default":"Nobody has time to find it.","maxLength":32},
+  {"id":"name","type":"string","label":"Product name","default":"PRISM","maxLength":12},
+  {"id":"feed","type":"string","label":"What rides the beam in","default":"GWI · keywords · social · decks","maxLength":40},
+  {"id":"line1","type":"string","label":"Line at the split","default":"It doesn&#39;t invent anything.","maxLength":32},
+  {"id":"line2","type":"string","label":"Line at the stripes","default":"Sorted into four lenses.","maxLength":32},
+  {"id":"line3","type":"string","label":"Line at the source tag","default":"Every number traced to its source.","maxLength":40},
+  {"id":"lens1","type":"string","label":"Lens 1 (top)","default":"Content","maxLength":14},
+  {"id":"lens2","type":"string","label":"Lens 2","default":"Commerce","maxLength":14},
+  {"id":"lens3","type":"string","label":"Lens 3","default":"Communication","maxLength":14},
+  {"id":"lens4","type":"string","label":"Lens 4 (bottom)","default":"Culture","maxLength":14},
+  {"id":"source","type":"string","label":"Source tag under the bottom lens (a / forces a line break)","default":"Illustrative example · Source: GWI_snacking_India.xlsx / sheet “Occasions” · row 42","maxLength":90},
+  {"id":"claim","type":"string","label":"Claim","default":"Every market signal. One stronger pitch.","maxLength":44},
+  {"id":"cta","type":"string","label":"Button","default":"Start a brief","maxLength":20},
+  {"id":"url","type":"string","label":"Line under the button","default":"prism-fluo.vercel.app · PRISM by Fluo Digital","maxLength":50},
+  {"id":"color-ink","type":"color","label":"Text","default":"#FAFAF7"},
+  {"id":"font-display","type":"string","label":"Display font","default":"Calistoga"}
 ]'>
 <head>
   <meta charset="utf-8">
-  <title>Prism landing film</title>
+  <title>PRISM landing film</title>
   <script src="lib/gsap.min.js"></script>
   <style>
-    html, body { margin: 0; padding: 0; background: #2E3238; }
+    /* PRISM's display face (app/page.js: "editorial display serif for headlines, Inter for UI
+       and body, JetBrains Mono for sources"). Calistoga, SIL OFL 1.1, from Google Fonts. */
+    @font-face { font-family: 'Calistoga'; font-style: normal; font-weight: 400; src: url('assets/fonts/Calistoga-400.woff2') format('woff2'); }
+
+    html, body { margin: 0; padding: 0; background: #0E0E1C; }
     #root {
-      position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #2E3238;
-      font-family: var(--font-display, Inter), Inter, sans-serif; color: var(--color-ink, #F2F4F6);
+      position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0E0E1C;
+      font-family: Inter, sans-serif; color: var(--color-ink, #FAFAF7);
     }
     .clip { position: absolute; inset: 0; }
 
     /* world */
-    #stage { z-index: 1; overflow: hidden; background: #2E3238; }
+    #stage { z-index: 1; overflow: hidden; background: #0E0E1C; }
     #cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 540px; }
     #world { position: absolute; left: -720px; top: -405px; width: 3480px; height: 1890px; display: block; }
     #vignette {
@@ -39,46 +43,54 @@
       background: radial-gradient(ellipse 72% 62% at 50% 46%, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%);
     }
     #grain { position: absolute; inset: 0; z-index: 6; mix-blend-mode: overlay; opacity: 0.06; pointer-events: none; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .feed-text { font-size: 30px; fill: #A3A3B8; }
+    .src { font-size: 32px; fill: #A3A3B8; text-anchor: end; }
     .band .lbl {
-      font-family: var(--font-display, Inter), Inter, sans-serif; font-weight: 700; font-size: 40px;
-      fill: #E6E9ED; text-anchor: end; dominant-baseline: middle; opacity: 0;
+      font-family: Inter, sans-serif; font-weight: 700; font-size: 40px;
+      fill: #FAFAF7; text-anchor: end; dominant-baseline: middle; opacity: 0;
     }
 
-    /* type */
+    /* type: the brand's h1 style (Calistoga 400, -0.02em, line-height 1.06) */
+    .display { font-family: var(--font-display, Calistoga), Calistoga, 'EB Garamond', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.06; }
     .line { z-index: 3; }
-    .line h1, .line h2 { margin: 0; position: absolute; left: 200px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.02; }
-    .t96 { top: 300px; font-size: 96px; max-width: 1150px; white-space: normal; text-wrap: balance; }
-    .t160 { top: 150px; font-size: 160px; white-space: nowrap; }
+    .line h1, .line h2 { margin: 0; position: absolute; left: 200px; }
+    .t78 { top: 300px; font-size: 78px; max-width: 1460px; white-space: normal; }
+    .t160 { top: 150px; font-size: 160px; white-space: nowrap; letter-spacing: -0.01em; }
+    .t72t { top: 110px; font-size: 72px; white-space: nowrap; }
+    .up { top: 150px; }
     .wd, .ltr { display: inline-block; }
     #claim { z-index: 3; }
-    #claim-text { margin: 0; position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 72px; font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+    #claim-text { margin: 0; position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 72px; white-space: nowrap; }
     #lockup { z-index: 4; }
-    #wordmark { position: absolute; left: 862px; top: 462px; font-size: 128px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; }
+    #wordmark { position: absolute; left: 832px; top: 462px; font-size: 128px; white-space: nowrap; }
     #cta { z-index: 5; }
     #cta-button { position: absolute; left: 810px; top: 680px; width: 300px; height: 76px; }
-    #cta-face { position: absolute; inset: 0; border-radius: 10px; background: #F5F6F7; }
+    #cta-face { position: absolute; inset: 0; border-radius: 10px; background: #FAFAF7; }
     #cta-label {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      font-size: 30px; font-weight: 700; letter-spacing: -0.01em; color: #16181B; opacity: 0;
+      font-size: 30px; font-weight: 700; letter-spacing: -0.01em; color: #0B0B12; opacity: 0;
     }
+    #url { z-index: 5; }
+    #url-line { position: absolute; left: 0; right: 0; top: 792px; text-align: center; font-size: 28px; color: #A3A3B8; opacity: 0; }
   </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080">
 
-  <!-- the world: a studio set, a beam, a prism, seven bands -->
+  <!-- the world: a night studio, a beam of raw research, a prism, four lenses -->
   <div id="stage" class="clip" data-start="0" data-duration="30" data-track-index="0">
     <div id="cam" data-layout-allow-overflow>
       <svg id="world" viewBox="-720 -405 3480 1890" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#3A3F47"/><stop offset="1" stop-color="#272B31"/>
+            <stop offset="0" stop-color="#1B1B35"/><stop offset="1" stop-color="#0E0E1C"/>
           </linearGradient>
           <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2A2E33"/><stop offset="1" stop-color="#141619"/>
+            <stop offset="0" stop-color="#12122A"/><stop offset="1" stop-color="#050509"/>
           </linearGradient>
           <radialGradient id="keyLight" gradientUnits="userSpaceOnUse" cx="1230" cy="430" r="980">
-            <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.11"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.12"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
@@ -93,14 +105,13 @@
           <filter id="blur10" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="10"/></filter>
           <filter id="blur24" x="-80%" y="-120%" width="260%" height="340%"><feGaussianBlur stdDeviation="24"/></filter>
           <clipPath id="glassClip"><polygon points="955,820 1505,820 1230,340"/></clipPath>
-          <clipPath id="barClip"><rect x="696" y="620" width="528" height="12"/></clipPath>
-          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop class="root-stop" offset="0.1" stop-color="#FF3B30"/><stop offset="1" stop-color="#FF3B30"/></linearGradient>
-          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop class="root-stop" offset="0.1" stop-color="#FF9500"/><stop offset="1" stop-color="#FF9500"/></linearGradient>
-          <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop class="root-stop" offset="0.1" stop-color="#FFD60A"/><stop offset="1" stop-color="#FFD60A"/></linearGradient>
-          <linearGradient id="g4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop class="root-stop" offset="0.1" stop-color="#30D158"/><stop offset="1" stop-color="#30D158"/></linearGradient>
-          <linearGradient id="g5" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop class="root-stop" offset="0.1" stop-color="#32ADE6"/><stop offset="1" stop-color="#32ADE6"/></linearGradient>
-          <linearGradient id="g6" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop class="root-stop" offset="0.1" stop-color="#0A84FF"/><stop offset="1" stop-color="#0A84FF"/></linearGradient>
-          <linearGradient id="g7" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop class="root-stop" offset="0.1" stop-color="#BF5AF2"/><stop offset="1" stop-color="#BF5AF2"/></linearGradient>
+          <clipPath id="barClip"><rect x="666" y="620" width="588" height="12"/></clipPath>
+          <clipPath id="srcClip"><rect id="src-clip-rect" x="1200" y="640" width="0" height="110"/></clipPath>
+          <!-- the four lenses, in the story page's order and colours -->
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop class="root-stop" offset="0.1" stop-color="#818CF8"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop class="root-stop" offset="0.1" stop-color="#F59E0B"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+          <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop class="root-stop" offset="0.1" stop-color="#14B8A6"/><stop offset="1" stop-color="#14B8A6"/></linearGradient>
+          <linearGradient id="g4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop class="root-stop" offset="0.1" stop-color="#EC4899"/><stop offset="1" stop-color="#EC4899"/></linearGradient>
         </defs>
 
         <!-- set -->
@@ -112,11 +123,16 @@
         <polygon id="refl" points="955,820 1505,820 1230,1300" fill="#FFFFFF" fill-opacity="0.07" mask="url(#reflMask)" opacity="0"/>
         <ellipse id="shadow" cx="1230" cy="824" rx="60" ry="12" fill="#000000" opacity="0" filter="url(#blur10)"/>
 
-        <!-- the beam, already crossing the set -->
+        <!-- the beam, already crossing the set: raw research as white light -->
         <g id="beam">
           <rect id="beam-soft" x="-720" y="752" width="2620" height="16" fill="#FFFFFF" opacity="0.18" filter="url(#blur10)"/>
           <rect id="beam-core" x="-720" y="758" width="2620" height="4" fill="#FFFFFF" opacity="0.95"/>
           <rect id="beam-refl" x="-720" y="878" width="2620" height="3" fill="#FFFFFF" opacity="0.10" filter="url(#blur10)"/>
+        </g>
+        <!-- what rides the beam in (the story page's diagram labels) -->
+        <g id="feed" transform="translate(0 0)" opacity="0">
+          <text id="feed-a" class="mono feed-text" x="-900" y="736">GWI · keywords · social · decks</text>
+          <text id="feed-b" class="mono feed-text" x="0" y="736">GWI · keywords · social · decks</text>
         </g>
         <ellipse id="smear" cx="1850" cy="760" rx="60" ry="22" fill="#FFFFFF" opacity="0.75" filter="url(#blur24)"/>
 
@@ -132,18 +148,20 @@
           </g>
         </g>
 
-        <!-- seven bands rooted at the exit point; each becomes a ray, a stripe, the flood, a bar segment -->
+        <!-- four lenses rooted at the exit point; each becomes a ray, a stripe, the flood, a bar segment -->
         <g id="fan" transform="translate(0 0)">
-          <g class="band" id="band-1" transform="translate(1396 630) rotate(-36)"><polygon class="ray" points="0,-2 0,-2 0,2 0,2" fill="url(#g1)"/><text class="lbl" id="label-1" x="-24" y="0">Red</text></g>
-          <g class="band" id="band-2" transform="translate(1396 630) rotate(-31.5)"><polygon class="ray" points="0,-2 0,-2 0,2 0,2" fill="url(#g2)"/><text class="lbl" id="label-2" x="-24" y="0">Orange</text></g>
-          <g class="band" id="band-3" transform="translate(1396 630) rotate(-27)"><polygon class="ray" points="0,-2 0,-2 0,2 0,2" fill="url(#g3)"/><text class="lbl" id="label-3" x="-24" y="0">Yellow</text></g>
-          <g class="band" id="band-4" transform="translate(1396 630) rotate(-22.5)"><polygon class="ray" points="0,-2 0,-2 0,2 0,2" fill="url(#g4)"/><text class="lbl" id="label-4" x="-24" y="0">Green</text></g>
-          <g class="band" id="band-5" transform="translate(1396 630) rotate(-18)"><polygon class="ray" points="0,-2 0,-2 0,2 0,2" fill="url(#g5)"/><text class="lbl" id="label-5" x="-24" y="0">Cyan</text></g>
-          <g class="band" id="band-6" transform="translate(1396 630) rotate(-13.5)"><polygon class="ray" points="0,-2 0,-2 0,2 0,2" fill="url(#g6)"/><text class="lbl" id="label-6" x="-24" y="0">Blue</text></g>
-          <g class="band" id="band-7" transform="translate(1396 630) rotate(-9)"><polygon class="ray" points="0,-2 0,-2 0,2 0,2" fill="url(#g7)"/><text class="lbl" id="label-7" x="-24" y="0">Violet</text></g>
+          <g class="band" id="band-1" transform="translate(1396 630) rotate(-34)"><polygon class="ray" points="0,-3 0,-3 0,3 0,3" fill="url(#g1)"/><text class="lbl" id="lens-label-1" x="-24" y="0">Content</text></g>
+          <g class="band" id="band-2" transform="translate(1396 630) rotate(-26)"><polygon class="ray" points="0,-3 0,-3 0,3 0,3" fill="url(#g2)"/><text class="lbl" id="lens-label-2" x="-24" y="0">Commerce</text></g>
+          <g class="band" id="band-3" transform="translate(1396 630) rotate(-18)"><polygon class="ray" points="0,-3 0,-3 0,3 0,3" fill="url(#g3)"/><text class="lbl" id="lens-label-3" x="-24" y="0">Communication</text></g>
+          <g class="band" id="band-4" transform="translate(1396 630) rotate(-10)"><polygon class="ray" points="0,-3 0,-3 0,3 0,3" fill="url(#g4)"/><text class="lbl" id="lens-label-4" x="-24" y="0">Culture</text></g>
+        </g>
+        <!-- the source tag under the bottom lens: the story page's card citation -->
+        <g id="source-tag" clip-path="url(#srcClip)" opacity="0">
+          <text id="source-tag-1" class="mono src" x="2500" y="683">Illustrative example · Source: GWI_snacking_India.xlsx</text>
+          <text id="source-tag-2" class="mono src" x="2500" y="725">sheet “Occasions” · row 42</text>
         </g>
         <g clip-path="url(#barClip)">
-          <rect id="bar-sheen" x="640" y="620" width="56" height="12" fill="#FFFFFF" opacity="0" transform="translate(0 0)"/>
+          <rect id="bar-sheen" x="610" y="620" width="56" height="12" fill="#FFFFFF" opacity="0" transform="translate(0 0)"/>
         </g>
       </svg>
     </div>
@@ -151,17 +169,18 @@
   <div id="vignette" data-layout-ignore></div>
 
   <!-- the words, one line on screen at a time -->
-  <div id="hook" class="clip line" data-start="0.3" data-duration="3.2" data-track-index="1" data-beat="hook"><h2 id="hook-text" class="t96"></h2></div>
-  <div id="tension" class="clip line" data-start="3.4" data-duration="2.8" data-track-index="1" data-beat="tension"><h2 id="tension-text" class="t96"></h2></div>
-  <div id="title" class="clip line" data-start="7.4" data-duration="2.2" data-track-index="1" data-beat="reveal"><h1 id="title-text" class="t160"></h1></div>
-  <div id="verb1" class="clip line" data-start="9.6" data-duration="3.6" data-track-index="1" data-beat="separate"><h2 id="verb1-text" class="t160"></h2></div>
-  <div id="verb2" class="clip line" data-start="13.6" data-duration="3.6" data-track-index="1" data-beat="sort"><h2 id="verb2-text" class="t160"></h2></div>
-  <div id="verb3" class="clip line" data-start="17.4" data-duration="3.8" data-track-index="1" data-beat="name"><h2 id="verb3-text" class="t160"></h2></div>
-  <div id="claim" class="clip" data-start="24.6" data-duration="5.4" data-track-index="1" data-beat="claim"><p id="claim-text"></p></div>
-  <div id="lockup" class="clip" data-start="26.4" data-duration="3.6" data-track-index="2" data-beat="end-card"><div id="wordmark" data-var-text="name">Prism</div></div>
+  <div id="hook" class="clip line" data-start="0.3" data-duration="3.2" data-track-index="1" data-beat="hook"><h2 id="hook-text" class="display t78"></h2></div>
+  <div id="tension" class="clip line" data-start="3.4" data-duration="2.8" data-track-index="1" data-beat="tension"><h2 id="tension-text" class="display t78"></h2></div>
+  <div id="title" class="clip line" data-start="7.4" data-duration="2.2" data-track-index="1" data-beat="reveal"><h1 id="title-text" class="display t160"></h1></div>
+  <div id="line1" class="clip line" data-start="9.6" data-duration="3.6" data-track-index="1" data-beat="split"><h2 id="line1-text" class="display t78 up"></h2></div>
+  <div id="line2" class="clip line" data-start="13.6" data-duration="3.6" data-track-index="1" data-beat="lenses"><h2 id="line2-text" class="display t72t"></h2></div>
+  <div id="line3" class="clip line" data-start="17.4" data-duration="3.8" data-track-index="1" data-beat="source"><h2 id="line3-text" class="display t72t"></h2></div>
+  <div id="claim" class="clip" data-start="24.6" data-duration="5.4" data-track-index="1" data-beat="claim"><p id="claim-text" class="display"></p></div>
+  <div id="lockup" class="clip" data-start="26.4" data-duration="3.6" data-track-index="2" data-beat="end-card"><div id="wordmark" class="display" data-var-text="name">PRISM</div></div>
   <div id="cta" class="clip" data-start="27.2" data-duration="2.8" data-track-index="3">
-    <div id="cta-button"><div id="cta-face"></div><span id="cta-label" data-var-text="cta">Get started</span></div>
+    <div id="cta-button"><div id="cta-face"></div><span id="cta-label" data-var-text="cta">Start a brief</span></div>
   </div>
+  <div id="url" class="clip" data-start="27.4" data-duration="2.6" data-track-index="4"><p id="url-line" class="mono" data-var-text="url">prism-fluo.vercel.app · PRISM by Fluo Digital</p></div>
 
   <svg id="grain" data-layout-ignore xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
@@ -171,32 +190,41 @@
 
 <script>
 (function () {
-  // ---- copy from variables (placeholders by default) ----
+  // ---- copy from variables; the defaults are the product's own lines (prism-fluo repo) ----
   var DEF = {
-    hook: 'White light looks like one thing', tension: 'Nothing separates', name: 'Prism',
-    verb1: 'Separate', verb2: 'Sort', verb3: 'Name',
-    label1: 'Red', label2: 'Orange', label3: 'Yellow', label4: 'Green', label5: 'Cyan', label6: 'Blue', label7: 'Violet',
-    claim: 'See the whole spectrum', cta: 'Get started'
+    hook: 'The insight that wins the pitch / is already in your data.',
+    tension: 'Nobody has time to find it.',
+    name: 'PRISM',
+    feed: 'GWI · keywords · social · decks',
+    line1: 'It doesn\'t invent anything.',
+    line2: 'Sorted into four lenses.',
+    line3: 'Every number traced to its source.',
+    lens1: 'Content', lens2: 'Commerce', lens3: 'Communication', lens4: 'Culture',
+    source: 'Illustrative example · Source: GWI_snacking_India.xlsx / sheet “Occasions” · row 42',
+    claim: 'Every market signal. One stronger pitch.',
+    cta: 'Start a brief',
+    url: 'prism-fluo.vercel.app · PRISM by Fluo Digital'
   };
   var raw = {};
   try { if (window.__hyperframes && window.__hyperframes.getVariables) raw = window.__hyperframes.getVariables() || {}; } catch (e) { raw = {}; }
   function v(k) { var x = raw[k]; return (x == null || String(x).trim() === '') ? DEF[k] : String(x); }
-  var INK = (getComputedStyle(document.documentElement).getPropertyValue('--color-ink') || '').trim() || '#F2F4F6';
-  var QUIET = '#7A8089';
+  var INK = (getComputedStyle(document.documentElement).getPropertyValue('--color-ink') || '').trim() || '#FAFAF7';
+  var QUIET = '#A3A3B8';
 
   function q(sel) { return document.querySelector(sel); }
   function setWords(sel, text) {
     var el = q(sel); el.textContent = '';
     var words = text.split(/\s+/).filter(Boolean);
     words.forEach(function (w, i) {
+      if (w === '/') { el.appendChild(document.createElement('br')); return; }
       var s = document.createElement('span'); s.className = 'wd'; s.textContent = w; el.appendChild(s);
-      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+      if (i < words.length - 1 && words[i + 1] !== '/') el.appendChild(document.createTextNode(' '));
     });
   }
   function setLetters(sel, text) {
     var el = q(sel); el.textContent = '';
     Array.prototype.forEach.call(text, function (ch) {
-      var s = document.createElement('span'); s.className = 'ltr'; s.textContent = ch === ' ' ? ' ' : ch; el.appendChild(s);
+      var s = document.createElement('span'); s.className = 'ltr'; s.textContent = ch === ' ' ? ' ' : ch; el.appendChild(s);
     });
   }
   function fit(sel, maxPx, maxW) {
@@ -207,15 +235,27 @@
   setWords('#hook-text', v('hook'));
   setWords('#tension-text', v('tension'));
   setLetters('#title-text', v('name'));
-  q('#verb1-text').textContent = v('verb1');
-  q('#verb2-text').textContent = v('verb2');
-  setLetters('#verb3-text', v('verb3'));
+  q('#line1-text').textContent = v('line1');
+  q('#line2-text').textContent = v('line2');
+  setWords('#line3-text', v('line3'));
   setWords('#claim-text', v('claim'));
   q('#wordmark').textContent = v('name');
   q('#cta-label').textContent = v('cta');
-  for (var n = 1; n <= 7; n++) q('#label-' + n).textContent = v('label' + n);
-  fit('#title-text', 160, 1150); fit('#verb1-text', 160, 1150); fit('#verb2-text', 160, 1150); fit('#verb3-text', 160, 1150);
+  q('#url-line').textContent = v('url');
+  q('#feed-a').textContent = v('feed'); q('#feed-b').textContent = v('feed');
+  for (var n = 1; n <= 4; n++) q('#lens-label-' + n).textContent = v('lens' + n);
+  (function () {
+    var parts = v('source').split(/\s*\/\s*/);
+    q('#source-tag-1').textContent = parts[0] || '';
+    q('#source-tag-2').textContent = parts[1] || '';
+  })();
+  fit('#title-text', 160, 1150); fit('#line2-text', 72, 1500); fit('#line3-text', 72, 1500);
   fit('#wordmark', 128, 760); fit('#claim-text', 72, 1500);
+
+  // the source tag wipes in from its left edge; size the clip to the text
+  var srcLen = 1200;
+  try { srcLen = Math.ceil(Math.max(q('#source-tag-1').getComputedTextLength(), q('#source-tag-2').getComputedTextLength())) + 24; } catch (e) {}
+  q('#src-clip-rect').setAttribute('x', String(2500 - srcLen));
 
   // ---- timeline ----
   var tl = gsap.timeline({ paused: true });
@@ -226,14 +266,20 @@
   function cam(s, cx, cy) { return { scale: s, x: -s * (cx - 960), y: -s * (cy - 540) }; }
   function ease(o, e, d) { o.ease = e; o.duration = d; return o; }
 
-  var C0 = cam(1, 960, 540), C1 = cam(1.08, 1100, 600), C2 = cam(0.9, 1260, 540), C3 = cam(0.9, 1560, 540);
+  var C0 = cam(1, 960, 540), C1 = cam(1.08, 1100, 600), C2 = cam(0.9, 1260, 540), C3 = cam(0.9, 1560, 540), C3b = cam(0.93, 1560, 560);
 
   // camera
   FT(0.0,  '#cam', C0, ease(Object.assign({}, C1), 'power2.inOut', 3.0));
   LT(6.0,  '#cam', C1, ease(Object.assign({}, C0), 'power2.inOut', 0.9));
   LT(9.0,  '#cam', C0, ease(Object.assign({}, C2), 'power2.inOut', 1.2));
   LT(13.0, '#cam', C2, ease(Object.assign({}, C3), 'power2.inOut', 1.0));
-  LT(23.2, '#cam', C3, ease(Object.assign({}, C0), 'power2.inOut', 1.0));
+  LT(17.4, '#cam', C3, ease(Object.assign({}, C3b), 'power1.inOut', 3.6));
+  LT(23.2, '#cam', C3b, ease(Object.assign({}, C0), 'power2.inOut', 1.0));
+
+  // the feed rides the beam toward the set's edge until the prism arrives
+  FT(0.0,  '#feed', { opacity: 0 }, { opacity: 0.85, duration: 0.4, ease: 'none' });
+  FT(0.0,  '#feed', { attr: { transform: 'translate(0 0)' } }, { attr: { transform: 'translate(1400 0)' }, duration: 6.6, ease: 'none' });
+  LT(6.3,  '#feed', { opacity: 0.85 }, { opacity: 0, duration: 0.4, ease: 'power2.in' });
 
   // hook: words blur in, then leave word by word
   FT(0.3,  '#hook-text .wd', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, stagger: 0.067, ease: 'power2.out' });
@@ -256,47 +302,50 @@
   FT(6.92, '#wedge', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' });
   FT(6.95, '#glass-lit', { opacity: 0 }, { opacity: 0.07, duration: 1.2, ease: 'power1.out' });
 
-  // title letter by letter
+  // the name, letter by letter
   FT(7.4,  '#title-text .ltr', { opacity: 0.3, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, stagger: 0.1, ease: 'power2.out' });
   LT(9.28, '#title-text .ltr', { opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(8px)', duration: 0.15, stagger: 0.03, ease: 'power2.in' });
 
-  // the seven bands: burst -> separate -> sort -> flood -> bar
-  var BANDS = [[-36, -40], [-31.5, -34], [-27, -28], [-22.5, -22], [-18, -16], [-13.5, -10], [-9, -4]];
-  var P0 = '0,-2 0,-2 0,2 0,2', P1 = '0,-2 1400,-56 1400,56 0,2', P2 = '0,-2 700,-30 700,30 0,2',
-      P3 = '0,-35 780,-35 780,35 0,35', P4 = '0,-92.86 3500,-92.86 3500,92.86 0,92.86', P5 = '0,-6 75.43,-6 75.43,6 0,6';
+  // the four lenses: burst -> separate -> sort -> flood -> bar
+  var BANDS = [[-34, -40], [-26, -28], [-18, -16], [-10, -4]];
+  var P0 = '0,-3 0,-3 0,3 0,3', P1 = '0,-3 1400,-70 1400,70 0,3', P2 = '0,-3 700,-40 700,40 0,3',
+      P3 = '0,-50 780,-50 780,50 0,50', P4 = '0,-162.5 3500,-162.5 3500,162.5 0,162.5', P5 = '0,-6 147,-6 147,6 0,6';
   BANDS.forEach(function (a, i) {
     var g = '#band-' + (i + 1), ray = g + ' .ray';
     var T0 = 'translate(1396 630) rotate(' + a[0] + ')';
     var T1 = 'translate(1396 630) rotate(' + a[1] + ')';
-    var T2 = 'translate(1720 ' + (235 + i * 82) + ') rotate(0)';
-    var T3 = 'translate(-800 ' + (-17.14 + i * 185.71).toFixed(2) + ') rotate(0)';
-    var T4 = 'translate(' + (696 + i * 75.43).toFixed(2) + ' 626) rotate(0)';
-    FT(7.05 + i * 0.055, ray, { attr: { points: P0 } }, { attr: { points: P1 }, duration: 0.8, ease: 'expo.out' });
-    FT(9.4 + i * 0.06, g, { attr: { transform: T0 } }, { attr: { transform: T1 }, duration: 1.5, ease: 'expo.out' });
-    LT(9.4 + i * 0.06, ray, { attr: { points: P1 } }, { attr: { points: P2 }, duration: 1.5, ease: 'expo.out' });
-    LT(13.4 + i * 0.06, g, { attr: { transform: T1 } }, { attr: { transform: T2 }, duration: 1.4, ease: 'power3.inOut' });
-    LT(13.4 + i * 0.06, ray, { attr: { points: P2 } }, { attr: { points: P3 }, duration: 1.4, ease: 'power3.inOut' });
-    LT(21.3 + i * 0.04, g, { attr: { transform: T2 } }, { attr: { transform: T3 }, duration: 0.7, ease: 'power2.inOut' });
-    LT(21.3 + i * 0.04, ray, { attr: { points: P3 } }, { attr: { points: P4 }, duration: 0.7, ease: 'power2.inOut' });
-    LT(23.3 + i * 0.04, g, { attr: { transform: T3 } }, { attr: { transform: T4 }, duration: 1.0, ease: 'power3.inOut' });
-    LT(23.3 + i * 0.04, ray, { attr: { points: P4 } }, { attr: { points: P5 }, duration: 1.0, ease: 'power3.inOut' });
+    var T2 = 'translate(1720 ' + (235 + i * 118) + ') rotate(0)';
+    var T3 = 'translate(-800 ' + (52.5 + i * 325) + ') rotate(0)';
+    var T4 = 'translate(' + (666 + i * 147) + ' 626) rotate(0)';
+    FT(7.05 + i * 0.07, ray, { attr: { points: P0 } }, { attr: { points: P1 }, duration: 0.8, ease: 'expo.out' });
+    FT(9.4 + i * 0.08, g, { attr: { transform: T0 } }, { attr: { transform: T1 }, duration: 1.5, ease: 'expo.out' });
+    LT(9.4 + i * 0.08, ray, { attr: { points: P1 } }, { attr: { points: P2 }, duration: 1.5, ease: 'expo.out' });
+    LT(13.4 + i * 0.08, g, { attr: { transform: T1 } }, { attr: { transform: T2 }, duration: 1.4, ease: 'power3.inOut' });
+    LT(13.4 + i * 0.08, ray, { attr: { points: P2 } }, { attr: { points: P3 }, duration: 1.4, ease: 'power3.inOut' });
+    LT(21.3 + i * 0.05, g, { attr: { transform: T2 } }, { attr: { transform: T3 }, duration: 0.7, ease: 'power2.inOut' });
+    LT(21.3 + i * 0.05, ray, { attr: { points: P3 } }, { attr: { points: P4 }, duration: 0.7, ease: 'power2.inOut' });
+    LT(23.3 + i * 0.05, g, { attr: { transform: T3 } }, { attr: { transform: T4 }, duration: 1.0, ease: 'power3.inOut' });
+    LT(23.3 + i * 0.05, ray, { attr: { points: P4 } }, { attr: { points: P5 }, duration: 1.0, ease: 'power3.inOut' });
   });
 
   // the white root belongs to the exit point; it closes once the stripes leave the prism
   FT(13.4, '.root-stop', { attr: { offset: 0.1 } }, { attr: { offset: 0 }, duration: 1.0, ease: 'power2.inOut' });
 
-  // verbs, each entering its own way
-  FT(9.6,  '#verb1-text', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power2.out' });
-  LT(12.9, '#verb1-text', { opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(8px)', duration: 0.15, ease: 'power2.in' });
-  FT(13.6, '#verb2-text', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.35, ease: 'power3.out' });
-  LT(16.9, '#verb2-text', { opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(8px)', duration: 0.15, ease: 'power2.in' });
-  FT(17.9, '#fan .lbl', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, stagger: 0.3, ease: 'power2.out' });
-  FT(17.45, '#verb3-text .ltr', { opacity: 0 }, { opacity: 1, duration: 0.1, stagger: 0.05, ease: 'none' });
-  FT(17.5, '#verb3-text .ltr', { color: QUIET }, { color: INK, duration: 0.2, stagger: 0.08, ease: 'power1.out' });
-  LT(20.9, '#verb3-text .ltr', { opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(8px)', duration: 0.15, stagger: 0.03, ease: 'power2.in' });
+  // the lines at the split, the stripes and the source
+  FT(9.6,  '#line1-text', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power2.out' });
+  LT(12.9, '#line1-text', { opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(8px)', duration: 0.15, ease: 'power2.in' });
+  FT(13.6, '#line2-text', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.35, ease: 'power3.out' });
+  LT(16.9, '#line2-text', { opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(8px)', duration: 0.15, ease: 'power2.in' });
+  FT(14.0, '#fan .lbl', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, stagger: 0.3, ease: 'power2.out' });
+  FT(17.45, '#line3-text .wd', { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.05, ease: 'none' });
+  FT(17.5, '#line3-text .wd', { color: QUIET }, { color: INK, duration: 0.22, stagger: 0.09, ease: 'power1.out' });
+  FT(17.9, '#source-tag', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'none' });
+  FT(17.9, '#src-clip-rect', { attr: { width: 0 } }, { attr: { width: srcLen }, duration: 1.2, ease: 'power2.out' });
+  LT(20.9, '#line3-text .wd', { opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(8px)', duration: 0.15, stagger: 0.03, ease: 'power2.in' });
   LT(20.9, '#fan .lbl', { opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(6px)', duration: 0.15, stagger: 0.02, ease: 'power2.in' });
+  LT(20.9, '#source-tag', { opacity: 1 }, { opacity: 0, duration: 0.15, ease: 'power2.in' });
 
-  // payoff: the set lets go, the colours take the frame, drift, then compress into the bar
+  // payoff: the set lets go, the four colours take the frame, drift, then compress into the bar
   LT(21.0, '#beam', { opacity: 1 }, { opacity: 0, duration: 0.3, ease: 'power2.in' });
   LT(21.0, '#wedge', { opacity: 1 }, { opacity: 0, duration: 0.3, ease: 'power2.in' });
   LT(21.0, '#hit', { opacity: 0.3 }, { opacity: 0, duration: 0.3, ease: 'power2.in' });
@@ -307,19 +356,20 @@
   LT(23.3, '#vignette', { opacity: 0.35 }, { opacity: 1, duration: 1.0, ease: 'power2.inOut' });
   FT(22.0, '#fan', { attr: { transform: 'translate(0 0)' } }, { attr: { transform: 'translate(0 -40)' }, duration: 1.2, ease: 'none' });
   LT(23.2, '#fan', { attr: { transform: 'translate(0 -40)' } }, { attr: { transform: 'translate(0 0)' }, duration: 0.3, ease: 'power2.out' });
-  LT(23.4, '#prism', { attr: { transform: 'translate(0 0) scale(1)' } }, { attr: { transform: 'translate(477.33 402.22) scale(0.229)' }, duration: 1.0, ease: 'power2.inOut' });
+  LT(23.4, '#prism', { attr: { transform: 'translate(0 0) scale(1)' } }, { attr: { transform: 'translate(447.33 402.22) scale(0.229)' }, duration: 1.0, ease: 'power2.inOut' });
 
   // claim and end card
   FT(24.6, '#claim-text .wd', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, stagger: 0.067, ease: 'power2.out' });
   FT(26.4, '#wordmark', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.35, ease: 'power3.out' });
   FT(27.2, '#cta-face', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.3, ease: 'power3.out' });
   FT(27.32, '#cta-label', { opacity: 0 }, { opacity: 1, duration: 0.18, ease: 'none' });
+  FT(27.45, '#url-line', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'none' });
   FT(26.8, '#spec', { opacity: 0 }, { opacity: 0.5, duration: 0.25, ease: 'power1.out' });
   LT(28.5, '#spec', { opacity: 0.5 }, { opacity: 0, duration: 0.3, ease: 'power1.in' });
   FT(26.8, '#spec', { attr: { transform: 'translate(-320 0)' } }, { attr: { transform: 'translate(320 0)' }, duration: 2.0, ease: 'none' });
   FT(28.7, '#bar-sheen', { opacity: 0 }, { opacity: 0.35, duration: 0.15, ease: 'none' });
   LT(29.5, '#bar-sheen', { opacity: 0.35 }, { opacity: 0, duration: 0.2, ease: 'none' });
-  FT(28.7, '#bar-sheen', { attr: { transform: 'translate(0 0)' } }, { attr: { transform: 'translate(600 0)' }, duration: 1.0, ease: 'none' });
+  FT(28.7, '#bar-sheen', { attr: { transform: 'translate(0 0)' } }, { attr: { transform: 'translate(660 0)' }, duration: 1.0, ease: 'none' });
 
   window.__timelines = window.__timelines || {};
   window.__timelines['main'] = tl;
