@@ -17,6 +17,8 @@ export default function CxScanClient({ price }) {
   const [error, setError] = useState('')
   const [used, setUsed] = useState('')
   const [report, setReport] = useState(null)
+  const [buying, setBuying] = useState(false)
+  const [buyError, setBuyError] = useState('')
 
   async function run(e) {
     e.preventDefault()
@@ -31,6 +33,19 @@ export default function CxScanClient({ price }) {
       else { setError(data.error || 'Something went wrong. Try again.'); if (data.used) { setUsed(data.used); trackEvent('cx_scan_limit') } }
     } catch { setError('Could not reach the scanner. Check your connection and try again.') }
     setBusy(false)
+  }
+
+  // Starts checkout for a full scan of the site and email already entered.
+  async function buy() {
+    if (buying) return
+    setBuyError(''); setBuying(true)
+    try {
+      const res = await fetch('/api/cx-scan/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: report?.host || url, email }) })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok && data.url) { trackEvent('cx_scan_checkout'); window.location.href = data.url; return }
+      setBuyError(data.error || 'Could not start checkout. Try again.')
+    } catch { setBuyError('Could not reach checkout. Check your connection and try again.') }
+    setBuying(false)
   }
 
   return (
@@ -117,7 +132,18 @@ export default function CxScanClient({ price }) {
                 <li key={x} className="flex gap-2 text-sm text-text-secondary"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#C6F24E]" aria-hidden="true" /><span>{x}</span></li>
               ))}
             </ul>
-            <p className="mt-4 text-sm font-semibold text-white">Full scans are not open yet. We will email you once when they are.</p>
+            {report.fullOpen ? (
+              <div className="mt-4">
+                <button type="button" onClick={buy} disabled={buying} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#C6F24E] px-6 font-semibold text-[#0B1220] transition-opacity duration-200 hover:opacity-90 disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6F24E]">
+                  {buying && <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
+                  {buying ? 'Checking your site…' : `Get the full scan of ${report.host} for ${price}`}
+                </button>
+                <p className="mt-2 text-xs text-text-muted">One payment, no subscription. You pay on Stripe; the report link is emailed to {email || 'you'} when the shopper has finished.</p>
+                {buyError && <p role="alert" className="mt-2 text-sm text-amber-300">{buyError}</p>}
+              </div>
+            ) : (
+              <p className="mt-4 text-sm font-semibold text-white">Full scans are not open yet. We will email you once when they are.</p>
+            )}
           </div>
           <p className="mt-4 text-xs text-text-muted">Based on the source of {report.pages} pages read without a browser on {new Date(report.scannedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}. One scan is one sample.</p>
         </section>

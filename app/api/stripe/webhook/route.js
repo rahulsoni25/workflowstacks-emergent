@@ -1,3 +1,4 @@
+import { markPaid } from '@/lib/cx-scan/jobs'
 import { randomUUID } from 'crypto'
 import { getStripe, PLATFORM_FEE_PCT, SITE_URL } from '@/lib/stripe'
 import { getBundle } from '@/lib/bundles'
@@ -91,6 +92,13 @@ export async function POST(request) {
       if (ins.upsertedCount) {
         await db.collection('deals').updateOne({ id: s.metadata.dealId }, { $inc: { slotsTaken: 1, paidSeats: 1 } })
       }
+      return Response.json({ received: true })
+    }
+
+    // Customer Experience Scan paid: queue the job. The buyer's return to the
+    // site does the same, so this only matters if they close the tab first.
+    if (s.metadata?.type === 'cx_scan') {
+      await markPaid(s)
       return Response.json({ received: true })
     }
 
