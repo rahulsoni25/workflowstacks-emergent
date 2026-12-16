@@ -36,6 +36,13 @@ const LANDING_PAGES = [
     dir: 'print-that-talks',
   },
   {
+    // Talking Menus: QR video menus for restaurants and cafés, a WorkflowStacks
+    // product of its own (same Talking Codes platform as Print That Talks).
+    // Sample: /t/MENU01. Its images and print PDFs live in the same folder.
+    path: '/talking-menus',
+    dir: 'talking-menus',
+  },
+  {
     // FluoDigital case studies: a hub plus one folder per case study, each
     // with its own index.html and media (what we did, how, results).
     path: '/case-studies',

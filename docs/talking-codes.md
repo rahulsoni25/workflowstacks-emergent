@@ -1,9 +1,10 @@
-# Talking Codes (Print That Talks platform)
+# Talking Codes (the Print That Talks and Talking Menus platform)
 
-Print That Talks, Talking Codes and Ask the Card are WorkflowStacks products,
-powered by FluoDigital. Copyright (c) 2026 WorkflowStacks, all rights
+Print That Talks, Talking Menus, Talking Codes and Ask the Card are
+WorkflowStacks products, powered by FluoDigital. Copyright (c) 2026 WorkflowStacks, all rights
 reserved; see `LICENSE`. The brand line on every player comes from `BRAND` in
-`lib/talk.js`.
+`lib/talk.js`: a card with a menu says "Talking Menus" and links to
+`/talking-menus`, every other card says "Print That Talks" (`productFor`).
 
 Every printed QR points at `workflowstacks.com/t/<CODE>`, never at a video
 file. The code is a record that says which video plays now, so a client's
@@ -18,7 +19,7 @@ can be copied to a Google Sheet (see **CRM** below).
 | URL | Who | What |
 |---|---|---|
 | `/t/<CODE>` | Anyone who scans | The player: greeting, EN/AR switch, buttons, details form, privacy line. Logs the scan. |
-| `/t/<CODE>/go/<action>` | The player's buttons | Counts the tap, then opens it: `save` (vCard), `whatsapp`, `website`, `cta`, `instagram`, `linkedin`, `facebook`, `youtube`, `tiktok`, `x`. POST `play` / `watched` are the player's own beacons. |
+| `/t/<CODE>/go/<action>` | The player's buttons | Counts the tap, then opens it: `save` (vCard), `whatsapp`, `website`, `cta`, `instagram`, `linkedin`, `facebook`, `youtube`, `tiktok`, `x`, and on menus `order` (WhatsApp order). POST `play` / `watched` are the player's own beacons. |
 | `/api/talk/lead` | The details form | Saves a lead (name, mobile, email, message, consent) |
 | `/sites/talk/admin.html` | You (admin secret) | Create codes, swap videos, upload, batch personal greetings, download QRs |
 | `/sites/talk/report.html?code=<CODE>&key=<key>` | The client | Their own report: scans, plays, taps, leads (no secret needed; the key is per code) |
@@ -167,6 +168,47 @@ language it is filled in for.
   over to Voice reply when it can't answer. It would run off this site's host
   and count questions there.
 
+### Talking Menus
+
+Talking Menus is its own product (name, page, logo and teal accent) on this
+same platform. A card with a menu (`menu.en` / `menu.ar` on the card; admin
+page, "Talking menu") becomes a restaurant menu page and carries the Talking
+Menus brand line, emails and contact-card note. Sales page: `/talking-menus`
+(`public/sites/talking-menus/`). Sample: `MENU01`, "Demo Kitchen", a made-up
+restaurant; its page, print files and sales page all say so, and its
+bookings, orders and sign-ups go to FluoDigital.
+
+What it leads with, as checked 2026-12-11: QR menus with dish videos,
+WhatsApp ordering and AI "ask the menu" chat each already exist elsewhere, so
+the page doesn't claim any of them as new. It leads with the chef's own
+digital twin (welcome and answers in English and Arabic, from the Twin plan),
+"Ask the chef" (Ask the Card on a menu), print files made for the
+restaurant, and the per-piece scan report. Keep "first" or "only" claims off
+the page unless they're checked again.
+
+- **Format**, one line per dish, parsed by `parseMenu` in `lib/talk.js`:
+  `Name | Description | Price | tags | clip link`, and `# Section` starts a
+  section. Only the name is required. Tags: `veg`, `vegan`, `gf`, `spicy`,
+  `nuts`, `dairy`, `popular`, `chef`, `new`. A plain-number price is shown
+  with the card's `currency` (default AED). Limits (`MENU_LIMITS`): 8,000
+  characters, 10 sections and 60 dishes per language; a clip must be a direct
+  `.mp4` link. The codes API refuses a menu that breaks these, with a message.
+- **Guests get:** the welcome video, section links, filters (vegetarian,
+  vegan, gluten-free, no nuts; shown only when a dish has that tag), dish
+  clips that play in the card's player ("Back to the menu" returns to the
+  film), and an order list with quantities and a total. The list is kept on
+  the phone (`localStorage` `tc_order_<CODE>`). Filters, clips and the list
+  make no request to this site.
+- **Order on WhatsApp:** the button goes to `/t/<CODE>/go/order?items=s.i:q,…`
+  (section and dish numbers, quantity up to 20). The server writes the message
+  from the card's own menu and sends the guest to `wa.me/<card's number>`, so a
+  link can't put other text, prices or a different number in it. The tap is
+  counted as "Sent order (WhatsApp)". It's only a message: no payment and no
+  POS link.
+- On a menu card the WhatsApp button reads "Book a table", Ask the Card reads
+  "Ask the chef", and the details form reads "Join our guest list for offers".
+- Print files: `scripts/print-menus.mjs` (see `docs/menus/README.md`).
+
 ### Google Sheet
 
 Every scan, play, tap and lead is appended to a Google Sheet by an Apps Script
@@ -275,3 +317,10 @@ turning alerts on for many cards.
   response). Measured 2026-12-10 (gzip): a card with `leadForm` on is about
   1.4 KB larger per scan (FLUO01 5,858 → 7,296 bytes; AST01 4,577 → 6,040).
   Its styles are sent only to cards with `leadForm` on.
+- Talking menu adds no calls: filters, dish clips and the order list run in
+  the page, and "Send order" is one `/go/order` call, like any other tap.
+  Measured 2026-12-11 (gzip): MENU01's page (13 dishes, 4 questions) is
+  10,314 bytes; FLUO01 7,296 and AST01 6,042, the same as before within a few
+  bytes, because the menu's styles and script are sent only to cards with a
+  menu. `/talking-menus` is a static page; its print PDFs and images are
+  static files.
