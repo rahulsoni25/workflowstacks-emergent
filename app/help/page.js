@@ -112,6 +112,18 @@ export default function HelpPage() {
           </CardContent>
         </Card>
 
+        {/* Contact: "Support" in the footer lands here, so a way to reach a
+            person has to be on this page. */}
+        <Card className="bg-slate-900/60 border-slate-700/50 backdrop-blur-xl mb-8">
+          <CardHeader><CardTitle className="text-white text-2xl">Contact support</CardTitle></CardHeader>
+          <CardContent>
+            <p className="text-text-secondary">
+              Stuck, or a question about a purchase or a listing? Email{' '}
+              <a href="mailto:support@workflowstacks.com" className="text-[#C6F24E] underline underline-offset-2 hover:text-[#A6D62E]">support@workflowstacks.com</a>.
+            </p>
+          </CardContent>
+        </Card>
+
         {/* Pro Tips */}
         <Card className="bg-slate-900/60 border-slate-700/50 backdrop-blur-xl">
           <CardHeader><CardTitle className="text-white text-2xl">💡 Pro Tips</CardTitle></CardHeader>

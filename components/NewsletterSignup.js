@@ -92,13 +92,13 @@ export default function NewsletterSignup({
           onChange={(e) => { setEmail(e.target.value); if (state === 'error') setState('idle') }}
           placeholder="you@company.com"
           aria-invalid={state === 'error'}
-          className={`w-full rounded-md border bg-[#0A0C0D] py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-text-muted focus:outline-none ${state === 'error' ? 'border-red-500/60' : 'border-[#262B2D] focus:border-[#C6F24E]/60'}`}
+          className={`w-full min-h-[44px] rounded-md border bg-[#0A0C0D] py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-text-muted focus:outline-none ${state === 'error' ? 'border-red-500/60' : 'border-[#262B2D] focus:border-[#C6F24E]/60'}`}
         />
       </label>
       <button
         type="submit"
         disabled={state === 'working'}
-        className="whitespace-nowrap rounded-md bg-[#C6F24E] px-4 py-2.5 text-sm font-semibold text-[#0A0C0D] hover:bg-[#A6D62E] disabled:opacity-60"
+        className="whitespace-nowrap min-h-[44px] rounded-md bg-[#C6F24E] px-4 py-2.5 text-sm font-semibold text-[#0A0C0D] hover:bg-[#A6D62E] disabled:opacity-60"
       >
         {state === 'working' ? 'Adding…' : cta}
       </button>

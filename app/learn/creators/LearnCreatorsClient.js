@@ -11,7 +11,7 @@ import { Badge } from '@/components/ui/badge'
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 
 const STATS = [
-  { icon: Sparkles, value: '1,500+', label: 'skills already indexed' },
+  { icon: Sparkles, value: '2,700+', label: 'skills already indexed' },
   { icon: DollarSign, value: '85%', label: 'you keep, per sale' },
   { icon: Users, value: '2,000+', label: 'active users looking for tools' },
 ]
@@ -24,7 +24,7 @@ const GITHUB_STEPS = [
 ]
 
 const MANUAL_STEPS = [
-  { n: '1', title: 'No public repo? No problem', body: "Use the upload form directly — a name, a clear description, and a category is all that's required." },
+  { n: '1', title: 'Open the submit form', body: 'Paste your public GitHub repo, then add a name, a clear description, and a category.' },
   { n: '2', title: 'Set a price or list it free', body: 'Free listings build reputation and discovery; priced listings earn you 85% per sale once approved.' },
   { n: '3', title: 'Submit', body: 'It goes straight into the same review + safety-screening queue as GitHub submissions.' },
 ]
@@ -42,9 +42,9 @@ const FAQS = [
   { q: 'How much do I actually earn?', a: 'You keep 85% of every sale. WorkflowStacks takes a 15% platform fee to cover discovery, hosting, and payments — the same split shown on your earnings dashboard once approved.' },
   { q: 'Is it free to list?', a: 'Yes. Listing costs nothing, free or paid. You only ever give up the 15% fee on an actual sale — no fee, no charge if nothing sells.' },
   { q: 'How long does review take?', a: 'Typically a few days. We check for quality and fit, and every submission is automatically screened for spam, malicious content, and manipulation attempts before a human ever looks at it.' },
-  { q: 'Do I need a GitHub repo?', a: 'No — the manual upload form works for anything. A public repo just helps with auto-discovery, credibility, and lets buyers verify what they are getting.' },
+  { q: 'Do I need a GitHub repo?', a: 'Yes, for now: the submit form checks a public GitHub repo so buyers can verify what they are getting. No public repo yet? Email support@workflowstacks.com and we will work it out with you.' },
   { q: 'What content gets rejected?', a: 'Spam, malicious code, phishing links, and any attempt to manipulate our automated review process are automatically flagged and blocked before publishing. Genuine tools and honest descriptions sail through — see our security screening below.' },
-  { q: 'Can I update my listing after submitting?', a: "Email us at rahul@workflowstacks.com and we'll update it for you. Self-serve editing is on the roadmap." },
+  { q: 'Can I update my listing after submitting?', a: "Email us at support@workflowstacks.com and we'll update it for you. Self-serve editing is on the roadmap." },
   { q: 'I applied — what happens now?', a: "You'll get an email once we've reviewed it. Nothing to do in the meantime except make sure your repo (if you have one) is public with a clear README." },
 ]
 

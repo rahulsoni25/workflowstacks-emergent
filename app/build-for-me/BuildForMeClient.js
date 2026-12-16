@@ -32,6 +32,10 @@ export default function BuildForMeClient() {
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search)
+      // A link that names the job (`?goal=Set up the Rank Tracker tool for me`)
+      // arrives with that job already written in the box.
+      const linkedGoal = (params.get('goal') || '').trim().slice(0, 500)
+      if (linkedGoal) setForm((f) => ({ ...f, goal: f.goal || linkedGoal }))
       if (params.get('tier') !== 'enterprise') return
       setEnterprise(true)
       setForm((f) => ({ ...f, goal: f.goal || ENTERPRISE_GOAL, budget: f.budget || TOP_BUDGET }))

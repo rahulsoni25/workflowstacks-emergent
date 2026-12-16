@@ -36,6 +36,7 @@ const NAV_GROUPS = [
     label: 'Premium',
     items: [
       { href: '/grade', label: 'Website Grader', note: 'Free SEO, AEO and GEO score for any site' },
+      { href: '/cx-scan', label: 'Customer Experience Scan', note: 'An AI mystery shopper for your website' },
       { href: '/tools', label: 'Premium Tools', note: 'Paid, one-time automations' },
       { href: '/templates', label: 'Workflow Templates', note: 'Free, working n8n automations' },
       { href: '/automate', label: 'What to Automate', note: 'The job you want done, and the workflow for it' },

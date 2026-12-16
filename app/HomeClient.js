@@ -354,7 +354,10 @@ export default function HomeClient({ initialSkills = [], initialStats = null, ho
   }
 
   // ----- derived for render -----
-  const alts = results.slice(1, 3)
+  // The alternatives are the other results, whichever one is on the card —
+  // picking an alternative must not make the original match disappear.
+  const alts = results.filter((r) => skillKey(r) !== skillKey(agent)).slice(0, 4)
+  const isTopMatch = !agent || !results.length || skillKey(results[0]) === skillKey(agent)
   const found = !searching && !!agent
   const noMatch = !searching && !agent && step === 2
   const useCase = skillUseCase(agent)
@@ -498,7 +501,7 @@ export default function HomeClient({ initialSkills = [], initialStats = null, ho
               {found && (
                 <div className="flex flex-col gap-3.5">
                   <Mono className="text-[13px] text-text-muted">
-                    Best match · {matchTokens.length ? `matched "${matchTokens.slice(0, 4).join('", "')}"` : 'closest by popularity and guide quality'}
+                    {isTopMatch ? 'Best match' : 'Your pick'} · {matchTokens.length ? `matched "${matchTokens.slice(0, 4).join('", "')}"` : 'closest by popularity and guide quality'}
                   </Mono>
 
                   <article className="flex flex-col gap-5 rounded-2xl border border-[#C6F24E] bg-[#101314] p-5 shadow-[0_0_0_1px_rgba(198,242,78,0.15),0_24px_60px_-30px_rgba(198,242,78,0.25)] sm:p-7">
@@ -526,7 +529,7 @@ export default function HomeClient({ initialSkills = [], initialStats = null, ho
                     <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[10px] border border-[#262B2D] bg-[#262B2D] sm:grid-cols-4">
                       <StatCell value={`★ ${fmt(agent.github_stars)}`} label="GitHub stars" />
                       <StatCell value={`⑂ ${fmt(agent.github_forks)}`} label="forks" />
-                      <StatCell value={health !== null ? `${health}/10` : '—'} label="guide quality" />
+                      <StatCell value={health !== null ? `${health}/10` : 'Not scored'} label="guide quality" />
                       <StatCell value={isPaid(agent) ? `$${Number(agent.price)}` : 'Free'} label={isPaid(agent) ? 'one-time' : 'open-source'} />
                     </div>
 
@@ -570,7 +573,7 @@ export default function HomeClient({ initialSkills = [], initialStats = null, ho
                         }}
                         className="flex-1 rounded-[10px] border-0 bg-[#C6F24E] p-4 text-base font-bold text-[#0A0C0D] hover:bg-[#A6D62E] active:scale-[.98]"
                       >
-                        Install this agent →
+                        Install this →
                       </button>
                       <Link
                         href={`/skills/${skillKey(agent)}`}

@@ -11,6 +11,7 @@ const PILLARS = [
   ['aeo', 'AEO', 'Answer engines'],
   ['geo', 'GEO', 'AI engines'],
 ]
+const TYPES = { best: 'choosing a provider', compare: 'comparing options', price: 'price', problem: 'a problem to solve', local: 'near me' }
 const EFFORT = { quick: 'under a day', medium: 'days to weeks', long: 'months' }
 const tone = (n) => (n == null ? 'text-text-muted' : n >= 80 ? 'text-[#C6F24E]' : n >= 60 ? 'text-amber-300' : 'text-rose-400')
 const bar = (n) => (n == null ? 'bg-slate-600' : n >= 80 ? 'bg-[#C6F24E]' : n >= 60 ? 'bg-amber-300' : 'bg-rose-400')
@@ -155,6 +156,27 @@ export default function GradeClient({ priceUsd }) {
             </CardContent>
           </Card>
 
+          {report.geo && (
+            <Card className="bg-slate-900/60 border-slate-700/50 mb-6">
+              <CardContent className="py-6">
+                <div className="flex items-baseline justify-between gap-3 mb-1">
+                  <h2 className="text-white font-bold">Generative engine readiness</h2>
+                  <span className={`text-2xl font-bold ${tone(report.geo.score)}`}>{report.geo.score ?? 'n/a'}</span>
+                </div>
+                <p className="text-sm text-text-secondary mb-5">The five things ChatGPT, Perplexity, Gemini and Google AI Overviews need before they can use your site as a source.</p>
+                <ul className="space-y-4">
+                  {report.geo.dims.map((d) => (
+                    <li key={d.key}>
+                      <div className="flex justify-between gap-3 text-sm"><span className="text-white">{d.name}</span><span className={`font-semibold ${tone(d.score)}`}>{d.score ?? 'n/a'}</span></div>
+                      <div className="h-1.5 rounded bg-slate-800 my-1"><div className={`h-1.5 rounded ${bar(d.score)}`} style={{ width: `${d.score ?? 0}%` }} /></div>
+                      <p className="text-xs text-text-muted">{d.question}{d.weakCount > 0 ? (d.weakest.length ? ` Weak: ${d.weakest.join('; ')}${d.weakCount > d.weakest.length ? `, and ${d.weakCount - d.weakest.length} more` : ''}.` : ` ${d.weakCount} weak ${d.weakCount === 1 ? 'check' : 'checks'}.`) : ''}</p>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          )}
+
           {!report.paid && report.fixes.length === 0 && report.fixCount > 0 && (
             <Card className="bg-slate-900/60 border-slate-700/50 mb-6">
               <CardContent className="py-6">
@@ -225,12 +247,29 @@ export default function GradeClient({ priceUsd }) {
                       <span className={`text-2xl font-bold mr-2 ${report.ai.namedIn ? 'text-[#C6F24E]' : 'text-rose-400'}`}>{report.ai.namedIn} of {report.ai.total}</span>
                       answers named {report.ai.brand}{report.ai.category ? ` (${report.ai.category}${report.ai.location ? ', ' + report.ai.location : ''})` : ''}.
                     </p>
+                    {report.ai.appearanceRate != null && (
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                        {[
+                          ['Appearance rate', report.ai.appearanceRate + '%', 'answers that name you'],
+                          ['Share of voice', report.ai.shareOfVoice + '%', 'of all brand mentions'],
+                          ['Position', report.ai.rank ? `${report.ai.rank} of ${report.ai.brandsNamed}` : 'not named', 'among brands named'],
+                          ['Known by name', report.ai.recognised == null ? 'n/a' : report.ai.recognised ? 'Yes' : 'No', 'when asked directly'],
+                        ].map(([label, value, note]) => (
+                          <div key={label} className="rounded-md border border-slate-700/50 p-3">
+                            <p className="text-xs text-text-muted">{label}</p>
+                            <p className="text-lg font-bold text-white">{value}</p>
+                            <p className="text-xs text-text-muted">{note}</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {report.ai.recognition && <p className="text-sm text-text-secondary mb-4">What the model says about you: <span className="text-text-muted">{report.ai.recognition}</span> <span className="text-xs text-text-muted">(Check this against the facts; models get details wrong.)</span></p>}
                     <ul className="space-y-3 mb-4">
                       {report.ai.prompts.filter((p) => p.answered).map((p, i) => (
                         <li key={i} className="flex gap-2.5 text-sm">
                           {p.named ? <Check className="w-4 h-4 mt-0.5 text-[#C6F24E] flex-shrink-0" /> : <X className="w-4 h-4 mt-0.5 text-rose-400 flex-shrink-0" />}
                           <div className="min-w-0">
-                            <p className="text-text-secondary">{p.q}</p>
+                            <p className="text-text-secondary">{p.q}{p.type && TYPES[p.type] ? <span className="text-xs text-text-muted"> · {TYPES[p.type]}</span> : null}</p>
                             {p.others.length > 0 && <p className="text-xs text-text-muted">Named instead: {p.others.join(', ')}</p>}
                           </div>
                         </li>
@@ -243,6 +282,27 @@ export default function GradeClient({ priceUsd }) {
                     <p className="text-xs text-text-muted">Model: {report.ai.model}, answering from what it learned in training, with no web search. It shows whether AI models know your brand. It is not a live reading of ChatGPT, Perplexity or Gemini, and answers vary between runs.</p>
                   </>
                 )}
+              </CardContent>
+            </Card>
+          )}
+
+          {report.pages?.length > 0 && (
+            <Card className="bg-slate-900/60 border-slate-700/50 mb-6">
+              <CardContent className="py-6">
+                <h2 className="text-white font-bold mb-1">{report.paid ? 'Citation readiness, page by page' : 'Your least citable page'}</h2>
+                <p className="text-sm text-text-secondary mb-4">Each page scored on ten things an AI answer needs before it can quote it: a direct answer, structure, schema, an author, a date, numbers and sources.{!report.paid && report.pageCount > 1 ? ` The full report scores all ${report.pageCount} pages read.` : ''}</p>
+                <ul className="divide-y divide-slate-800">
+                  {report.pages.map((p) => (
+                    <li key={p.path} className="py-3 flex gap-4">
+                      <span className={`text-xl font-bold w-10 flex-shrink-0 ${tone(p.score)}`}>{p.score}</span>
+                      <div className="min-w-0">
+                        <p className="text-sm text-white break-all">{p.path}</p>
+                        {p.missing.length > 0 && <p className="text-xs text-text-muted">Missing: {p.missing.join(', ')}</p>}
+                        {p.partial.length > 0 && <p className="text-xs text-text-muted">Partly there: {p.partial.join(', ')}</p>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </CardContent>
             </Card>
           )}

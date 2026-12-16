@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import Link from 'next/link'
+import { formatDate } from '@/lib/format-date'
 import { motion } from 'framer-motion'
 import CodeflowCard from './CodeflowCard'
 import AddToClaude from '@/components/AddToClaude'
@@ -72,7 +73,7 @@ export default function SkillDetailClient({ skill, sourceSpec, codeflow = null, 
       <header className="border-b border-teal-500/10 bg-slate-950/80 backdrop-blur-xl">
         <div className="container mx-auto px-4 py-4">
           <Link href="/skills">
-            <Button variant="ghost" className="text-text-secondary hover:text-white hover:bg-white/5">
+            <Button variant="ghost" className="min-h-[40px] text-text-secondary hover:text-white hover:bg-white/5">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Skills
             </Button>
@@ -164,10 +165,14 @@ export default function SkillDetailClient({ skill, sourceSpec, codeflow = null, 
                   )}
                   {skill.last_updated && (
                     <span className="flex items-center gap-1.5 text-sm bg-slate-800/60 border border-slate-700/50 rounded-full px-3 py-1 text-text-secondary">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />Updated {new Date(skill.last_updated).toLocaleDateString('en-US')}
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />Repo updated {formatDate(skill.last_updated)}
                     </span>
                   )}
-                  <span className="flex items-center gap-1.5 text-sm text-emerald-300">100% free · open source</span>
+                  {/* The listing and the code are free; running the tool may not
+                      be. Say both, so this never contradicts the cost chip. */}
+                  <span className="flex items-center gap-1.5 text-sm text-emerald-300">
+                    Free to get · open source{skill.explainer?.cost_to_run && !/^free$/i.test(String(skill.explainer.cost_to_run).trim()) ? ` · running it: ${String(skill.explainer.cost_to_run).replace(/^./, (c) => c.toLowerCase())}` : ''}
+                  </span>
                 </div>
 
                 <Separator className="bg-slate-700/50" />
@@ -453,7 +458,7 @@ export default function SkillDetailClient({ skill, sourceSpec, codeflow = null, 
                   </>
                 ) : (
                   <Button onClick={() => skill.github_url && window.open(skill.github_url, '_blank')} className="w-full bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white shadow-lg shadow-teal-500/20" size="lg">
-                    <Github className="w-4 h-4 mr-2" />Get it Free on GitHub
+                    <Github className="w-4 h-4 mr-2" />View source on GitHub
                   </Button>
                 )}
                 <Link href={`/builder?skill=${skill.id}`} className="block">
@@ -461,8 +466,8 @@ export default function SkillDetailClient({ skill, sourceSpec, codeflow = null, 
                     <Zap className="w-4 h-4 mr-2" />Use in Agent Builder
                   </Button>
                 </Link>
-                {/* Hidden when the premium CTA above already points at github_url. */}
-                {skill.github_url && !(skill.is_premium && (skill.source_url || skill.github_url) === skill.github_url) && (
+                {/* Only for a premium listing whose buy link is elsewhere; a free listing already has the GitHub button above. */}
+                {skill.github_url && skill.is_premium && (skill.source_url || skill.github_url) !== skill.github_url && (
                   <Button variant="outline" className="w-full border-slate-600 text-text-secondary hover:bg-white/5" onClick={() => window.open(skill.github_url, '_blank')}>
                     <Github className="w-4 h-4 mr-2" />View on GitHub
                   </Button>
@@ -476,7 +481,7 @@ export default function SkillDetailClient({ skill, sourceSpec, codeflow = null, 
                 <div className="flex items-start gap-3"><User className="w-5 h-5 text-text-muted mt-0.5" /><div><div className="text-sm text-text-muted">Creator</div><div className="text-white font-medium">{skill.creator}</div></div></div>
                 {skill.language && <div className="flex items-start gap-3"><Code2 className="w-5 h-5 text-text-muted mt-0.5" /><div><div className="text-sm text-text-muted">Language</div><div className="text-white font-medium">{skill.language}</div></div></div>}
                 <div className="flex items-start gap-3"><Package className="w-5 h-5 text-text-muted mt-0.5" /><div><div className="text-sm text-text-muted">Category</div><div className="text-white font-medium">{skill.category}</div></div></div>
-                {skill.created_at && <div className="flex items-start gap-3"><Calendar className="w-5 h-5 text-text-muted mt-0.5" /><div><div className="text-sm text-text-muted">Published</div><div className="text-white font-medium">{new Date(skill.created_at).toLocaleDateString('en-US')}</div></div></div>}
+                {skill.created_at && <div className="flex items-start gap-3"><Calendar className="w-5 h-5 text-text-muted mt-0.5" /><div><div className="text-sm text-text-muted">Published</div><div className="text-white font-medium">{formatDate(skill.created_at)}</div></div></div>}
                 <div className="mt-4 p-3 bg-teal-500/5 border border-teal-500/15 rounded-lg">
                   <p className="text-text-muted text-xs">Are you the creator of this tool? {/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(skill.creator || '') && skill.github_url ? (
                     // A button, not a link: crawlers must not be handed ~2k
