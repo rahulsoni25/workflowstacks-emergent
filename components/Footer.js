@@ -8,6 +8,17 @@ import { DESCRIPTION } from '@/lib/positioning'
 // deliberately shorter three-group version for first-time visitors. Every
 // destination dropped from the header stays reachable from here.
 const footerLinks = {
+  // Main product. Static landing pages served by a rewrite (see LANDING_PAGES
+  // in next.config.js), so they are plain anchors, not client-side <Link>s.
+  aiAvatars: {
+    title: 'AI Avatars',
+    links: [
+      { label: 'AI Avatar Videos', href: '/ai-avatar', plain: true },
+      { label: 'AI Avatar Use Cases', href: '/ai-avatar/use-cases', plain: true },
+      { label: 'Print That Talks', href: '/print-that-talks', plain: true },
+      { label: 'Talking Menus', href: '/talking-menus', plain: true },
+    ]
+  },
   templatesAndTools: {
     title: 'Templates & Tools',
     links: [
@@ -64,8 +75,6 @@ const footerLinks = {
       { label: 'Enterprise', href: '/enterprise' },
       // Static landing page served by a rewrite (see LANDING_PAGES in next.config.js),
       // so it is a plain anchor rather than a client-side <Link>.
-      { label: 'AI Avatar Studio', href: '/ai-avatar', plain: true },
-      { label: 'AI Avatar Use Cases', href: '/ai-avatar/use-cases', plain: true },
       { label: 'Case Studies', href: '/case-studies', plain: true },
       { label: 'API Docs', href: '/docs' },
       { label: 'Terms', href: '/terms' },
@@ -123,7 +132,7 @@ export default function Footer() {
         </div>
 
         {/* Link Columns */}
-        <nav className="grid flex-1 gap-8 text-sm sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5" aria-label="Footer navigation">
+        <nav className="grid flex-1 gap-8 text-sm sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6" aria-label="Footer navigation">
           {Object.values(footerLinks).map((section) => (
             <div key={section.title}>
               <h4 className="mb-4 text-text-muted font-mono text-xs uppercase tracking-wider">

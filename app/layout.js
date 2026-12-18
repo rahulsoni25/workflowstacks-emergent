@@ -73,6 +73,16 @@ export default function RootLayout({ children }) {
     url: SITE_URL,
     logo: `${SITE_URL}/icon.svg`,
     sameAs: ['https://github.com/rahulsoni25/workflowstacks-emergent'],
+    parentOrganization: { '@type': 'Organization', name: 'FluoDigital' },
+    // Ties the avatar and print products to the brand for answer engines.
+    makesOffer: [
+      ['AI Avatar Videos', '/ai-avatar'],
+      ['Print That Talks', '/print-that-talks'],
+      ['Talking Menus', '/talking-menus'],
+    ].map(([name, path]) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name, url: `${SITE_URL}${path}` },
+    })),
   }
 
   // Note: FAQPage schema is intentionally NOT global — it lives on the homepage
