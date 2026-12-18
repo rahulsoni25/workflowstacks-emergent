@@ -43,7 +43,7 @@ import {
 
 const AVATAR_PRODUCTS = [
   { href: '/ai-avatar', title: 'AI Avatar Videos', text: 'Founder videos every week, scripted, produced and published for you. No filming after the first session.' },
-  { href: '/ai-avatar/use-cases', title: 'AI Avatar Use Cases', text: 'Seven finished examples, from a car workshop to a food truck, each with its video.' },
+  { href: '/ai-avatar/use-cases', title: 'AI Avatar Use Cases', text: 'Eight finished examples, from a car workshop to a bakery, each with its video.' },
   { href: '/print-that-talks', title: 'Print That Talks', text: 'A QR code on your card, menu or packaging. Customers scan it and a short video plays.' },
   { href: '/talking-menus', title: 'Talking Menus', text: 'A QR video menu with your chef on every table, allergen filters and orders by WhatsApp.' },
 ]
