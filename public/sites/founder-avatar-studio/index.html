@@ -193,6 +193,11 @@
   /* a 16:9 player on a phone is short, so its button shrinks (still above the 44px target) */
   @media(max-width:719px){ .screen .play{width:52px; height:52px} .screen .play svg{width:18px; height:18px} }
 
+  .films-h{font-size:clamp(20px,2.4vw,26px); text-align:center; margin-top:56px}
+  .reel{display:grid; gap:36px; justify-content:center; grid-template-columns:min(300px,78vw); margin-top:28px}
+  @media(min-width:720px){ .reel{grid-template-columns:repeat(2,300px); gap:48px} }
+  .reel .stage{position:relative; top:auto; width:100%}
+
   .samples{display:grid; gap:18px; grid-template-columns:1fr; margin-top:34px}
   @media(min-width:720px){ .samples{grid-template-columns:repeat(3,1fr)} }
   .sample{background:var(--surface); border:1px solid var(--line); border-radius:3px; overflow:hidden; display:flex; flex-direction:column}
@@ -398,6 +403,29 @@
           </div>
           <div class="slate"><span>9:16</span><span>0:41</span><span>With sound</span></div>
           <figcaption><b>The same film, cut for the phone.</b> For Reels, Shorts and Status.</figcaption>
+        </figure>
+      </div>
+      <h3 class="films-h">New from Al Meeraj</h3>
+      <div class="reel">
+        <figure class="stage">
+          <div class="phone">
+            <div class="player" style="--px:80%;--py:46%">
+              <video data-name="al-meeraj-ceramic-coating" src="/sites/founder-avatar-studio/use-cases/al-meeraj-ceramic-coating.mp4" poster="/sites/founder-avatar-studio/use-cases/al-meeraj-ceramic-coating.jpg" width="576" height="1024" preload="none" playsinline controls aria-label="Why your car needs ceramic coating, presented by D.K. Singh's AI digital twin"></video>
+              <button class="play" type="button" hidden aria-label="Play: Why your car needs ceramic coating, 54 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l15-8.5z"/></svg></button>
+            </div>
+          </div>
+          <div class="slate"><span>9:16</span><span>0:54</span><span>With sound</span></div>
+          <figcaption><b>Why your car needs ceramic coating.</b> Heat, dust and sun, and how a coating helps.</figcaption>
+        </figure>
+        <figure class="stage">
+          <div class="phone">
+            <div class="player" style="--px:82%;--py:50%">
+              <video data-name="al-meeraj-the-scratch" src="/sites/founder-avatar-studio/use-cases/al-meeraj-the-scratch.mp4" poster="/sites/founder-avatar-studio/use-cases/al-meeraj-the-scratch.jpg" width="576" height="1024" preload="none" playsinline controls aria-label="The Scratch, presented by D.K. Singh's AI digital twin"></video>
+              <button class="play" type="button" hidden aria-label="Play: The Scratch, 55 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l15-8.5z"/></svg></button>
+            </div>
+          </div>
+          <div class="slate"><span>9:16</span><span>0:55</span><span>With sound</span></div>
+          <figcaption><b>The Scratch.</b> Car scratched? What owners worry about, answered.</figcaption>
         </figure>
       </div>
       <p class="section-body"><a class="btn btn-ghost" href="/ai-avatar/use-cases#al-meeraj-auto">Watch more Al Meeraj videos</a></p>
