@@ -119,7 +119,7 @@ export default function HelpPage() {
           <CardContent>
             <p className="text-text-secondary">
               Stuck, or a question about a purchase or a listing? Email{' '}
-              <a href="mailto:support@workflowstacks.com" className="text-[#C6F24E] underline underline-offset-2 hover:text-[#A6D62E]">support@workflowstacks.com</a>.
+              <a href="mailto:rahul@workflowstacks.com" className="text-[#C6F24E] underline underline-offset-2 hover:text-[#A6D62E]">rahul@workflowstacks.com</a>.
             </p>
           </CardContent>
         </Card>
