@@ -30,3 +30,12 @@ Sign-in: https://claude.com/docs/connectors/building/lazy-authentication
   `oauth_grants.expires_at` would remove them; the privacy text says they may remain.
 - Callback addresses other than Anthropic's and local ones are allowed one exact
   address at a time (`EXACT_REDIRECTS` in `app/api/oauth/register/route.js`).
+
+## Preview builds on 2026-12-25
+
+Two builds of this branch failed after about 20 seconds (300a5f0, e321f9c). The same
+site files then built on the first try from `preview/build-check` (fe3d8cc), and an
+earlier branch had one failure of the same kind (46feddf). So the failures come and go.
+The logs need the owner's Vercel login. One suspect, not confirmed, is the download of
+Google Fonts during the build (`next/font/google` in `app/layout.js`). If a release
+fails this way, the live site stays as it was, and running the build again is enough.
