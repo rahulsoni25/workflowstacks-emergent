@@ -134,7 +134,7 @@ export default function BundleSalesClient({ bundle }) {
         {state === 'error' && <p className="text-sm text-amber-400 mt-3 text-center">{error}</p>}
         <p className="mt-3 text-center text-xs text-text-muted">
           Question before you buy, or a problem after?{' '}
-          <a href="mailto:support@workflowstacks.com" className="inline-block py-1 underline underline-offset-2 hover:text-white">support@workflowstacks.com</a>
+          <a href="mailto:rahul@workflowstacks.com" className="inline-block py-1 underline underline-offset-2 hover:text-white">rahul@workflowstacks.com</a>
         </p>
 
         <Card className="bg-gradient-to-br from-teal-500/10 to-transparent border-teal-500/25 mt-6">

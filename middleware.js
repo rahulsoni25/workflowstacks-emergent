@@ -5,6 +5,7 @@ import { getMcpServer } from '@/lib/mcp-servers'
 import { getSlashCommand } from '@/lib/commands'
 import { getBundle } from '@/lib/bundles'
 import { getKit } from '@/lib/kits'
+import { getGuide } from '@/lib/guides'
 import { SITE_URL as BASE } from '@/lib/site-url'
 import { slugifyName } from '@/lib/collections'
 
@@ -60,6 +61,7 @@ const STATIC_LOOKUPS = {
   commands: (slug) => getSlashCommand(slug),
   bundles: (slug) => getBundle(slug),
   kits: (slug) => getKit(slug),
+  guides: (slug) => getGuide(slug),
 }
 
 const LABELS = {
@@ -69,6 +71,7 @@ const LABELS = {
   commands: 'Command',
   bundles: 'Bundle',
   kits: 'Kit',
+  guides: 'Guide',
 }
 
 function notFoundResponse(label) {
@@ -94,7 +97,7 @@ export async function middleware(request) {
 
   // Only fires for exactly one slug segment — leaves nested routes like
   // /bundles/[slug]/unlock untouched.
-  const staticMatch = pathname.match(/^\/(automate|mcp|templates|commands|bundles|kits)\/([^/?#]+)\/?$/)
+  const staticMatch = pathname.match(/^\/(automate|mcp|templates|commands|bundles|kits|guides)\/([^/?#]+)\/?$/)
   if (staticMatch) {
     const [, type, slug] = staticMatch
     if (!STATIC_LOOKUPS[type](slug)) {
@@ -143,5 +146,5 @@ export async function middleware(request) {
 
 // Only run the middleware for these paths — every other request skips it.
 export const config = {
-  matcher: ['/skills/:path*', '/packs/:path*', '/playbooks/:path*', '/personas/:path*', '/automate/:path*', '/mcp/:path*', '/templates/:path*', '/commands/:path*', '/bundles/:path*', '/kits/:path*'],
+  matcher: ['/skills/:path*', '/packs/:path*', '/playbooks/:path*', '/personas/:path*', '/automate/:path*', '/mcp/:path*', '/templates/:path*', '/commands/:path*', '/bundles/:path*', '/kits/:path*', '/guides/:path*'],
 }

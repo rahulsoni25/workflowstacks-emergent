@@ -8,6 +8,7 @@ import { SLASH_COMMANDS } from '../lib/commands'
 import { INSTALL_TARGET_SLUGS } from '../lib/install-targets'
 import { passesSkillGate, skillPriority, SKILL_GATE_PROJECTION, SKILL_GATE_QUERY, skillLastModified } from '@/lib/skill-gate'
 import { SITE_URL as BASE } from '@/lib/site-url'
+import { GUIDE_LIST } from '../lib/guides'
 
 // --- Why this file gates skill pages -----------------------------------
 // Google Search Console (2026-07-29) reported 1,450 URLs "Discovered –
@@ -40,7 +41,7 @@ import { SITE_URL as BASE } from '@/lib/site-url'
 
 // Static, indexable routes
 const STATIC_ROUTES = [
-  '', '/skills', '/discover', '/problems', '/deals', '/partner', '/members', '/join', '/community', '/packs', '/playbooks', '/personas', '/builder', '/upload', '/build-for-me',
+  '', '/skills', '/deals', '/partner', '/packs', '/playbooks', '/personas', '/builder', '/build-for-me',
   '/templates',
   ...Object.keys(TEMPLATES).map((slug) => `/templates/${slug}`),
   '/tools',
@@ -54,6 +55,7 @@ const STATIC_ROUTES = [
   ...Object.keys(MCP_SERVERS).map((slug) => `/mcp/${slug}`),
   '/commands',
   ...Object.keys(SLASH_COMMANDS).map((slug) => `/commands/${slug}`),
+  '/guides',
   '/blog',
   // Growth surfaces: the public Hot list, the digest archive, and one
   // "best of" roundup per catalog category (each links 20+ skill pages).
@@ -64,9 +66,11 @@ const STATIC_ROUTES = [
   ...INSTALL_TARGET_SLUGS.map((slug) => `/for/${slug}`),
   '/learn', '/learn/how-it-works', '/learn/agents', '/learn/skills',
   '/learn/mcp', '/learn/creators', '/learn/security', '/learn/resources',
-  '/about', '/docs', '/help', '/enterprise', '/founder-launch', '/pricing', '/grade', '/cx-scan',
+  '/about', '/docs', '/help', '/enterprise', '/pricing', '/grade', '/cx-scan',
   '/privacy', '/terms',
-  '/submit',
+  // Left out on purpose: sign-up and form pages (/join, /upload, /submit,
+  // /members, /community, /problems, /discover, /founder-launch). They stay live
+  // and linked, but nobody searches for them.
   // Standalone landing pages served from public/sites/ (see LANDING_PAGES in
   // next.config.js). Original, hand-built pages, so they rank with templates.
   '/ai-avatar', '/ai-avatar/use-cases', '/print-that-talks', '/talking-menus',
@@ -95,6 +99,14 @@ export default async function sitemap() {
     url: `${BASE}${path}`,
     changeFrequency: path === '' || path === '/skills' || path === '/hot' ? 'daily' : path === '/submit' ? 'monthly' : 'weekly',
     priority: priorityFor(path),
+  }))
+
+  // Hand-written guides, with the date each was last checked.
+  const guideEntries = GUIDE_LIST.map((g) => ({
+    url: `${BASE}/guides/${g.slug}`,
+    lastModified: new Date(g.updated || g.published),
+    changeFrequency: 'monthly',
+    priority: 0.9,
   }))
 
   // Dynamic per-skill detail pages (published only), filtered by the gate.
@@ -163,24 +175,10 @@ export default async function sitemap() {
     console.error('[sitemap] collection entries unavailable:', e?.message || e)
   }
 
-  // Crawlable catalog pagination (/skills/page/N). These are the link path
-  // to every published skill regardless of the gate above; listing them here
-  // just tells Google the chain exists. Count comes from the API's `total`.
-  let pageEntries = []
-  try {
-    const res = await fetch(`${BASE}/api/skills?limit=1`, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(10_000) })
-    if (res.ok) {
-      const total = (await res.json()).total || 0
-      const pages = Math.ceil(total / 48)
-      pageEntries = Array.from({ length: Math.max(0, pages - 1) }, (_, i) => ({
-        url: `${BASE}/skills/page/${i + 2}`,
-        changeFrequency: 'weekly',
-        priority: 0.4,
-      }))
-    }
-  } catch (e) {
-    console.error('[sitemap] catalog page entries unavailable:', e?.message || e)
-  }
+  // /skills/page/N is deliberately not listed (removed 2026-12-25). Those 51
+  // pages are linked from /skills, so crawlers can still follow the chain, but
+  // submitting them asked a site with almost no crawl allowance to spend it on
+  // lists instead of on the pages below.
 
   // Archived Monday issues (/newsletter/<date>). Each one is a dated page of
   // ranked skills — they rank for the skill names they carry.
@@ -200,5 +198,5 @@ export default async function sitemap() {
     console.error('[sitemap] newsletter issue entries unavailable:', e?.message || e)
   }
 
-  return [...staticEntries, ...blogEntries, ...collectionEntries, ...issueEntries, ...pageEntries, ...skillEntries]
+  return [...staticEntries, ...guideEntries, ...blogEntries, ...collectionEntries, ...issueEntries, ...skillEntries]
 }

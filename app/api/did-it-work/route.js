@@ -60,7 +60,7 @@ export async function GET(request) {
     // sendEmail adds the List-Unsubscribe headers and returns { ok, error }.
     // dw_asked is only set on a successful send, so a failure is retried
     // on the next run instead of silently counted.
-    const r = await sendEmail({ to: sub.email, from: 'WorkflowStacks <hello@workflowstacks.com>', subject: 'Did the template work for you?', html })
+    const r = await sendEmail({ to: sub.email, from: 'WorkflowStacks <hello@workflowstacks.com>', replyTo: 'rahul@workflowstacks.com', subject: 'Did the template work for you?', html })
     if (r.ok) {
       await db.collection('subscribers').updateOne({ _id: sub._id }, { $set: { dw_asked: true, dw_token: token, dw_asked_at: new Date() } })
       sent += 1

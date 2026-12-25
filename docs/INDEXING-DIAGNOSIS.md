@@ -5,6 +5,30 @@ Written 2026-10-20 from the repository, the weekly Search Console reports in
 live site could not be fetched from the session that wrote this, so every
 number below has a file reference.
 
+## Update 2026-12-25: every page checked
+
+First full check, one Search Console URL inspection per page
+(`reports/seo/daily/2026-12-25.json`).
+
+- **1 of our own 187 pages is in Google**, the homepage. 0 of 80 skill pages
+  sampled are.
+- **141 of the 187 are "unknown to Google"**, including `/ai-avatar`,
+  `/ai-avatar/use-cases`, `/print-that-talks` and `/talking-menus`. Google
+  downloaded the sitemap on 24 Dec with no errors, so it has the addresses and
+  is not using them.
+- 44 were crawled and refused. 37 of those crawls date from July and August.
+  The other 7 are all from 7 Dec: section pages and two tool pages.
+- `/skills/facebook-ads-analyzer`, the only catalog page Google still shows,
+  was serving `noindex`, because it failed our own gate.
+- All 959 indexable skill pages carry 600 to about 1,000 characters of our own
+  text, median 696.
+
+Changed as a result: the skill gate (959 pages down to about 80), pagination and
+form pages out of the sitemap (1,196 URLs to about 260), menu links in the HTML
+on every page, `/guides`, and an open path for AI assistants to the SKILL.md
+addresses that llms.txt gives them. What code cannot change is that almost no
+other site links here.
+
 ## 1. What Google has actually done
 
 | Date | Search Console | Source |

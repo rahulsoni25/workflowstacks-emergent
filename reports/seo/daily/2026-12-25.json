@@ -1,0 +1,2509 @@
+{
+ "date": "2026-12-25",
+ "generated_at": "2026-12-25T10:01:48.650Z",
+ "goal_visits_per_month": 10000,
+ "visits": {
+  "connected": false,
+  "reason": "Unknown action \"visits\""
+ },
+ "google": {
+  "week": {
+   "site_url": "sc-domain:workflowstacks.com",
+   "window": {
+    "startDate": "2026-12-17",
+    "endDate": "2026-12-23"
+   },
+   "previous_window": {
+    "startDate": "2026-12-10",
+    "endDate": "2026-12-16"
+   },
+   "lag_days": 2,
+   "totals": {
+    "clicks": 1,
+    "impressions": 10,
+    "ctr": 10,
+    "position": 2.6
+   },
+   "change_pct": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null
+   },
+   "daily": [
+    {
+     "date": "2026-12-17",
+     "clicks": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 3.7
+    },
+    {
+     "date": "2026-12-18",
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 2
+    },
+    {
+     "date": "2026-12-19",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-12-20",
+     "clicks": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 1.7
+    },
+    {
+     "date": "2026-12-21",
+     "clicks": 1,
+     "impressions": 1,
+     "ctr": 100,
+     "position": 1
+    },
+    {
+     "date": "2026-12-22",
+     "clicks": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 3.5
+    },
+    {
+     "date": "2026-12-23",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    }
+   ]
+  },
+  "month": {
+   "site_url": "sc-domain:workflowstacks.com",
+   "window": {
+    "startDate": "2026-11-26",
+    "endDate": "2026-12-23"
+   },
+   "previous_window": {
+    "startDate": "2026-10-29",
+    "endDate": "2026-11-25"
+   },
+   "lag_days": 2,
+   "totals": {
+    "clicks": 4,
+    "impressions": 28,
+    "ctr": 14.29,
+    "position": 10.4
+   },
+   "change_pct": {
+    "clicks": 300,
+    "impressions": -20,
+    "ctr": 400,
+    "position": 68
+   },
+   "daily": [
+    {
+     "date": "2026-11-26",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-11-27",
+     "clicks": 1,
+     "impressions": 4,
+     "ctr": 25,
+     "position": 15.3
+    },
+    {
+     "date": "2026-11-28",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-11-29",
+     "clicks": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 25
+    },
+    {
+     "date": "2026-11-30",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-12-01",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-12-02",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-12-03",
+     "clicks": 1,
+     "impressions": 3,
+     "ctr": 33.33,
+     "position": 15
+    },
+    {
+     "date": "2026-12-04",
+     "clicks": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 24
+    },
+    {
+     "date": "2026-12-05",
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 1
+    },
+    {
+     "date": "2026-12-06",
+     "clicks": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 2
+    },
+    {
+     "date": "2026-12-07",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-12-08",
+     "clicks": 1,
+     "impressions": 1,
+     "ctr": 100,
+     "position": 2
+    },
+    {
+     "date": "2026-12-09",
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 5
+    },
+    {
+     "date": "2026-12-10",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-12-11",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-12-12",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-12-13",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-12-14",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-12-15",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-12-16",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-12-17",
+     "clicks": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 3.7
+    },
+    {
+     "date": "2026-12-18",
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 2
+    },
+    {
+     "date": "2026-12-19",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    },
+    {
+     "date": "2026-12-20",
+     "clicks": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 1.7
+    },
+    {
+     "date": "2026-12-21",
+     "clicks": 1,
+     "impressions": 1,
+     "ctr": 100,
+     "position": 1
+    },
+    {
+     "date": "2026-12-22",
+     "clicks": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 3.5
+    },
+    {
+     "date": "2026-12-23",
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    }
+   ]
+  },
+  "queries_28d": [],
+  "pages_28d": [
+   {
+    "key": "https://workflowstacks.com/",
+    "clicks": 4,
+    "impressions": 28,
+    "ctr": 14.29,
+    "position": 10.4
+   },
+   {
+    "key": "https://workflowstacks.com/skills/facebook-ads-analyzer",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 3
+   }
+  ],
+  "countries_28d": [
+   {
+    "key": "ind",
+    "clicks": 4,
+    "impressions": 8,
+    "ctr": 50,
+    "position": 3.8
+   },
+   {
+    "key": "are",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 1
+   },
+   {
+    "key": "arg",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 61
+   },
+   {
+    "key": "bra",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 1
+   },
+   {
+    "key": "fra",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 3
+   },
+   {
+    "key": "hkg",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 1
+   },
+   {
+    "key": "ken",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 29
+   },
+   {
+    "key": "twn",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 5.5
+   },
+   {
+    "key": "ukr",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 3
+   },
+   {
+    "key": "usa",
+    "clicks": 0,
+    "impressions": 9,
+    "ctr": 0,
+    "position": 10.3
+   }
+  ],
+  "sitemaps": [
+   {
+    "path": "https://workflowstacks.com/sitemap.xml",
+    "last_submitted": "2026-07-22T15:13:00.402Z",
+    "last_downloaded": "2026-12-24T22:43:48.229Z",
+    "pending": false,
+    "errors": 0,
+    "warnings": 0,
+    "contents": [
+     {
+      "type": "web",
+      "submitted": 1196,
+      "indexed": 0
+     }
+    ]
+   }
+  ]
+ },
+ "bing": {
+  "connected": false
+ },
+ "sitemap": {
+  "urls": 1196,
+  "skill_pages": 959,
+  "pagination": 51,
+  "own_pages": 186
+ },
+ "indexing": {
+  "own_pages": {
+   "checked": 187,
+   "failed": 0,
+   "indexed": 1,
+   "by_coverage": {
+    "Submitted and indexed": 1,
+    "URL is unknown to Google": 141,
+    "Crawled - currently not indexed": 44,
+    "Duplicate without user-selected canonical": 1
+   },
+   "by_section": {
+    "/": {
+     "checked": 1,
+     "indexed": 1
+    },
+    "/ai-avatar": {
+     "checked": 2,
+     "indexed": 0
+    },
+    "/print-that-talks": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/talking-menus": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/skills": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/hot": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/best": {
+     "checked": 19,
+     "indexed": 0
+    },
+    "/for": {
+     "checked": 10,
+     "indexed": 0
+    },
+    "/mcp": {
+     "checked": 13,
+     "indexed": 0
+    },
+    "/templates": {
+     "checked": 13,
+     "indexed": 0
+    },
+    "/automate": {
+     "checked": 17,
+     "indexed": 0
+    },
+    "/blog": {
+     "checked": 26,
+     "indexed": 0
+    },
+    "/guides": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/discover": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/problems": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/deals": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/partner": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/members": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/join": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/community": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/packs": {
+     "checked": 5,
+     "indexed": 0
+    },
+    "/playbooks": {
+     "checked": 5,
+     "indexed": 0
+    },
+    "/personas": {
+     "checked": 5,
+     "indexed": 0
+    },
+    "/builder": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/upload": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/build-for-me": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/tools": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/bundles": {
+     "checked": 5,
+     "indexed": 0
+    },
+    "/collections": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/kits": {
+     "checked": 2,
+     "indexed": 0
+    },
+    "/commands": {
+     "checked": 7,
+     "indexed": 0
+    },
+    "/newsletter": {
+     "checked": 13,
+     "indexed": 0
+    },
+    "/creators": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/learn": {
+     "checked": 8,
+     "indexed": 0
+    },
+    "/about": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/docs": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/help": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/enterprise": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/founder-launch": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/pricing": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/grade": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/cx-scan": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/privacy": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/terms": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/submit": {
+     "checked": 1,
+     "indexed": 0
+    },
+    "/case-studies": {
+     "checked": 6,
+     "indexed": 0
+    },
+    "/catalogue": {
+     "checked": 1,
+     "indexed": 0
+    }
+   }
+  },
+  "skill_sample": {
+   "checked": 80,
+   "failed": 0,
+   "indexed": 0,
+   "by_coverage": {
+    "Crawled - currently not indexed": 17,
+    "URL is unknown to Google": 63
+   }
+  }
+ },
+ "own_pages": [
+  {
+   "page": "/",
+   "indexed": true,
+   "coverage": "Submitted and indexed",
+   "last_crawl": "2026-12-15",
+   "google_canonical": "https://workflowstacks.com/"
+  },
+  {
+   "page": "/ai-avatar",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/ai-avatar/use-cases",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/print-that-talks",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/talking-menus",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-07",
+   "google_canonical": "https://workflowstacks.com/skills"
+  },
+  {
+   "page": "/hot",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/for",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-07",
+   "google_canonical": "https://workflowstacks.com/for"
+  },
+  {
+   "page": "/for/claude-code",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-07",
+   "google_canonical": "https://workflowstacks.com/for/claude-code"
+  },
+  {
+   "page": "/for/antigravity",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/mcp",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-25",
+   "google_canonical": "https://workflowstacks.com/mcp"
+  },
+  {
+   "page": "/templates",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-07",
+   "google_canonical": "https://workflowstacks.com/templates"
+  },
+  {
+   "page": "/automate",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-07",
+   "google_canonical": "https://workflowstacks.com/automate"
+  },
+  {
+   "page": "/blog",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-07",
+   "google_canonical": "https://workflowstacks.com/blog"
+  },
+  {
+   "page": "/guides",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/discover",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/problems",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/deals",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/partner",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/members",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/join",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/community",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/packs",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/playbooks",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/personas",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/builder",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/upload",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/build-for-me",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-16",
+   "google_canonical": "https://workflowstacks.com/build-for-me"
+  },
+  {
+   "page": "/templates/ai-product-descriptions",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-28",
+   "google_canonical": "https://workflowstacks.com/templates/ai-product-descriptions"
+  },
+  {
+   "page": "/templates/review-reply-drafter",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/templates/meeting-summary-email",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-18",
+   "google_canonical": "https://workflowstacks.com/templates/meeting-summary-email"
+  },
+  {
+   "page": "/templates/weekly-client-report",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/templates/content-repurposer",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/templates/content-repurposer"
+  },
+  {
+   "page": "/templates/cold-email-personalizer",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-25",
+   "google_canonical": "https://workflowstacks.com/templates/cold-email-personalizer"
+  },
+  {
+   "page": "/templates/inbox-reply-triage",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/templates/inbox-reply-triage"
+  },
+  {
+   "page": "/templates/abandoned-cart-winback",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-18",
+   "google_canonical": null
+  },
+  {
+   "page": "/templates/icp-fit-checker",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-26",
+   "google_canonical": "https://workflowstacks.com/templates/icp-fit-checker"
+  },
+  {
+   "page": "/templates/objection-prep-card",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-18",
+   "google_canonical": "https://workflowstacks.com/templates/objection-prep-card"
+  },
+  {
+   "page": "/templates/meeting-noshow-reducer",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/templates/meeting-noshow-reducer"
+  },
+  {
+   "page": "/templates/ai-support-agent",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-01",
+   "google_canonical": "https://workflowstacks.com/templates/ai-support-agent"
+  },
+  {
+   "page": "/tools",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/bundles/lead-finder",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/bundles/competitor-watch",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/bundles/rank-tracker",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-18",
+   "google_canonical": "https://workflowstacks.com/bundles/rank-tracker"
+  },
+  {
+   "page": "/bundles/review-watchdog",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-25",
+   "google_canonical": "https://workflowstacks.com/bundles/review-watchdog"
+  },
+  {
+   "page": "/bundles/ecommerce-pro-pack",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/bundles/ecommerce-pro-pack"
+  },
+  {
+   "page": "/collections",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/automate/automate-product-descriptions",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/automate/automate-product-descriptions"
+  },
+  {
+   "page": "/automate/bulk-product-descriptions-shopify",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/automate/automate-review-replies",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-19",
+   "google_canonical": null
+  },
+  {
+   "page": "/automate/ai-review-responder",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/automate/automate-meeting-summaries",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/automate/automate-meeting-summaries"
+  },
+  {
+   "page": "/automate/meeting-notes-to-email",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-31",
+   "google_canonical": "https://workflowstacks.com/automate/meeting-notes-to-email"
+  },
+  {
+   "page": "/automate/automate-client-reports",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/automate/automated-marketing-reports",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/automate/repurpose-blog-to-social",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/automate/repurpose-blog-to-social"
+  },
+  {
+   "page": "/automate/personalize-cold-emails",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/automate/personalize-cold-emails"
+  },
+  {
+   "page": "/automate/triage-your-inbox",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/automate/triage-your-inbox"
+  },
+  {
+   "page": "/automate/recover-abandoned-carts",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/automate/recover-abandoned-carts"
+  },
+  {
+   "page": "/automate/score-leads-icp-fit",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/automate/prep-for-sales-objections",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/automate/prep-for-sales-objections"
+  },
+  {
+   "page": "/automate/reduce-meeting-no-shows",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/automate/reduce-meeting-no-shows"
+  },
+  {
+   "page": "/automate/content-repurposing-automation",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/automate/content-repurposing-automation"
+  },
+  {
+   "page": "/kits",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/kits/review-ad-finishing-kit",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/mcp/filesystem",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-18",
+   "google_canonical": "https://workflowstacks.com/mcp/filesystem"
+  },
+  {
+   "page": "/mcp/github",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/mcp/brave-search",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-19",
+   "google_canonical": "https://workflowstacks.com/mcp/brave-search"
+  },
+  {
+   "page": "/mcp/puppeteer",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/mcp/memory",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/mcp/sequential-thinking",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/mcp/sequential-thinking"
+  },
+  {
+   "page": "/mcp/slack",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/mcp/postgres",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/mcp/google-maps",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/mcp/google-maps"
+  },
+  {
+   "page": "/mcp/context7",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/mcp/playwright",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/mcp/fetch",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/mcp/fetch"
+  },
+  {
+   "page": "/commands",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-31",
+   "google_canonical": "https://workflowstacks.com/commands"
+  },
+  {
+   "page": "/commands/commit",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/commands/create-pr",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/commands/fix-github-issue",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-19",
+   "google_canonical": "https://workflowstacks.com/commands/fix-github-issue"
+  },
+  {
+   "page": "/commands/add-to-changelog",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/commands/todo",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/commands/update-branch-name",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/newsletter",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/creators",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/ai-agent",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/claude-skill",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/mcp-server",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/prompt",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/automation",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/multi-agent",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/marketing",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/sales",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/analytics",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/support",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/design",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/devtools",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/saas-starter",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/computer-use",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/voice-ai",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/agent-memory",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/ai-evals",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/best/local-ai",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/for/claude-desktop",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/for/claude-cowork",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/for/cursor",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-07",
+   "google_canonical": "https://workflowstacks.com/for/cursor"
+  },
+  {
+   "page": "/for/windsurf",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/for/vs-code",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/for/chatgpt",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/for/gemini",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/learn",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/learn/how-it-works",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/learn/agents",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/learn/skills",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/learn/mcp",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/learn/creators",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/learn/security",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/learn/resources",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/about",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-16",
+   "google_canonical": "https://workflowstacks.com/about"
+  },
+  {
+   "page": "/docs",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/help",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/enterprise",
+   "indexed": false,
+   "coverage": "Duplicate without user-selected canonical",
+   "last_crawl": "2026-07-28",
+   "google_canonical": null
+  },
+  {
+   "page": "/founder-launch",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/founder-launch"
+  },
+  {
+   "page": "/pricing",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-01",
+   "google_canonical": "https://workflowstacks.com/pricing"
+  },
+  {
+   "page": "/grade",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/cx-scan",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/privacy",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/terms",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/submit",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-18",
+   "google_canonical": "https://workflowstacks.com/submit"
+  },
+  {
+   "page": "/case-studies",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/case-studies/zydus-liver-ki-suno",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/case-studies/national-pageant-performance",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/case-studies/city-cans-social-listening",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/case-studies/china-eye-care-benchmark",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/case-studies/celebrity-fit-tamil-nadu",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/catalogue",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/no-code-ai-support-chatbot",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/claude-code-support-agent",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/weekly-investor-update",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/seo-content-briefs-claude-code-rank-tracker",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/claude-code-auto-reply",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/n8n-runway-automation",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/shopify-review-reply-n8n-claude",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/customer-feedback-summarizer-n8n-workflow",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/cold-email-n8n-workflow",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/ai-support-ticket-auto-reply",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/lead-qualification-auto-booking",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/claude-code-github-mcp",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/score-leads-icp-fit",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/blog-to-linkedin-x-n8n",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/shopify-review-replies-claude",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/claude-code-shopify-reviews",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/seo-brief-n8n-claude",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/n8n-vs-openclaw",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/n8n-competitor-analysis-workflow",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/n8n-cold-email-automation-template",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/mcp-server-not-showing-up-claude-desktop",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/how-to-automate-lead-generation-with-n8n",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/claude-code-slash-commands-examples",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/claude-code-for-non-developers",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/blog/best-mcp-servers-claude-desktop",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/packs/founder-launch-pack",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/packs/outbound-sales-pack",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/packs/content-and-marketing-pack",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/packs/developer-productivity-pack",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/playbooks/validate-a-new-offer-in-48-hours",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/playbooks/idea-validation-with-market-research",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/playbooks/warm-outreach-for-b2b-leads",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/playbooks/ship-your-mvp-in-a-weekend",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/personas/solo-founder",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/personas/growth-marketer",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/personas/sales-closer",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/personas/indie-hacker",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/newsletter/2026-12-21",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/newsletter/2026-12-07",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/newsletter/2026-11-30",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/newsletter/2026-11-23",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/newsletter/2026-11-09",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/newsletter/2026-11-02",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/newsletter/2026-10-26",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/newsletter/2026-10-19",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/newsletter/2026-10-12",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/newsletter/2026-10-05",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/newsletter/2026-09-28",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/newsletter/2026-09-21",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  }
+ ],
+ "skill_pages_sampled": [
+  {
+   "page": "/skills/awesome-ai-leaderboard",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-23",
+   "google_canonical": "https://workflowstacks.com/skills/awesome-ai-leaderboard"
+  },
+  {
+   "page": "/skills/awesome-ai-marketing",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-ai-security",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-19",
+   "google_canonical": "https://workflowstacks.com/skills/awesome-ai-security"
+  },
+  {
+   "page": "/skills/awesome-ai-security-tools",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-ai-seo",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-ai-ugc-video-prompts",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-ai-web-search",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-10-27",
+   "google_canonical": "https://workflowstacks.com/skills/awesome-ai-web-search"
+  },
+  {
+   "page": "/skills/awesome-ai4molconformation-md",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-aigc-image-video-detection",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-18",
+   "google_canonical": "https://workflowstacks.com/skills/awesome-aigc-image-video-detection"
+  },
+  {
+   "page": "/skills/awesome-android-ai-dev-sources",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-azure-openai-llm",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-claude",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-claude-plugins",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-claude-skills",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-codex-pet",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-copilot",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-deep-research",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-24",
+   "google_canonical": "https://workflowstacks.com/skills/awesome-deep-research"
+  },
+  {
+   "page": "/skills/awesome-design-md",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-design-md-jp",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-for-beginners",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-gemini-3-prompts",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-generative-ai-guide",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-09-16",
+   "google_canonical": "https://workflowstacks.com/skills/awesome-generative-ai-guide"
+  },
+  {
+   "page": "/skills/awesome-geospatial",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-gpt",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-gpt-image-2",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-gpt-security",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-graphql-security",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-hermes-agent",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-home-assistant",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-integration",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-japanese-llm",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-journal-skills",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-korean-agent-skills",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-learning",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-legal-data",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-llm-apps",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-18",
+   "google_canonical": "https://workflowstacks.com/skills/awesome-llm-apps"
+  },
+  {
+   "page": "/skills/awesome-llm-based-text2sql",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-llm-on-policy-distillation",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-19",
+   "google_canonical": "https://workflowstacks.com/skills/awesome-llm-on-policy-distillation"
+  },
+  {
+   "page": "/skills/awesome-llm-resources",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-local-llm",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-machine-learning",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-mcp-servers",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-microsoft-copilot-prompts",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-18",
+   "google_canonical": "https://workflowstacks.com/skills/awesome-microsoft-copilot-prompts"
+  },
+  {
+   "page": "/skills/awesome-mlsecops",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-nano-banana-pro-prompts",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-ocr-llm",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-openclaw-skills",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-18",
+   "google_canonical": "https://workflowstacks.com/skills/awesome-openclaw-skills"
+  },
+  {
+   "page": "/skills/awesome-opensource-ai",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-prompt-engineering",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-prompts",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-proxmox-ve",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-quant-ai",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-rag-production",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-19",
+   "google_canonical": "https://workflowstacks.com/skills/awesome-rag-production"
+  },
+  {
+   "page": "/skills/awesome-rag-reasoning",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-25",
+   "google_canonical": "https://workflowstacks.com/skills/awesome-rag-reasoning"
+  },
+  {
+   "page": "/skills/awesome-scalability",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-seedance",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-seedance-2-prompts",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-self-evolving-agents",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-test-automation",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-vibe-coding",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-22",
+   "google_canonical": "https://workflowstacks.com/skills/awesome-vibe-coding"
+  },
+  {
+   "page": "/skills/awesome-vibe-coding-resources",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-virtual-cell",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/awesome-wam",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/ax",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/azure-openai-llm-wiki",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-24",
+   "google_canonical": "https://workflowstacks.com/skills/azure-openai-llm-wiki"
+  },
+  {
+   "page": "/skills/baml",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/banana-claude",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-28",
+   "google_canonical": "https://workflowstacks.com/skills/banana-claude"
+  },
+  {
+   "page": "/skills/baserow",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/basic-memory",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/beever-atlas",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/bernstein",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/better-genshin-impact",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/biomcp",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/blockrun-mcp",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/boss-agent-cli",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/bot-tele-mcp-facebook-ads",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/brokies-ai-foundry",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-07-13",
+   "google_canonical": "https://workflowstacks.com/skills/brokies-ai-foundry"
+  },
+  {
+   "page": "/skills/browser-use",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  },
+  {
+   "page": "/skills/browserless",
+   "indexed": false,
+   "coverage": "Crawled - currently not indexed",
+   "last_crawl": "2026-08-19",
+   "google_canonical": "https://workflowstacks.com/skills/browserless"
+  },
+  {
+   "page": "/skills/browserytools",
+   "indexed": false,
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null
+  }
+ ],
+ "changes": null
+}

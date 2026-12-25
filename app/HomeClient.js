@@ -41,6 +41,13 @@ import {
 // Constants
 // ---------------------------------------------------------------------------
 
+const AVATAR_PRODUCTS = [
+  { href: '/ai-avatar', title: 'AI Avatar Videos', text: 'Founder videos every week, scripted, produced and published for you. No filming after the first session.' },
+  { href: '/ai-avatar/use-cases', title: 'AI Avatar Use Cases', text: 'Seven finished examples, from a car workshop to a food truck, each with its video.' },
+  { href: '/print-that-talks', title: 'Print That Talks', text: 'A QR code on your card, menu or packaging. Customers scan it and a short video plays.' },
+  { href: '/talking-menus', title: 'Talking Menus', text: 'A QR video menu with your chef on every table, allergen filters and orders by WhatsApp.' },
+]
+
 const TYPEWRITER_PROMPTS = [
   'Send me a weekly report of my Meta and Google ad spend with what changed',
   'Find 50 dentists in Austin with verified emails',
@@ -129,7 +136,7 @@ function StatCell({ value, label }) {
 // Page
 // ---------------------------------------------------------------------------
 
-export default function HomeClient({ initialSkills = [], initialStats = null, hot = [] }) {
+export default function HomeClient({ guides = [], initialSkills = [], initialStats = null, hot = [] }) {
   // ----- flow state -----
   const [step, setStep] = useState(1)
   const [query, setQuery] = useState('')
@@ -788,6 +795,43 @@ export default function HomeClient({ initialSkills = [], initialStats = null, ho
       </div>
 
       <div id="more" className="border-t border-[#262B2D]" />
+
+      {/* ------------------------------------------------------------------ */}
+      {/* AI AVATARS (main product). Plain anchors: static landing pages.     */}
+      {/* ------------------------------------------------------------------ */}
+      <section id="ai-avatars" className="mx-auto max-w-[1200px] px-5 py-[72px] sm:px-10">
+        <h2 className="m-0 text-[28px] font-bold tracking-[-0.03em] sm:text-[32px]">AI avatar videos for businesses in Dubai</h2>
+        <p className="mb-7 mt-3 max-w-[640px] text-[17px] leading-normal text-text-secondary">
+          We build a digital twin of you from one 45-minute session, then put it to work in weekly videos, on your printed cards and on restaurant tables. In English and Arabic.
+        </p>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {AVATAR_PRODUCTS.map((p) => (
+            <a key={p.href} href={p.href} className="flex flex-col gap-2 rounded-2xl border border-[#262B2D] bg-[#101314] p-5 transition-colors hover:border-[#C6F24E]">
+              <h3 className="m-0 text-lg font-bold text-text-primary">{p.title}</h3>
+              <span className="text-sm leading-normal text-text-muted">{p.text}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {guides.length > 0 && (
+        <section id="guides" className="mx-auto max-w-[1200px] px-5 pb-[72px] sm:px-10">
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="m-0 text-[28px] font-bold tracking-[-0.03em] sm:text-[32px]">Guides</h2>
+            <Link href="/guides" className="t-mono text-sm text-text-muted hover:text-[#C6F24E]">All guides →</Link>
+          </div>
+          <ul className="m-0 list-none divide-y divide-[#262B2D] border-y border-[#262B2D] p-0">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guides/${g.slug}`} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 text-text-primary hover:text-[#C6F24E]">
+                  <span className="text-[17px] font-medium">{g.title}</span>
+                  <span className="text-[13px] text-text-muted">{g.group}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* ------------------------------------------------------------------ */}
       {/* TRENDING                                                            */}

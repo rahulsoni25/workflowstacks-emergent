@@ -12,10 +12,21 @@ import WsMark from '@/components/WsMark'
 // what a user is trying to DO, not by when each section shipped (the
 // previous nav was homepage-only and predated most of these routes, which
 // is why the site felt like it had pages nobody could find).
-// Three groups, ~5 items each. The header is the short map for a first-time
+// The main product group comes first, then three catalog groups. The header is the short map for a first-time
 // visitor; components/Footer.js keeps the full one (Kits, Commands, Discover,
 // Library, Problems, Community, Members, Creators all remain reachable there).
 const NAV_GROUPS = [
+  {
+    label: 'AI Avatars',
+    // `plain`: static landing pages served by a rewrite (LANDING_PAGES in
+    // next.config.js), so they need a full page load, not a client-side <Link>.
+    items: [
+      { href: '/ai-avatar', label: 'AI Avatar Videos', note: 'Your digital twin, in English and Arabic', plain: true },
+      { href: '/ai-avatar/use-cases', label: 'AI Avatar Use Cases', note: 'Finished videos for real businesses', plain: true },
+      { href: '/print-that-talks', label: 'Print That Talks', note: 'QR video for cards, menus and packaging', plain: true },
+      { href: '/talking-menus', label: 'Talking Menus', note: 'QR video menus for restaurants and cafés', plain: true },
+    ],
+  },
   {
     label: 'Catalog',
     items: [
@@ -46,7 +57,8 @@ const NAV_GROUPS = [
   {
     label: 'Learn',
     items: [
-      { href: '/blog', label: 'Journal', note: 'Tested guides' },
+      { href: '/guides', label: 'Guides', note: 'One question each, answered with sources' },
+      { href: '/blog', label: 'Journal', note: 'n8n and automation articles' },
       { href: '/learn/how-it-works', label: 'How It Works' },
       { href: '/learn/skills', label: 'What Are Skills' },
       { href: '/learn/mcp', label: 'What Is MCP' },
@@ -54,6 +66,10 @@ const NAV_GROUPS = [
     ],
   },
 ]
+
+function NavLink({ item, ...props }) {
+  return item.plain ? <a href={item.href} {...props} /> : <Link href={item.href} {...props} />
+}
 
 function DesktopDropdown({ group, openLabel, setOpenLabel }) {
   const isOpen = openLabel === group.label
@@ -67,23 +83,23 @@ function DesktopDropdown({ group, openLabel, setOpenLabel }) {
         {group.label}
         <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
-      {isOpen && (
-        <div className="absolute left-0 top-full pt-2 z-50">
+      {/* Always in the HTML, hidden while closed. A menu that mounts on click
+          is invisible to crawlers, and this is on every page. */}
+        <div className={`absolute left-0 top-full pt-2 z-50 ${isOpen ? '' : 'hidden'}`}>
           <div className="min-w-[240px] rounded-xl border border-[#262B2D] bg-[#101314] backdrop-blur-xl p-1.5 shadow-2xl shadow-black/40">
             {group.items.map((item) => (
-              <Link
+              <NavLink
                 key={item.href}
-                href={item.href}
+                item={item}
                 onClick={() => setOpenLabel(null)}
                 className="block rounded-lg px-3 py-2 hover:bg-white/5 transition-colors"
               >
                 <span className="block text-sm text-text-secondary">{item.label}</span>
                 {item.note && <span className="block text-[11px] text-text-muted">{item.note}</span>}
-              </Link>
+              </NavLink>
             ))}
           </div>
         </div>
-      )}
     </div>
   )
 }
@@ -168,15 +184,15 @@ export default function SiteHeader() {
                 <h4 className="text-[11px] uppercase tracking-wider text-text-muted font-mono mb-2">{group.label}</h4>
                 <div className="space-y-0.5">
                   {group.items.map((item) => (
-                    <Link
+                    <NavLink
                       key={item.href}
-                      href={item.href}
+                      item={item}
                       onClick={() => setMobileOpen(false)}
                       className="block rounded-lg px-2.5 py-2 hover:bg-white/5 transition-colors"
                     >
                       <span className="block text-sm text-text-secondary">{item.label}</span>
                       {item.note && <span className="block text-[11px] text-text-muted">{item.note}</span>}
-                    </Link>
+                    </NavLink>
                   ))}
                 </div>
               </div>

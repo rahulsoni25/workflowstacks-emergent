@@ -1,4 +1,4 @@
-import { GscError, authMode, isConfigured, siteUrl, listSites, overview, topRows, inspect, listSitemaps, getAccessToken } from '@/lib/gsc'
+import { GscError, authMode, isConfigured, siteUrl, listSites, overview, topRows, inspect, listSitemaps, getAccessToken, visits } from '@/lib/gsc'
 
 export const dynamic = 'force-dynamic'
 
@@ -8,6 +8,7 @@ export const dynamic = 'force-dynamic'
 //   sites    — what the credential can actually READ (the real access test)
 //   overview — totals + daily series + change vs the previous period
 //   queries | pages | countries | devices — top rows for that dimension
+//   visits   — sessions from Google Analytics (needs GA4_PROPERTY_ID)
 //   inspect  — URL Inspection for one URL (needs Full permission in GSC)
 
 function requireAdmin(request) {
@@ -69,6 +70,8 @@ export async function GET(request) {
 
     if (action === 'sitemaps') return Response.json({ site_url: siteUrl(), sitemaps: await listSitemaps() })
 
+    if (action === 'visits') return Response.json(await visits(days))
+
     if (action === 'overview') return Response.json(await overview(days))
 
     if (DIMENSIONS[action]) return Response.json(await topRows(DIMENSIONS[action], { days, limit }))
@@ -81,7 +84,7 @@ export async function GET(request) {
 
     return Response.json({
       error: `Unknown action "${action}"`,
-      actions: ['status', 'sites', 'overview', 'queries', 'pages', 'countries', 'devices', 'inspect', 'sitemaps'],
+      actions: ['status', 'sites', 'overview', 'queries', 'pages', 'countries', 'devices', 'inspect', 'sitemaps', 'visits'],
     }, { status: 400 })
   } catch (e) {
     if (e instanceof GscError) {

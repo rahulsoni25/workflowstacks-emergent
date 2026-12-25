@@ -17,7 +17,9 @@ export default function robots() {
           'PerplexityBot', 'Perplexity-User',
           'Google-Extended', 'Applebot-Extended', 'Amazonbot', 'CCBot',
         ],
-        allow: '/',
+        // llms.txt sends assistants to each skill's SKILL.md under /api/skills/,
+        // so that one path has to be open or a polite assistant stops there.
+        allow: ['/', '/api/skills/*/claude-skill'],
         disallow: ['/api/', '/admin', '/earnings'],
       },
       {

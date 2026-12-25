@@ -2,6 +2,8 @@ import HomeClient from './HomeClient'
 import { homeFaqs } from '@/lib/home-faqs'
 import { SITE_URL as BASE } from '@/lib/site-url'
 import { isAiRelevant, qualityRank } from '@/lib/skill-relevance'
+import { passesSkillGate } from '@/lib/skill-gate'
+import { GUIDE_LIST } from '@/lib/guides'
 
 // The root layout no longer sets alternates.canonical — it silently applied
 // '/' to every route that forgot to declare one, so /help, /join and
@@ -81,7 +83,8 @@ export default async function HomePage() {
   const [skillsData, statsData, hotData] = await Promise.all([getJson('/api/skills?sort=trending&limit=60'), getJson('/api/stats'), getJson('/api/hot')])
   const featured = (skillsData?.skills || [])
     .filter((s) => s.slug && !s.dead_repo && isAiRelevant(s, { strict: true }))
-    .sort((a, b) => qualityRank(b) - qualityRank(a))
+    // Pages we ask Google to index come first: this is the only page it visits often.
+    .sort((a, b) => passesSkillGate(b) - passesSkillGate(a) || qualityRank(b) - qualityRank(a))
     .slice(0, 6)
     .map(trimSkill)
 
@@ -104,10 +107,13 @@ export default async function HomePage() {
     github_stars: s.github_stars, velocity_7d: s.velocity_7d, velocity_provisional: !!s.velocity_provisional,
   }))
 
+  // Titles only, so the guide text never reaches the homepage bundle.
+  const guides = GUIDE_LIST.map(({ slug, title, group }) => ({ slug, title, group }))
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <HomeClient initialSkills={featured} initialStats={stats} hot={hot} />
+      <HomeClient initialSkills={featured} initialStats={stats} hot={hot} guides={guides} />
     </>
   )
 }

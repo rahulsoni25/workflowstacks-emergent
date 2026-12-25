@@ -133,7 +133,7 @@ export default async function CreatorPage({ params }) {
         {!c.verified && (
           <p className="mt-6 text-[13px] text-text-muted">
             This page lists public open-source projects and links to their GitHub repos. @{c.handle} has not signed up to WorkflowStacks.
-            If this is you and you would rather not be listed, email <a href="mailto:hello@workflowstacks.com" className="text-[#C6F24E]">hello@workflowstacks.com</a>.
+            If this is you and you would rather not be listed, email <a href="mailto:rahul@workflowstacks.com" className="text-[#C6F24E]">rahul@workflowstacks.com</a>.
           </p>
         )}
       </div>
