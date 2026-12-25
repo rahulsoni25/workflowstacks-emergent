@@ -33,10 +33,9 @@ Sign-in: https://claude.com/docs/connectors/building/lazy-authentication
 
 ## Preview builds on 2026-12-25
 
-Every build of `preview/claude-connector` failed after about 20 seconds (300a5f0,
-e321f9c, 83e56a5). The identical files built from `preview/build-check` (acb7a63), as did
-the three smaller steps before it. So the files build, and the cause of the failures is
-not known: it could be chance, or something tied to the branch such as its build cache.
-`preview/seo-growth` had one failure too (46feddf) and passed on the next commit.
-The logs need the owner's Vercel login. If a release fails this way, the live site
-stays as it was.
+Three builds of this branch failed after about 20 seconds (300a5f0, e321f9c, 83e56a5).
+The same site files then built from `preview/build-check` (acb7a63) and from this
+branch (f95e72b). `preview/seo-growth` had one such failure too (46feddf) and passed on
+the next commit. So the failures come and go, and the cause is not known: the logs need
+the owner's Vercel login. If a release fails this way, the live site stays as it was.
+Read the log, then run the build again.
