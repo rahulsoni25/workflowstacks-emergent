@@ -124,7 +124,7 @@ export default function ConnectorDocsPage() {
         </p>
 
         <H2 id="support">Support</H2>
-        <p className="mt-3">Email <a href="mailto:support@workflowstacks.com" className="text-[#C6F24E] underline underline-offset-2">support@workflowstacks.com</a> with the app you use and the message you saw.</p>
+        <p className="mt-3">Email <a href="mailto:rahul@workflowstacks.com" className="text-[#C6F24E] underline underline-offset-2">rahul@workflowstacks.com</a> with the app you use and the message you saw.</p>
       </div>
     </div>
   )
