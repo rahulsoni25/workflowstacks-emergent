@@ -66,7 +66,7 @@ const STATIC_ROUTES = [
   ...INSTALL_TARGET_SLUGS.map((slug) => `/for/${slug}`),
   '/learn', '/learn/how-it-works', '/learn/agents', '/learn/skills',
   '/learn/mcp', '/learn/creators', '/learn/security', '/learn/resources',
-  '/about', '/docs', '/help', '/enterprise', '/pricing', '/grade', '/cx-scan',
+  '/about', '/docs', '/docs/connector', '/help', '/enterprise', '/pricing', '/grade', '/cx-scan',
   '/privacy', '/terms',
   // Left out on purpose: sign-up and form pages (/join, /upload, /submit,
   // /members, /community, /problems, /discover, /founder-launch). They stay live

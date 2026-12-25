@@ -71,7 +71,7 @@ WorkflowStacks does not host or execute anything. Catalog skills run inside the 
 
 ## For AI agents: install directly
 
-- MCP connector: add ${SITE_URL}/api/mcp as an MCP server (OAuth supported) — tools: search_skills, get_skill, install_skill, list_my_skills.
+- MCP connector: add ${SITE_URL}/api/mcp as an MCP server — tools: search_skills and get_skill work without sign-in; install_skill, uninstall_skill and list_my_skills ask for sign-in (OAuth). Help: ${SITE_URL}/docs/connector
 - Full machine-readable skill catalog with per-skill install endpoints: ${SITE_URL}/llms-full.txt
 - Any skill installs as a Claude Skill: GET ${SITE_URL}/api/skills/{slug}/claude-skill (append ?format=zip for a package, ?format=setup for a clone-and-build prompt).
 
