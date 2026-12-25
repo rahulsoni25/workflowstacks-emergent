@@ -73,7 +73,6 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-<<<<<<< HEAD
             <h2 className="text-2xl font-bold text-white mb-3">7. Your Rights</h2>
             <p className="text-text-secondary leading-relaxed">You may request access to, correction of, or deletion of your personal data at any time by contacting rahul@workflowstacks.com.</p>
           </section>
@@ -81,15 +80,6 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-2xl font-bold text-white mb-3">8. Contact</h2>
             <p className="text-text-secondary leading-relaxed">For privacy inquiries, contact rahul@workflowstacks.com.</p>
-=======
-            <h2 className="text-2xl font-bold text-white mb-3">6. Your Rights</h2>
-            <p className="text-text-secondary leading-relaxed">You may request access to, correction of, or deletion of your personal data at any time by contacting rahul@workflowstacks.com.</p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-white mb-3">7. Contact</h2>
-            <p className="text-text-secondary leading-relaxed">For privacy inquiries, contact rahul@workflowstacks.com.</p>
->>>>>>> preview/seo-growth
           </section>
         </div>
       </div>
