@@ -2638,6 +2638,7 @@ export async function POST(request) {
         body: JSON.stringify({
           from: 'WorkflowStacks <hello@workflowstacks.com>',
           to: [lead.email],
+          reply_to: 'rahul@workflowstacks.com',
           subject,
           html,
         }),
@@ -3024,6 +3025,7 @@ export async function POST(request) {
             body: JSON.stringify({
               from: 'WorkflowStacks <hello@workflowstacks.com>',
               to: [email],
+              reply_to: 'rahul@workflowstacks.com',
               subject: 'Done-for-You request received — we’ll confirm scope within 24h',
               html: `<div style="font-family:system-ui;max-width:560px;margin:0 auto;padding:24px;background:#0A0C0D;color:#ECEFEA"><h2 style="color:#C6F24E">Got it.</h2><p>Thanks for the Done-for-You request. We’ll review your agent goal and reply within 24h with a scoped plan and a one-time Stripe checkout link.</p><p style="color:#8B928D;font-size:14px">Your goal: <em>${(goalText || '(none)').slice(0, 200)}</em></p><p style="color:#8B928D;font-size:14px">— WorkflowStacks</p></div>`,
             }),

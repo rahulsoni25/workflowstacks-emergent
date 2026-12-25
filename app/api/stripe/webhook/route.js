@@ -68,6 +68,7 @@ export async function POST(request) {
             body: JSON.stringify({
               from: 'WorkflowStacks <hello@workflowstacks.com>',
               to: [email],
+              reply_to: 'rahul@workflowstacks.com',
               subject: `Your ${bundle.title} is ready to download`,
               html: `<div style="font-family:system-ui;max-width:560px;margin:0 auto;padding:24px;background:#0A0C0D;color:#ECEFEA"><h2 style="color:#C6F24E">Thanks for your purchase!</h2><p>${bundle.title} is unlocked. Download your workflow(s) here — the link is yours, keep it:</p><p><a href="${unlockUrl}" style="display:inline-block;background:#C6F24E;color:#0A0C0D;font-weight:600;text-decoration:none;padding:11px 22px;border-radius:8px">Download ${bundle.title}</a></p><p style="color:#8B928D;font-size:13px">Setup instructions are inside each workflow. Reply to this email if you need a hand.</p></div>`,
             }),
