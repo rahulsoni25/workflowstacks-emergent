@@ -5,8 +5,8 @@ Checked 2026-12-25.
 ## The failure
 
 The run stops at the judge step. Every failed log read ends in `empty LLM reply` or
-`LLM JSON truncated`. Issue #124 tracks it from 2026-11-22; the run list shows a failure
-on every day from Nov 25 to Dec 25 except Dec 18 and 22.
+`LLM JSON truncated`. Issue #124 tracks it from 2026-11-22; 28 of the last
+30 runs (Nov 25 to Dec 25) failed; Dec 18 and 22 passed.
 
 Cause (inferred from the errors and the providers' docs, because the old message did not
 name the model): the judge runs on a free reasoning model, whose hidden thinking counts
