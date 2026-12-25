@@ -17,7 +17,7 @@ many do, and no volume figures are given here because we have no source for any.
 | best claude skills not for coding, best claude skills for students | US | yes | next | Good |
 | claude skills vs plugins, vs projects, vs agents | US | yes | next | Fair |
 | n8n ai agent template free, n8n ai agent example github, n8n ai agent for whatsapp | US | yes | /templates, one page next | Fair |
-| codex skills not showing up, codex skills how to install | US | yes | next | Good |
+| codex skills not showing up, codex skills how to install | US | yes | /guides/codex-skills-not-showing-up | Good |
 | mcp server not showing in claude desktop, best mcp servers for seo | US | yes | next | Fair |
 | antigravity skills for video editing, for frontend, for seo | US | yes | /for/antigravity | Fair |
 | audio qr code, talking qr codes, speaking qr code | UAE | yes | /print-that-talks | Fair: generators dominate |
