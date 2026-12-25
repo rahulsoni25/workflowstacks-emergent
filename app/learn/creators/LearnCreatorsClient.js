@@ -42,9 +42,9 @@ const FAQS = [
   { q: 'How much do I actually earn?', a: 'You keep 85% of every sale. WorkflowStacks takes a 15% platform fee to cover discovery, hosting, and payments — the same split shown on your earnings dashboard once approved.' },
   { q: 'Is it free to list?', a: 'Yes. Listing costs nothing, free or paid. You only ever give up the 15% fee on an actual sale — no fee, no charge if nothing sells.' },
   { q: 'How long does review take?', a: 'Typically a few days. We check for quality and fit, and every submission is automatically screened for spam, malicious content, and manipulation attempts before a human ever looks at it.' },
-  { q: 'Do I need a GitHub repo?', a: 'Yes, for now: the submit form checks a public GitHub repo so buyers can verify what they are getting. No public repo yet? Email support@workflowstacks.com and we will work it out with you.' },
+  { q: 'Do I need a GitHub repo?', a: 'Yes, for now: the submit form checks a public GitHub repo so buyers can verify what they are getting. No public repo yet? Email rahul@workflowstacks.com and we will work it out with you.' },
   { q: 'What content gets rejected?', a: 'Spam, malicious code, phishing links, and any attempt to manipulate our automated review process are automatically flagged and blocked before publishing. Genuine tools and honest descriptions sail through — see our security screening below.' },
-  { q: 'Can I update my listing after submitting?', a: "Email us at support@workflowstacks.com and we'll update it for you. Self-serve editing is on the roadmap." },
+  { q: 'Can I update my listing after submitting?', a: "Email us at rahul@workflowstacks.com and we'll update it for you. Self-serve editing is on the roadmap." },
   { q: 'I applied — what happens now?', a: "You'll get an email once we've reviewed it. Nothing to do in the meantime except make sure your repo (if you have one) is public with a clear README." },
 ]
 

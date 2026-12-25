@@ -58,7 +58,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-2xl font-bold text-white mb-3">7. Contact</h2>
-            <p className="text-text-secondary leading-relaxed">For questions about these terms, please contact us at support@workflowstacks.com.</p>
+            <p className="text-text-secondary leading-relaxed">For questions about these terms, please contact us at rahul@workflowstacks.com.</p>
           </section>
         </div>
       </div>

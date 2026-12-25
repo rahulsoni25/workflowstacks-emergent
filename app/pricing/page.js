@@ -150,7 +150,7 @@ export default async function PricingPage() {
         </p>
         <p className="text-center text-sm text-text-muted mt-3">
           Questions about a purchase? Email{' '}
-          <a href="mailto:support@workflowstacks.com" className="text-[#C6F24E] hover:text-[#A6D62E] underline underline-offset-2">support@workflowstacks.com</a>
+          <a href="mailto:rahul@workflowstacks.com" className="text-[#C6F24E] hover:text-[#A6D62E] underline underline-offset-2">rahul@workflowstacks.com</a>
           {' '}or read the <Link href="/help" className="text-[#C6F24E] hover:text-[#A6D62E] underline underline-offset-2">how-to guide</Link>.
         </p>
       </div>
