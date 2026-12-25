@@ -1,7 +1,7 @@
 // OAuth 2.1 authorization endpoint for the MCP connector.
 //
 // GET renders a one-button consent page ("Connect WorkflowStacks to
-// Claude"); POST (the button) mints a single-use authorization code and
+// <app>"); POST (the button) mints a single-use authorization code and
 // redirects back to the client. There are no user accounts: approving binds
 // the connection to an anonymous library id kept in a long-lived cookie, so
 // reconnecting later resumes the same library.
@@ -38,7 +38,7 @@ async function validate(params) {
   const clientId = params.get('client_id') || ''
   const redirectUri = params.get('redirect_uri') || ''
   const client = await getClient(clientId)
-  if (!client) return { error: 'Unknown client. Start the connection again from your Claude app.' }
+  if (!client) return { error: 'Unknown client. Start the connection again from your AI app.' }
   if (!client.redirect_uris.includes(redirectUri)) return { error: 'Redirect URL does not match this client’s registration.' }
   if ((params.get('response_type') || '') !== 'code') return { error: 'Unsupported response_type — only "code" is supported.' }
   const challenge = params.get('code_challenge') || ''
@@ -70,8 +70,9 @@ export async function GET(request) {
     .map((k) => `<input type="hidden" name="${k}" value="${esc(params.get(k) || '')}"/>`)
     .join('')
   return page(
-    `<h1>Connect WorkflowStacks to ${esc(v.client.client_name || 'your Claude app')}</h1>
-     <p>Your AI assistant will be able to <b>search the WorkflowStacks catalog</b> and <b>load skill instructions</b> on your behalf. No account needed — the connection is anonymous.</p>
+    `<h1>Connect WorkflowStacks to ${esc(v.client.client_name || 'your AI app')}</h1>
+     <p>Your AI assistant will be able to <b>search the WorkflowStacks catalog</b>, <b>read listing guides</b>, and <b>view, add to and remove from your saved library</b>. No account needed: the library is tied to this browser, not to your name.</p>
+     <p>After you press Connect you go back to <b>${esc(new URL(v.redirectUri).host)}</b>. Only continue if you started this from that app. <a href="/privacy" style="color:#a3e635">Privacy</a></p>
      <form method="POST">${hidden}<input type="hidden" name="csrf" value="${esc(csrf)}"/>
        <button type="submit" name="decision" value="approve">Connect</button>
        <button type="submit" name="decision" value="deny" class="deny">Cancel</button>
@@ -91,7 +92,7 @@ export async function POST(request) {
 
   const cookieCsrf = readCookie(request, 'ws_oauth_csrf')
   if (!cookieCsrf || cookieCsrf !== params.get('csrf')) {
-    return page('<h1 class="err">Session expired</h1><p>Please restart the connection from your Claude app.</p>', 400)
+    return page('<h1 class="err">Session expired</h1><p>Please restart the connection from your AI app.</p>', 400)
   }
 
   const sep = v.redirectUri.includes('?') ? '&' : '?'

@@ -2,15 +2,20 @@
 // claude.ai registers itself here before starting the authorization flow.
 // Public clients only (no secret; PKCE is mandatory at /oauth/authorize).
 //
-// Redirect URIs are restricted to Anthropic surfaces and loopback (for
-// Claude Code / desktop clients) so a registration can't point codes at an
-// arbitrary site.
+// Redirect URIs are restricted to Anthropic surfaces, loopback (for Claude
+// Code / desktop clients) and the exact callback addresses below, so a
+// registration can't point codes at an arbitrary site.
 
 import { saveClient, randomUUID } from '@/lib/oauth-store'
 
 export const dynamic = 'force-dynamic'
 
+// Other assistants, each by its exact documented callback, never by domain.
+// Antigravity: https://developers.google.com/workspace/guides/configure-mcp-servers
+const EXACT_REDIRECTS = new Set(['https://antigravity.google/oauth-callback'])
+
 function redirectAllowed(uri) {
+  if (EXACT_REDIRECTS.has(uri)) return true
   let u
   try {
     u = new URL(uri)
@@ -41,7 +46,7 @@ export async function POST(request) {
   const uris = Array.isArray(body?.redirect_uris) ? body.redirect_uris.filter((u) => typeof u === 'string') : []
   if (uris.length === 0 || uris.length > 10 || !uris.every(redirectAllowed)) {
     return Response.json(
-      { error: 'invalid_redirect_uri', error_description: 'redirect_uris must be Anthropic or loopback URLs' },
+      { error: 'invalid_redirect_uri', error_description: 'redirect_uris must be Anthropic, Antigravity or loopback callback URLs' },
       { status: 400 }
     )
   }
