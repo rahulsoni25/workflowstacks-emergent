@@ -25,6 +25,8 @@ const GOAL = 10000 // visits a month, set by the owner on 2026-12-25
 const KEY_PAGES = [
   '/', '/ai-avatar', '/ai-avatar/use-cases', '/print-that-talks', '/talking-menus',
   '/skills', '/hot', '/best', '/for', '/for/claude-code', '/for/antigravity', '/mcp', '/templates', '/automate', '/blog', '/guides',
+  '/guides/claude-skills-not-working', '/guides/antigravity-skills', '/guides/n8n-ai-agent-not-calling-tools',
+  '/guides/ai-avatar-video-cost-dubai', '/guides/video-business-card-dubai',
 ]
 
 if (!ADMIN) { console.error('ADMIN_SECRET is not set'); process.exit(1) }
