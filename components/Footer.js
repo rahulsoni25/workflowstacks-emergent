@@ -58,6 +58,7 @@ const footerLinks = {
   learn: {
     title: 'Learn',
     links: [
+      { label: 'Guides', href: '/guides' },
       { label: 'How It Works', href: '/learn/how-it-works' },
       { label: 'What Are Skills', href: '/learn/skills' },
       { label: 'What Are Agents', href: '/learn/agents' },

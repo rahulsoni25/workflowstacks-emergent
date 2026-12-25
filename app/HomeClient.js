@@ -136,7 +136,7 @@ function StatCell({ value, label }) {
 // Page
 // ---------------------------------------------------------------------------
 
-export default function HomeClient({ initialSkills = [], initialStats = null, hot = [] }) {
+export default function HomeClient({ guides = [], initialSkills = [], initialStats = null, hot = [] }) {
   // ----- flow state -----
   const [step, setStep] = useState(1)
   const [query, setQuery] = useState('')
@@ -813,6 +813,25 @@ export default function HomeClient({ initialSkills = [], initialStats = null, ho
           ))}
         </div>
       </section>
+
+      {guides.length > 0 && (
+        <section id="guides" className="mx-auto max-w-[1200px] px-5 pb-[72px] sm:px-10">
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="m-0 text-[28px] font-bold tracking-[-0.03em] sm:text-[32px]">Guides</h2>
+            <Link href="/guides" className="t-mono text-sm text-text-muted hover:text-[#C6F24E]">All guides →</Link>
+          </div>
+          <ul className="m-0 list-none divide-y divide-[#262B2D] border-y border-[#262B2D] p-0">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guides/${g.slug}`} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 text-text-primary hover:text-[#C6F24E]">
+                  <span className="text-[17px] font-medium">{g.title}</span>
+                  <span className="text-[13px] text-text-muted">{g.group}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* ------------------------------------------------------------------ */}
       {/* TRENDING                                                            */}

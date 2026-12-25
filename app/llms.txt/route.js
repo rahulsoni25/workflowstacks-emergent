@@ -3,6 +3,7 @@ import { BUNDLES } from '@/lib/bundles'
 import { MCP_SERVERS } from '@/lib/mcp-servers'
 import { OUTCOMES } from '@/lib/outcomes'
 import { KITS, kitItemCount } from '@/lib/kits'
+import { GUIDE_LIST } from '@/lib/guides'
 import { SLASH_COMMANDS } from '@/lib/commands'
 import { SITE_URL } from '@/lib/schema'
 import { isAiRelevant, qualityRank } from '@/lib/skill-relevance'
@@ -84,6 +85,12 @@ Every catalog listing is a real open-source repository that cleared an 8/10 qual
 - [AI digital twin use cases](${SITE_URL}/ai-avatar/use-cases) — seven use cases of the service, each with its finished video: Al Meeraj Auto Repairing Workshop in Al Quoz, Dubai (two videos presented by founder D.K. Singh's twin, plus a 56-second docu-series episode, Episode 01: The Breakdown), Bougie Bloom, handcrafted edible blooms in Dubai (a 13-second brand film), Mavericks Foody House, a food truck in Dubai taking festive-event bookings (a 42-second ad film), HM360°, the insurance, investments and will-planning brand founded by Hermith Mana (a 57-second film presented by his twin, in widescreen and 9:16 cuts, labelled as an AI-generated avatar with a not-financial-advice disclaimer), a birthday greeting for Dr. Anil Sureen made with his twin, The Digital Empire, FluoDigital's own 38-second brand film cut as a series trailer, with a presenter and his AI clone, and AST, a digital printing company in Dubai (a founder film and a 30-second film for AST Digital Print Center).
 - [Print That Talks](${SITE_URL}/print-that-talks) — QR-linked video for printed business cards, menus, packaging and invites in Dubai, by FluoDigital. A customer scans a small QR code on the print and a short video plays in the phone browser, with no app. The video can be in English or Arabic. Print shops can offer it with their own orders.
 - [Talking Menus](${SITE_URL}/talking-menus) — QR video menus for restaurants and cafés in Dubai: the chef on video in English and Arabic, every dish with allergen filters, and orders by WhatsApp, with no app. A sample menu can be opened from the page.
+
+## Guides (${GUIDE_LIST.length})
+
+Each answers one question, with its sources listed on the page.
+
+${GUIDE_LIST.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}) — ${g.answer}`).join('\n')}
 
 ## AI skills catalog${skills.length ? ` (top ${skills.length} of the published catalog)` : ''}
 

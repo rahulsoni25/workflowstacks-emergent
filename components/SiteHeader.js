@@ -18,9 +18,6 @@ import WsMark from '@/components/WsMark'
 const NAV_GROUPS = [
   {
     label: 'AI Avatars',
-    // Keep these links in the server-rendered HTML even while the dropdown is
-    // closed. The other groups mount on click, so crawlers never see them.
-    alwaysRender: true,
     // `plain`: static landing pages served by a rewrite (LANDING_PAGES in
     // next.config.js), so they need a full page load, not a client-side <Link>.
     items: [
@@ -60,7 +57,8 @@ const NAV_GROUPS = [
   {
     label: 'Learn',
     items: [
-      { href: '/blog', label: 'Journal', note: 'Tested guides' },
+      { href: '/guides', label: 'Guides', note: 'One question each, answered with sources' },
+      { href: '/blog', label: 'Journal', note: 'n8n and automation articles' },
       { href: '/learn/how-it-works', label: 'How It Works' },
       { href: '/learn/skills', label: 'What Are Skills' },
       { href: '/learn/mcp', label: 'What Is MCP' },
@@ -85,7 +83,8 @@ function DesktopDropdown({ group, openLabel, setOpenLabel }) {
         {group.label}
         <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
-      {(isOpen || group.alwaysRender) && (
+      {/* Always in the HTML, hidden while closed. A menu that mounts on click
+          is invisible to crawlers, and this is on every page. */}
         <div className={`absolute left-0 top-full pt-2 z-50 ${isOpen ? '' : 'hidden'}`}>
           <div className="min-w-[240px] rounded-xl border border-[#262B2D] bg-[#101314] backdrop-blur-xl p-1.5 shadow-2xl shadow-black/40">
             {group.items.map((item) => (
@@ -101,7 +100,6 @@ function DesktopDropdown({ group, openLabel, setOpenLabel }) {
             ))}
           </div>
         </div>
-      )}
     </div>
   )
 }
