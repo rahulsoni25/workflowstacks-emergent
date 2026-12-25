@@ -103,7 +103,7 @@ export default async function CreatorsPage() {
         </section>
 
         <p className="mt-10 text-[13px] text-text-muted">
-          Listed here and would rather not be? Email <a href="mailto:hello@workflowstacks.com" className="text-[#C6F24E]">hello@workflowstacks.com</a> and we will remove your page.
+          Listed here and would rather not be? Email <a href="mailto:rahul@workflowstacks.com" className="text-[#C6F24E]">rahul@workflowstacks.com</a> and we will remove your page.
         </p>
       </div>
     </div>
