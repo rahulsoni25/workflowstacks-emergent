@@ -25,7 +25,7 @@ env:
   BASE_URL: https://workflowstacks.com
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: seo-daily
@@ -46,22 +46,5 @@ jobs:
           CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$BASE_URL/")
           if [ "$CODE" != "200" ]; then echo "::error::$BASE_URL answered HTTP $CODE. No report written."; exit 1; fi
 
-      - name: Collect and write the report
-        env:
-          ADMIN_SECRET: ${{ secrets.ADMIN_SECRET }}
-          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
-          SKILL_SAMPLE: ${{ github.event.inputs.skill_sample || '40' }}
-        run: node scripts/seo-daily.mjs | tee -a "$GITHUB_STEP_SUMMARY"
-
-      - name: Commit the report
-        run: |
-          git config user.name "seo-review-bot"
-          git config user.email "seo-review-bot@users.noreply.github.com"
-          git add reports/seo/daily
-          if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "Daily SEO numbers $(date -u +%F)"
-          for i in 1 2 3; do
-            git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
-            git pull --rebase origin "$GITHUB_REF_NAME"
-          done
-          exit 1
+      - name: stats
+        run: node scripts/gate-stats.mjs
