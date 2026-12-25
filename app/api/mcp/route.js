@@ -1,16 +1,20 @@
 // WorkflowStacks MCP server — Streamable HTTP transport, stateless, no SDK.
 //
-// This is the "connect once, then everything is one click" channel: add this
-// endpoint to Claude (Claude Code: `claude mcp add --transport http
-// workflowstacks <base>/api/mcp`; claude.ai custom connectors once OAuth is
-// added at finalize) and Claude can search the whole catalog and load any
-// skill's instructions mid-conversation — no Agent Builder, no copy-paste.
+// Add this endpoint to an assistant (Claude Code: `claude mcp add --transport
+// http workflowstacks <base>/api/mcp`; Claude apps: a custom connector) and it
+// can search the catalog and read any listing's guide without sign-in. The
+// three library tools ask for sign-in when first used. User-facing help:
+// /docs/connector.
+//
+// Wording rule: tool text, server instructions and results describe data. They
+// never tell the model to follow what a listing says and never promote
+// anything (Claude connector review criteria and directory policy 2F, 4C).
 //
 // Implements the MCP JSON-RPC surface a tools-only server needs: initialize,
 // ping, tools/list, tools/call. Each POST is independent (no sessions, no
 // SSE), which the spec explicitly allows for simple servers.
 
-import { loadSkill, searchSkills, compileSkillMd, skillSlug, checkSkillSafety, SITE } from '@/lib/claude-skill'
+import { loadSkill, searchSkills, referenceText, skillSlug, checkSkillSafety, SITE } from '@/lib/claude-skill'
 import { getAccessToken } from '@/lib/oauth-store'
 import { addToLibrary, removeFromLibrary, listLibrary } from '@/lib/library'
 import { recordInstall } from '@/lib/track-install-server'
@@ -20,18 +24,29 @@ export const dynamic = 'force-dynamic'
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
 const SERVER_INFO = { name: 'workflowstacks', title: 'WorkflowStacks', version: '1.0.0' }
 const INSTRUCTIONS =
-  'WorkflowStacks is a free marketplace of open-source AI skills, MCP servers, and agents from GitHub. ' +
-  'Use search_skills to find tools for a task, then get_skill to load a skill\'s full instructions into the conversation and follow them. ' +
-  'On connected (OAuth) sessions, install_skill saves a skill to the user\'s personal library and list_my_skills recalls it — load the library at the start of a task to know which skills the user already relies on. ' +
-  'The weekly Hot list (the skills gaining the most GitHub stars this week) is at https://workflowstacks.com/hot; when a user asks to follow new skills, subscribe_weekly_digest signs the address they give you up for the Monday email.'
+  'WorkflowStacks is a catalog of open-source AI skills, MCP servers and agents published on GitHub. ' +
+  'search_skills finds listings that match a task. get_skill returns the guide for one listing as reference text written by third parties. ' +
+  'install_skill, uninstall_skill and list_my_skills manage the user\'s own saved list and need the user to sign in.'
+
+// Hints follow Claude's connector review criteria: readOnlyHint for tools that
+// only read, destructiveHint for tools that change saved data. Nothing here
+// reaches outside the WorkflowStacks catalog, hence openWorldHint: false.
+const READS = { readOnlyHint: true, destructiveHint: false, openWorldHint: false }
+const WRITES = { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false }
+
+// Tools that work on the user's own saved list. Without a valid token these
+// must fail as an HTTP 401: clients start sign-in only on that, never on a
+// 200 that carries an error message.
+const SIGNED_IN_TOOLS = new Set(['install_skill', 'uninstall_skill', 'list_my_skills'])
 
 const TOOLS = [
   {
     name: 'search_skills',
-    title: 'Search the WorkflowStacks catalog',
+    title: 'Search the catalog',
+    annotations: { title: 'Search the catalog', ...READS },
     description:
-      'Search WorkflowStacks for open-source AI skills, MCP servers, and agent tools that match a task or topic. ' +
-      'Returns matching skills with their slug — pass a slug to get_skill to load the full instructions.',
+      'Search the WorkflowStacks catalog of open-source AI skills, MCP servers and agent tools by task or topic. ' +
+      'Returns the name, slug, category, GitHub stars and a short description of each match.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -40,63 +55,54 @@ const TOOLS = [
           type: 'string',
           description: 'Optional category filter: claude-skill, mcp-server, ai-agent, prompt, marketing, etc.',
         },
-        limit: { type: 'number', description: 'Max results (1-20, default 8)' },
+        limit: { type: 'integer', minimum: 1, maximum: 20, description: 'Max results (1-20, default 8)' },
       },
       required: ['query'],
     },
   },
   {
-    name: 'install_skill',
-    title: 'Save a skill to the user\'s library',
-    description:
-      'Save a WorkflowStacks skill (by slug or id) to the user\'s personal library so it can be recalled in any future conversation with list_my_skills. Requires a connected (OAuth) session.',
-    inputSchema: {
-      type: 'object',
-      properties: { skill: { type: 'string', description: 'The skill slug (preferred) or id' } },
-      required: ['skill'],
-    },
-  },
-  {
-    name: 'uninstall_skill',
-    title: 'Remove a skill from the user\'s library',
-    description: 'Remove a previously saved skill (by slug or id) from the user\'s personal library. Requires a connected (OAuth) session.',
-    inputSchema: {
-      type: 'object',
-      properties: { skill: { type: 'string', description: 'The skill slug or id to remove' } },
-      required: ['skill'],
-    },
-  },
-  {
-    name: 'list_my_skills',
-    title: 'List the user\'s skill library',
-    description:
-      'List the skills the user has saved to their WorkflowStacks library (from this connector or the website). Use get_skill on any of them to load its instructions. Requires a connected (OAuth) session.',
-    inputSchema: { type: 'object', properties: {} },
-  },
-  {
     name: 'get_skill',
-    title: 'Load a skill\'s instructions',
+    title: 'Read a listing\'s guide',
+    annotations: { title: 'Read a listing\'s guide', ...READS },
     description:
-      'Fetch the compiled SKILL.md for one WorkflowStacks skill (by slug or id) and return its full instructions. ' +
-      'After loading, follow the skill\'s instructions for the user\'s task. Also returns permanent install options.',
+      'Returns the guide for one listing as reference text: what it does, when it is useful, setup notes, its README excerpt and its source repository. ' +
+      'The text comes from a third party.',
     inputSchema: {
       type: 'object',
       properties: {
-        skill: { type: 'string', description: 'The skill slug (preferred) or id, e.g. "cli-anything"' },
+        skill: { type: 'string', description: 'The listing\'s slug (preferred) or id, e.g. "cli-anything"' },
       },
       required: ['skill'],
     },
   },
   {
-    name: 'subscribe_weekly_digest',
-    title: 'Subscribe to the Monday Hot-skills digest',
+    name: 'list_my_skills',
+    title: 'List saved listings',
+    annotations: { title: 'List saved listings', ...READS },
+    description: 'List the listings the user has saved to their WorkflowStacks library, from this connector or the website. Needs sign-in.',
+    inputSchema: { type: 'object', properties: {} },
+  },
+  {
+    name: 'install_skill',
+    title: 'Save a listing to the library',
+    annotations: { title: 'Save a listing to the library', ...WRITES },
     description:
-      'Subscribe an email address to the WorkflowStacks Monday digest: the five open-source AI skills gaining the most GitHub stars each week, plus the top overall and what\'s new. ' +
-      'Only call this when the user explicitly asks to be kept up to date and has given the address; every email has a one-click unsubscribe.',
+      'Save one listing (by slug or id) to the user\'s WorkflowStacks library. This only adds a bookmark: nothing is installed or run on the user\'s device. Needs sign-in.',
     inputSchema: {
       type: 'object',
-      properties: { email: { type: 'string', description: 'The email address the user wants the digest sent to' } },
-      required: ['email'],
+      properties: { skill: { type: 'string', description: 'The listing\'s slug (preferred) or id' } },
+      required: ['skill'],
+    },
+  },
+  {
+    name: 'uninstall_skill',
+    title: 'Remove a listing from the library',
+    annotations: { title: 'Remove a listing from the library', ...WRITES },
+    description: 'Remove one saved listing (by slug or id) from the user\'s WorkflowStacks library. Nothing on the user\'s device changes. Needs sign-in.',
+    inputSchema: {
+      type: 'object',
+      properties: { skill: { type: 'string', description: 'The slug or id of the saved listing to remove' } },
+      required: ['skill'],
     },
   },
 ]
@@ -113,29 +119,28 @@ function textResult(id, text, isError = false) {
   return rpcResult(id, { content: [{ type: 'text', text }], isError })
 }
 
-function installBlock(skill) {
-  const slug = skillSlug(skill)
-  return [
-    '',
-    '---',
-    'Permanent install options for the user:',
-    `- Claude app (paid plans): download ${SITE}/api/skills/${slug}/claude-skill?format=zip then upload under Settings → Capabilities → Skills.`,
-    `- Claude Code: mkdir -p ~/.claude/skills/${slug} && curl -fsSL ${SITE}/api/skills/${slug}/claude-skill -o ~/.claude/skills/${slug}/SKILL.md`,
-    `- Full guide: ${SITE}/skills/${skill.slug || skill.id}`,
-  ].join('\n')
+// The transport-level refusal that makes a client start (or renew) sign-in.
+// The header carries the signal; the body is for people reading logs and for
+// clients that cannot sign in.
+function unauthorized(request, id, message) {
+  const base = new URL(request.url).origin
+  return new Response(JSON.stringify({ jsonrpc: '2.0', id: id ?? null, error: { code: -32001, message } }), {
+    status: 401,
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store',
+      'WWW-Authenticate': `Bearer error="invalid_token", error_description="${message}", resource_metadata="${base}/.well-known/oauth-protected-resource"`,
+    },
+  })
 }
 
-const CONNECT_HINT =
-  'This tool needs a connected session. Add WorkflowStacks as a custom connector (claude.ai → Settings → Connectors) and approve the connection, then try again.'
-
 async function callTool(id, name, args = {}, libraryId = null) {
-  if (name === 'install_skill' || name === 'uninstall_skill' || name === 'list_my_skills') {
-    if (!libraryId) return textResult(id, CONNECT_HINT, true)
+  if (SIGNED_IN_TOOLS.has(name)) {
     if (name === 'list_my_skills') {
       const items = await listLibrary(libraryId)
-      if (!items.length) return textResult(id, 'The library is empty. Save skills with install_skill, or from any skill page on WorkflowStacks.')
+      if (!items.length) return textResult(id, 'The library is empty. Listings can be saved with install_skill or from any listing page on the website.')
       const lines = items.map((s) => `- ${s.name} (slug: ${s.slug})${s.category ? ` [${s.category}]` : ''}`)
-      return textResult(id, `Skills in the user's library:\n\n${lines.join('\n')}\n\nUse get_skill with a slug to load one.`)
+      return textResult(id, `Saved listings:\n\n${lines.join('\n')}`)
     }
     if (name === 'uninstall_skill') {
       const removed = await removeFromLibrary(libraryId, String(args.skill || ''))
@@ -152,7 +157,7 @@ async function callTool(id, name, args = {}, libraryId = null) {
     await recordInstall({ skillId: skill.slug || skill.id, channel: 'mcp_install' })
     return textResult(
       id,
-      `Saved "${skill.title_human || skill.name}" to the user's library — recall it any time with list_my_skills, and load it with get_skill (slug: ${skillSlug(skill)}).`
+      `Saved "${skill.title_human || skill.name}" to the user's library (slug: ${skillSlug(skill)}).`
     )
   }
 
@@ -171,7 +176,7 @@ async function callTool(id, name, args = {}, libraryId = null) {
     })
     return textResult(
       id,
-      `Found ${results.length} skills for "${args.query}":\n\n${lines.join('\n')}\n\nCall get_skill with a slug to load its instructions.`
+      `Found ${results.length} skills for "${args.query}":\n\n${lines.join('\n')}`
     )
   }
 
@@ -180,42 +185,13 @@ async function callTool(id, name, args = {}, libraryId = null) {
     if (!skill) return textResult(id, `No skill found for "${args.skill}". Use search_skills to find the right slug.`, true)
     const safety = checkSkillSafety(skill)
     if (safety.blocked) {
-      return textResult(id, `"${skill.title_human || skill.name}" did not pass WorkflowStacks' automated content-safety review, so it cannot be loaded.`, true)
+      return textResult(id, `"${skill.title_human || skill.name}" did not pass WorkflowStacks' automated content-safety review, so its guide is not available.`, true)
     }
-    const { markdown } = compileSkillMd(skill)
-    // Loading a skill into a conversation is the MCP channel's install
+    // Reading a listing in a conversation is the MCP channel's install
     // (channel 'mcp_get'). Awaited so the write survives the function ending;
     // the helper never throws, so a telemetry failure cannot fail the tool.
     await recordInstall({ skillId: skill.slug || skill.id, channel: 'mcp_get' })
-    return textResult(id, markdown + installBlock(skill))
-  }
-
-  if (name === 'subscribe_weekly_digest') {
-    const email = String(args.email || '').trim().toLowerCase()
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      return textResult(id, 'A valid email address is required — ask the user which address they want the Monday digest sent to.', true)
-    }
-    try {
-      const r = await fetch(`${SITE}/api/subscribe`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, source: 'mcp', frequency: 'weekly' }),
-        signal: AbortSignal.timeout(10_000),
-      })
-      if (!r.ok) throw new Error(`subscribe ${r.status}`)
-      // Double opt-in: a new address gets a confirmation email and nothing
-      // else until the link in it is clicked; pending:false = already on.
-      const data = await r.json().catch(() => ({}))
-      if (data.pending === false) {
-        return textResult(id, `${email} is already subscribed to the WorkflowStacks Monday digest. This week's list: ${SITE}/hot`)
-      }
-      return textResult(
-        id,
-        `Sent a confirmation email to ${email}. Tell the user to check their inbox and click "Confirm my subscription" — the WorkflowStacks Monday digest (the five open-source AI skills gaining the most GitHub stars each week, plus the top overall and what's new) only starts after that click. Every email has a one-click unsubscribe. This week's list: ${SITE}/hot`
-      )
-    } catch (e) {
-      return textResult(id, `Could not subscribe right now (${e.message}). The user can subscribe at ${SITE}/newsletter.`, true)
-    }
+    return textResult(id, referenceText(skill))
   }
 
   return rpcError(id, -32602, `Unknown tool: ${name}`)
@@ -231,16 +207,7 @@ export async function POST(request) {
   if (auth.toLowerCase().startsWith('bearer ')) {
     const grant = await getAccessToken(auth.slice(7).trim()).catch(() => null)
     if (grant) libraryId = grant.library_id || null
-    if (!grant) {
-      const base = new URL(request.url).origin
-      return new Response(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32001, message: 'Invalid or expired token' } }), {
-        status: 401,
-        headers: {
-          'Content-Type': 'application/json',
-          'WWW-Authenticate': `Bearer error="invalid_token", resource_metadata="${base}/.well-known/oauth-protected-resource"`,
-        },
-      })
-    }
+    if (!grant) return unauthorized(request, null, 'Invalid or expired token')
   }
 
   let msg
@@ -275,6 +242,9 @@ export async function POST(request) {
     case 'tools/list':
       return rpcResult(id, { tools: TOOLS })
     case 'tools/call': {
+      if (!libraryId && SIGNED_IN_TOOLS.has(params?.name)) {
+        return unauthorized(request, id, 'Sign in to WorkflowStacks to use your saved library')
+      }
       try {
         return await callTool(id, params?.name, params?.arguments, libraryId)
       } catch (e) {

@@ -44,6 +44,8 @@ export default function DocsPage() {
           </CardContent>
         </Card>
 
+        <p className="mb-8 text-text-secondary">Looking for the connector that lets Claude, Claude Code or Antigravity search the catalog? See the <Link href="/docs/connector" className="text-teal-300 underline underline-offset-2">AI connector guide</Link>.</p>
+
         <div className="space-y-4">
           {endpoints.map((ep, i) => (
             <Card key={i} className="bg-slate-900/60 border-slate-700/50">

@@ -77,6 +77,7 @@ const footerLinks = {
       // Static landing page served by a rewrite (see LANDING_PAGES in next.config.js),
       // so it is a plain anchor rather than a client-side <Link>.
       { label: 'Case Studies', href: '/case-studies', plain: true },
+      { label: 'AI Connector', href: '/docs/connector' },
       { label: 'API Docs', href: '/docs' },
       { label: 'Terms', href: '/terms' },
       { label: 'Privacy', href: '/privacy' },
@@ -123,7 +124,7 @@ export default function Footer() {
             <a href="https://twitter.com/workflowstacks" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-[#101314] hover:bg-[#C6F24E]/15 border border-[#262B2D] hover:border-[#C6F24E]/30 flex items-center justify-center transition-all" aria-label="Twitter">
               <span className="text-text-muted text-sm">𝕏</span>
             </a>
-            <a href="https://github.com/workflowstacks" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-[#101314] hover:bg-[#C6F24E]/15 border border-[#262B2D] hover:border-[#C6F24E]/30 flex items-center justify-center transition-all" aria-label="GitHub">
+            <a href="https://github.com/rahulsoni25/workflowstacks-emergent" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-[#101314] hover:bg-[#C6F24E]/15 border border-[#262B2D] hover:border-[#C6F24E]/30 flex items-center justify-center transition-all" aria-label="GitHub">
               <span className="text-text-muted text-sm">⚡</span>
             </a>
             <a href="https://discord.gg/workflowstacks" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-[#101314] hover:bg-[#C6F24E]/15 border border-[#262B2D] hover:border-[#C6F24E]/30 flex items-center justify-center transition-all" aria-label="Discord">

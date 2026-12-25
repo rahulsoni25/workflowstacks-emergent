@@ -63,6 +63,7 @@ export default async function AboutPage() {
             <CardContent className="py-6">
               <h2 className="text-2xl font-bold text-white mb-3">Our Mission</h2>
               <p className="text-text-secondary leading-relaxed">We built {SITE_NAME} for {AUDIENCE}. The tools already exist on GitHub; our job is to find them, quality-gate them, and make them installable in one click.</p>
+              <p className="text-text-secondary leading-relaxed mt-4">{SITE_NAME} was founded by Rahul Soni, founder and director of FluoDigital, its parent company.</p>
             </CardContent>
           </Card>
 

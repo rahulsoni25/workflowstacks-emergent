@@ -22,7 +22,7 @@ export default function LibraryClient({ initialItems = [] }) {
       <div className="border border-slate-700/50 rounded-xl bg-slate-900/50 p-10 text-center">
         <BookMarked className="w-8 h-8 text-teal-400 mx-auto mb-3" />
         <p className="text-text-secondary font-medium mb-1">Nothing saved yet</p>
-        <p className="text-text-muted text-sm mb-5">Hit "Save to My Library" on any skill, or ask Claude to install one via the connector.</p>
+        <p className="text-text-muted text-sm mb-5">Hit "Save to My Library" on any skill, or ask Claude to save one with the connector.</p>
         <Link href="/skills">
           <Button className="bg-gradient-to-r from-teal-500 to-cyan-500 text-white">Browse skills</Button>
         </Link>

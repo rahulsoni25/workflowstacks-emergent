@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import Link from 'next/link'
 import { formatDate } from '@/lib/format-date'
+import { looksLikeCommand } from '@/lib/looks-like-command'
 import { motion } from 'framer-motion'
 import CodeflowCard from './CodeflowCard'
 import AddToClaude from '@/components/AddToClaude'
@@ -307,7 +308,7 @@ export default function SkillDetailClient({ skill, sourceSpec, codeflow = null, 
                     {guide.examplePrompt && (
                       <div>
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-white font-semibold">Ready-to-paste prompt</span>
+                          <span className="text-white font-semibold">{looksLikeCommand(guide.examplePrompt) ? 'Example command' : 'Ready-to-paste prompt'}</span>
                           <Button onClick={copyPrompt} variant="outline" size="sm" className="border-teal-500/30 text-teal-300 hover:bg-teal-500/10">
                             {copied ? <><CheckCircle2 className="w-4 h-4 mr-1.5" />Copied</> : <><Copy className="w-4 h-4 mr-1.5" />Copy</>}
                           </Button>
