@@ -84,9 +84,9 @@ Score each row separately; a row with no data is "no data", not a pass.
 
 Handling added by this skill, not from the article:
 - One call from the rows, the first that applies: **Kill** if any row with data is Kill; **Not enough data** if visitors are under 100, or there is neither conversion nor interview data; **Go** (or a concierge MVP, delivering by hand) only if every row with data is Go; otherwise **Pivot**.
-- A number on a shared boundary takes the lower column, except where the higher cell includes it (200 visitors and LTV:CAC of exactly 3:1 are Go). Borderline counts as not Go.
+- A number on a shared boundary takes the lower column, except where the higher cell includes it (200 visitors and LTV:CAC of exactly 3:1 are Go). Borderline counts as not Go. "8–10%" and "2–5%" mean: above the upper figure is Go; inside the range is borderline, not Go.
 - Clicks are divided by visitors. If a checkout existed and nobody paid, the pricing row cannot be Go. A CAC with no paying customer is **(assumed)**.
-- For Pivot or Kill, say which row caused it and the next cheap test. "8–10%" and "2–5%" mean: above the upper figure is Go; inside the range is borderline, not Go.
+- For Pivot or Kill, say which row caused it and the next cheap test.
 - Fewer than 100 visitors: this overrides Kill on the visitor row and the two conversion rows.
 - Waitlist above 5% up to 8% falls in a gap in the article's table: report it as borderline, not Go.
 - Show the raw counts. At 200 visitors, three people move the rate by 1.5 points.
