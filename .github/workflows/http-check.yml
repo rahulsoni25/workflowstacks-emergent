@@ -30,24 +30,21 @@ jobs:
       HOSTS: ${{ inputs.hosts }}
       MATCH: ${{ inputs.match }}
     steps:
-      - name: HTTP
+      - name: Read public blog articles as text
         run: |
-          for u in $URLS; do
-            echo "=================== $u"
-            code=$(curl -sS -o body.txt -D headers.txt --max-time 30 -w '%{http_code}' "$u") || echo "curl exit $?"
-            echo "status: $code"
-            grep -iE '^(location|server|content-type|x-vercel-id|x-vercel-error|x-vercel-cache|x-matched-path|cache-control):' headers.txt || true
-            echo "--- body, first 700 bytes ---"
-            head -c 700 body.txt | tr -d '\r'; echo
-            echo "--- tag ids in body ---"; grep -oE 'GTM-[A-Z0-9]{4,12}|G-[A-Z0-9]{6,12}|fbq\(.init.,.[0-9]{8,20}' body.txt | sort -u || true
-            if [ -n "$MATCH" ]; then echo "--- occurrences of \"$MATCH\" in body: $(grep -o -F -- "$MATCH" body.txt | wc -l) ---"; fi
-          done
-      - name: DNS
-        run: |
-          for n in $HOSTS; do
-            echo "=================== $n"
-            dig +noall +answer "$n" A
-            dig +noall +answer "$n" CNAME
-          done
-          echo "=================== NS"
-          dig +noall +answer NS "$(echo $HOSTS | cut -d' ' -f1)"
+          pip -q install beautifulsoup4 >/dev/null 2>&1
+          python3 - <<'PY'
+          import re,urllib.request,json,concurrent.futures as cf
+          from bs4 import BeautifulSoup
+          def get(u):
+              try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 check'}),timeout=40).read().decode()
+              except Exception as e: return 'ERR '+str(e)
+          sm=get('https://workflowstacks.com/sitemap.xml')
+          urls=sorted(set(re.findall(r'https://workflowstacks.com/blog/[^<]+',sm)))
+          print('COUNT',len(urls))
+          with cf.ThreadPoolExecutor(4) as ex: pages=list(ex.map(get,urls))
+          for u,h in zip(urls,pages):
+              s=BeautifulSoup(h,'html.parser'); a=s.find('article')
+              print('@@@@',u)
+              print(a.get_text('\n',strip=True) if a else h[:200])
+          PY
