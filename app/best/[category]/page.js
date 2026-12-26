@@ -7,6 +7,7 @@ import NewsletterSignup from '@/components/NewsletterSignup'
 import RankedSection from '@/components/RankedSection'
 import { isAiRelevant } from '@/lib/skill-relevance'
 import { getGatedSkills } from '@/lib/gated-skills'
+import { getGuide } from '@/lib/guides'
 
 // Programmatic "best of" roundups, one per catalog category. They rank for
 // "best <category> …" queries, link 20+ skill pages each (the crawl found
@@ -18,6 +19,9 @@ export function generateStaticParams() { return [] }
 
 const ALL = [...TYPE_CATEGORIES, ...FOR_CATEGORIES]
 const LABELS = Object.fromEntries(ALL)
+
+// A category whose question one of our guides answers better than a star ranking.
+const GUIDE_FOR = { marketing: 'claude-skills-for-marketing' }
 
 async function getJson(path) {
   try {
@@ -74,6 +78,7 @@ export default async function BestCategoryPage({ params }) {
     numberOfItems: top.length,
     itemListElement: top.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title_human || s.name, url: `${BASE}/skills/${s.slug || s.id}` })),
   }
+  const guide = GUIDE_FOR[category] ? getGuide(GUIDE_FOR[category]) : null
   const others = ALL.filter(([slug]) => slug !== category)
 
   return (
@@ -89,6 +94,12 @@ export default async function BestCategoryPage({ params }) {
           <p className="mt-3 text-[15.5px] leading-relaxed text-text-muted">
             Open-source {label.toLowerCase()} that are about AI by their own description, ranked by GitHub stars and refreshed weekly. The Hot section uses stars gained in the last 7 days, so newer repos can appear there before they reach the top list.
           </p>
+          {guide && (
+            <p className="mt-4 text-[15.5px] leading-relaxed text-text-primary">
+              Not sure which one you need? Read{' '}
+              <Link href={`/guides/${guide.slug}`} className="text-[#C6F24E]">{guide.title}</Link>.
+            </p>
+          )}
         </header>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[3fr_2fr]">

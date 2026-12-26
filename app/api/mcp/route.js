@@ -119,7 +119,8 @@ function installBlock(skill) {
     '',
     '---',
     'Permanent install options for the user:',
-    `- Claude app (paid plans): download ${SITE}/api/skills/${slug}/claude-skill?format=zip then upload under Settings → Capabilities → Skills.`,
+    // Plans and menus: support.claude.com article 12512180, read 2026-12-26.
+    `- Claude app (every plan, with code execution on): download ${SITE}/api/skills/${slug}/claude-skill?format=zip then upload it under Plugins → Add → Upload plugin, or Customize → Skills → + → Create skill → Upload a skill if the sidebar shows Customize.`,
     `- Claude Code: mkdir -p ~/.claude/skills/${slug} && curl -fsSL ${SITE}/api/skills/${slug}/claude-skill -o ~/.claude/skills/${slug}/SKILL.md`,
     `- Full guide: ${SITE}/skills/${skill.slug || skill.id}`,
   ].join('\n')
