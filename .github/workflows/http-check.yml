@@ -30,63 +30,21 @@ jobs:
       HOSTS: ${{ inputs.hosts }}
       MATCH: ${{ inputs.match }}
     steps:
-      - name: Crawl public pages
+      - name: Public API sample
         run: |
-          pip -q install beautifulsoup4 >/dev/null 2>&1
           python3 - <<'PY'
-          import re,urllib.request,urllib.error,json,time,concurrent.futures as cf
-          from urllib.parse import urljoin,urldefrag
-          from bs4 import BeautifulSoup
+          import json,urllib.request
           B='https://workflowstacks.com'
-          class NR(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self,*a): return None
-          op=urllib.request.build_opener(NR)
-          def get(u):
-              t=time.time()
-              try:
-                  r=op.open(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; site-owner-check)'}),timeout=40); return r.status,r.read().decode('utf8','ignore'),dict(r.headers),time.time()-t
-              except urllib.error.HTTPError as e: return e.code,'',dict(e.headers),time.time()-t
-              except Exception as e: return 0,'',{'err':str(e)},0
-          sm=get(B+'/sitemap.xml')[1]
-          urls=re.findall(r'<loc>([^<]+)',sm)
-          links={}
-          def page(u):
-              st,h,hd,t=get(u); d={'u':u.replace(B,'') or '/','st':st,'t':round(t,2),'kb':len(h)//1024}
-              if not h: d['loc']=hd.get('Location') or hd.get('location'); return d
-              s=BeautifulSoup(h,'html.parser')
-              m=lambda n:(s.find('meta',attrs={'name':n}) or {}).get('content','')
-              d['title']=s.title.string if s.title else ''; d['desc']=m('description'); d['rob']=m('robots')
-              c=s.find('link',rel='canonical'); d['can']=c.get('href') if c else None
-              d['h1']=[x.get_text(' ',strip=True)[:120] for x in s.find_all('h1')]
-              ty=[]
-              for j in s.find_all('script',type='application/ld+json'):
-                  try:
-                      x=json.loads(j.string); 
-                      ty+=re.findall(r'"@type": "([^"]+)"',json.dumps(x))
-                      if 'aggregateRating' in j.string: ty.append('!!RATING '+json.dumps(x)[:300])
-                  except Exception as e: ty.append('BADJSON')
-              d['ld']=ty
-              for a in s.find_all('a',href=True):
-                  l=urldefrag(urljoin(u,a['href']))[0]
-                  links.setdefault(l,set()).add(d['u'])
-              d['imgnoalt']=sum(1 for i in s.find_all('img') if i.get('alt') is None)
-              mn=s.find('main') or s.body
-              for x in mn.find_all(['script','style','nav','footer','header'])  if False else mn.find_all(['script','style']): x.extract()
-              tx=mn.get_text(' ',strip=True); d['w']=len(tx.split()); d['tx']=tx[:7000] if not d['u'].startswith('/skills/') and not d['u'].startswith('/blog/') else tx[:900]
-              return d
-          with cf.ThreadPoolExecutor(5) as ex:
-              for d in ex.map(page,urls): print('@P',json.dumps(d))
-          smset=set(urls)
-          inn=[l for l in links if l.startswith(B) and l not in smset and not l.startswith(B+'/skills/')and '/api/' not in l]
-          def chk(l):
-              st,h,hd,t=get(l); r=re.search(r'<meta name="robots" content="([^"]*)',h); return l,st,hd.get('Location') or hd.get('location') or '',r.group(1) if r else ''
-          with cf.ThreadPoolExecutor(5) as ex:
-              for l,st,loc,rb in ex.map(chk,inn[:260]): print('@L',json.dumps([l,st,loc,rb,len(links[l]),sorted(links[l])[:3]]))
-              sk=[l for l in links if l.startswith(B+'/skills/') and l not in smset]; print('@N skills linked not in sitemap',len(sk))
-              for l,st,loc,rb in ex.map(chk,sk[:60]): print('@S',json.dumps([l,st,loc,rb]))
-              ext=[l for l in links if l.startswith('http') and 'workflowstacks.com' not in l and not l.startswith('https://github.com/') ]
-              ext+=['https://github.com/workflowstacks']; print('@N ext',len(ext))
-              for l,st,loc,rb in ex.map(chk,ext[:120]): 
-                  if st not in (200,): print('@X',json.dumps([l,st,loc[:120],len(links.get(l,[])),sorted(links.get(l,[]))[:2]]))
-          for u in urls: print('@I',u.replace(B,'') or '/',len(links.get(u,[])))
+          def g(u): return json.load(urllib.request.urlopen(urllib.request.Request(B+u,headers={'User-Agent':'Mozilla/5.0 (compatible; site-owner-check)'}),timeout=40))
+          first=True
+          for c in ['ai-agent','claude-skill','mcp-server','prompt','automation','multi-agent','marketing','sales','analytics','support','design','devtools','saas-starter','computer-use','voice-ai','agent-memory','ai-evals','local-ai']:
+              try: d=g('/api/skills?category=%s&sort=popular&limit=40'%c)
+              except Exception as e: print('ERR',c,e); continue
+              if first: print('KEYS',sorted(d['skills'][0].keys())); first=False
+              for s in d['skills']: print('@K',json.dumps({k:s.get(k) for k in ['category','slug','name','title_human','description','github_topics','github_stars','rewrite_score','dead_repo']}|{'ug':len(json.dumps(s.get('use_guide') or ''))}))
+          for u in ['https://fluodigital.com/meet','https://www.fluodigital.com/meet','https://fluodigital.com/']:
+              import urllib.error
+              try: r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130'}),timeout=30); print('@U',u,r.status,r.geturl(),r.read()[:200])
+              except urllib.error.HTTPError as e: print('@U',u,e.code)
+              except Exception as e: print('@U',u,e)
           PY
