@@ -15,7 +15,8 @@ export function generateMetadata({ params }) {
   const s = getMcpServer(params.slug)
   if (!s) return {}
   return {
-    title: `${s.name} MCP Server for ${s.client || 'Claude Desktop'}: Setup | WorkflowStacks`,
+    // "Fetch (URL → markdown)" is a label for a list; a search result needs the short name.
+    title: `${s.name.replace(/ \(.*\)$/, '')} MCP Server for ${s.client || 'Claude Desktop'}: Setup | WorkflowStacks`,
     description: s.changed
       ? `${s.blurb} The older npm package is no longer maintained. This is the current setup, checked in ${fmtMonth(MCP_CHECKED)}.`
       : `${s.blurb} The config to paste, what to replace in it, and the Cursor and Claude Code installs. Checked in ${fmtMonth(MCP_CHECKED)}.`,
