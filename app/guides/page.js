@@ -4,7 +4,7 @@ import { SITE_URL, breadcrumbSchema, itemListSchema } from '@/lib/schema'
 
 export const metadata = {
   title: 'Guides: AI Skills, n8n Agents and AI Video | WorkflowStacks',
-  description: 'Short guides that answer one question each: fixing Claude and Antigravity skills, n8n agents that skip their tools, and what AI video costs in Dubai.',
+  description: 'Short guides that answer one question each: choosing and fixing Claude skills, n8n agents that skip their tools, and what AI video costs in Dubai.',
   alternates: { canonical: '/guides' },
 }
 

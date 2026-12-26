@@ -180,9 +180,9 @@ export default function AddToClaude({ skill, codeflow = null }) {
           </button>
           {showSteps && (
             <ol className="mt-2 space-y-1.5 text-sm text-text-secondary bg-slate-950/50 border border-slate-800 rounded-lg p-3">
-              <li className="flex gap-2"><span className="text-teal-400 font-semibold">1.</span><span>In the Claude app or claude.ai, open <span className="text-text-primary">Settings → Capabilities → Skills</span>.</span></li>
-              <li className="flex gap-2"><span className="text-teal-400 font-semibold">2.</span><span>Click <span className="text-text-primary">Upload skill</span> and pick the .zip you just downloaded. Done — Claude uses it automatically when relevant.</span></li>
-              <li className="text-xs text-text-muted pt-1">Skills require a paid Claude plan (Pro/Max/Team).</li>
+              <li className="flex gap-2"><span className="text-teal-400 font-semibold">1.</span><span>In Claude, open <span className="text-text-primary">Plugins → Add → Upload plugin</span>. If your sidebar shows Customize instead, open <span className="text-text-primary">Customize → Skills → + → Create skill → Upload a skill</span>.</span></li>
+              <li className="flex gap-2"><span className="text-teal-400 font-semibold">2.</span><span>Pick the .zip you just downloaded, and check that the skill is switched on. Claude uses it when your request matches it.</span></li>
+              <li className="text-xs text-text-muted pt-1">Works on every Claude plan. Code execution has to be on, under Settings → Capabilities.</li>
             </ol>
           )}
         </div>
