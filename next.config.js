@@ -105,6 +105,16 @@ const nextConfig = {
         destination: '/tools',
         permanent: true,
       },
+      // Pages merged on 2026-12-26. Same list as MERGED_OUTCOMES in
+      // lib/outcomes.js (an ES module this file cannot require);
+      // scripts/quality-check.mjs fails if the two differ.
+      { source: '/automate/ai-review-responder', destination: '/automate/automate-review-replies', permanent: true },
+      { source: '/automate/meeting-notes-to-email', destination: '/automate/automate-meeting-summaries', permanent: true },
+      { source: '/automate/automated-marketing-reports', destination: '/automate/automate-client-reports', permanent: true },
+      { source: '/automate/content-repurposing-automation', destination: '/automate/repurpose-blog-to-social', permanent: true },
+      { source: '/automate/bulk-product-descriptions-shopify', destination: '/automate/automate-product-descriptions', permanent: true },
+      // The Puppeteer MCP package is archived. Playwright does the same job.
+      { source: '/mcp/puppeteer', destination: '/mcp/playwright', permanent: true },
       ...LANDING_PAGES.flatMap((site) => [
         // The folder and its index.html are reachable at their real path;
         // fold both onto the canonical path so the page has one indexable URL.

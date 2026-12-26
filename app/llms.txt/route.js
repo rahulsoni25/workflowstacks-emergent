@@ -1,6 +1,6 @@
 import { TEMPLATES } from '@/lib/templates'
 import { BUNDLES } from '@/lib/bundles'
-import { MCP_SERVERS } from '@/lib/mcp-servers'
+import { MCP_SERVERS, MCP_CHECKED } from '@/lib/mcp-servers'
 import { OUTCOMES } from '@/lib/outcomes'
 import { KITS, kitItemCount } from '@/lib/kits'
 import { GUIDE_LIST } from '@/lib/guides'
@@ -110,15 +110,15 @@ ${templates.map((t) => `- [${t.title}](${SITE_URL}/templates/${t.slug}) — ${t.
 
 ${bundles.map((b) => `- [${b.title}](${SITE_URL}/bundles/${b.slug}) — ${b.tagline} $${b.price_usd} one-time. Requires: ${b.needs || 'no extra API keys'}.`).join('\n')}
 
-## Claude Desktop MCP server configurations (${mcp.length})
+## MCP server configurations for Claude (${mcp.length})
 
-Hand-verified configuration blocks for connecting MCP servers to Claude Desktop.
+Setup for connecting MCP servers to Claude, checked against each maintainer's documentation on ${MCP_CHECKED}. The GitHub, Brave Search, Slack, PostgreSQL and Google Maps entries replace npm packages that are no longer maintained.
 
 ${mcp.map((m) => `- [${m.title || m.name}](${SITE_URL}/mcp/${m.slug})`).join('\n')}
 
-## Journal — tested guides (${blogPosts.length} recent)
+## Journal (${blogPosts.length} articles)
 
-Hands-on articles, each checked against the actual workflow files and repos it covers.
+Articles drafted from the workflow files and documentation they link to.
 
 ${blogPosts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}) — ${p.excerpt || ''}`).join('\n')}
 

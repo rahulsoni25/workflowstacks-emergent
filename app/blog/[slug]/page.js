@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPublishedBySlug, relatedPosts, DEFAULT_AUTHOR, TOPICS, PERSONAS } from '@/lib/blog/store'
+import { CORRECTIONS } from '@/lib/blog/withheld'
 import { renderMarkdown, assembleBody } from '@/lib/blog/markdown'
 import { articleSchema, breadcrumbSchema } from '@/lib/schema'
 import AnswerBox from '@/components/blog/AnswerBox'
@@ -43,14 +44,16 @@ export default async function BlogPost({ params }) {
   const body = post.body_md || assembleBody(post)
   const { html, toc } = renderMarkdown(body)
   const related = await relatedPosts(post)
-  const author = post.author || DEFAULT_AUTHOR
+  // The stored copy of the author block carries an old bio, so ours wins by id.
+  const author = !post.author || post.author.id === DEFAULT_AUTHOR.id ? DEFAULT_AUTHOR : post.author
+  const correction = CORRECTIONS[post.slug] || null
 
   const article = articleSchema({
     title: post.title,
     description: post.meta_description || post.excerpt,
     url: `/blog/${post.slug}`,
     publishedAt: post.published_at,
-    modifiedAt: post.refreshed_at,
+    modifiedAt: correction?.date || post.refreshed_at,
     author,
     keywords: [post.seo?.primary, ...(post.seo?.secondary || [])].filter(Boolean),
   })
@@ -87,6 +90,13 @@ export default async function BlogPost({ params }) {
                 {post.reading_min ? <> · {post.reading_min} min read</> : null}
               </span>
             </div>
+
+            {correction && (
+              <div role="note" className="mt-6 rounded-xl border border-amber-300/40 bg-amber-300/10 p-5 text-[14.5px] leading-relaxed text-text-primary">
+                <strong>Correction, {fmtDate(correction.date)}.</strong> {correction.text}{' '}
+                <Link href={correction.href} className="text-[#C6F24E]">{correction.link}</Link>
+              </div>
+            )}
 
             <AnswerBox answer={post.answer} tldr={post.tldr} />
 

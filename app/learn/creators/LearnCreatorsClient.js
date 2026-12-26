@@ -13,7 +13,6 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/
 const STATS = [
   { icon: Sparkles, value: '2,700+', label: 'skills already indexed' },
   { icon: DollarSign, value: '85%', label: 'you keep, per sale' },
-  { icon: Users, value: '2,000+', label: 'active users looking for tools' },
 ]
 
 const GITHUB_STEPS = [

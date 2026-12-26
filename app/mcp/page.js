@@ -8,7 +8,7 @@ import { itemListSchema, breadcrumbSchema } from '@/lib/schema'
 export const metadata = {
   title: 'MCP Servers for Claude Desktop — Configs | WorkflowStacks',
   description:
-    'Add tools to Claude Desktop in under a minute. Verified, copy-paste MCP server configs — filesystem, GitHub, web search, browsers, databases, and more. Free.',
+    'Current MCP server configs for Claude: files, GitHub, web search, browsers, databases and more, checked against each maintainer’s documentation. Five replace packages that are no longer maintained.',
   alternates: { canonical: '/mcp' },
 }
 
@@ -21,7 +21,7 @@ export default function McpIndexPage() {
   // quoted back as a list by answer engines.
   const list = itemListSchema({
     name: 'MCP servers for Claude Desktop',
-    description: 'Verified, copy-paste MCP server configurations for Claude Desktop.',
+    description: 'MCP server configurations for Claude, checked against each maintainer’s documentation.',
     url: '/mcp',
     items: servers.map((s) => ({ name: s.title || s.name, url: `https://workflowstacks.com/mcp/${s.slug}` })),
   })
@@ -50,7 +50,7 @@ export default function McpIndexPage() {
           <h1 className="text-4xl md:text-5xl font-bold text-white text-center">MCP servers for Claude Desktop</h1>
         </div>
         <p className="text-lg text-text-secondary text-center mb-12 max-w-2xl mx-auto">
-          Give Claude real tools — files, web search, GitHub, databases. Each one is a verified, copy-paste config. Connected in under a minute.
+          Give Claude real tools: files, web search, GitHub, databases. Each config was checked against the maintainer’s own documentation in December 2026, and five replace older packages that are no longer maintained.
         </p>
 
         {categories.map((cat) => (

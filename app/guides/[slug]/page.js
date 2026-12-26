@@ -25,6 +25,7 @@ export function generateMetadata({ params }) {
     description: g.description,
     alternates: { canonical: url },
     openGraph: { title: g.title, description: g.description, type: 'article', url, publishedTime: g.published, modifiedTime: g.updated || g.published },
+    twitter: { card: 'summary_large_image', title: g.title, description: g.description },
   }
 }
 
