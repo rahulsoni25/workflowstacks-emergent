@@ -1,13 +1,15 @@
 name: Daily blog pipeline
 
-# One judged article a day: scout topics, start the best one, then advance the
+# One judged article per run: scout topics, start the best one, then advance the
 # state machine step by step (each call is one small Vercel function run).
 # The pipeline itself enforces the 1-post/day cap and the judge gate (>=8),
 # and BLOG_AUTOPUBLISH=false in Vercel env parks posts at "judged" for manual
 # approval in /admin/blog.
+#
+# Paused: no daily schedule since Dec 2026, manual runs only. None of the 26 /blog
+# pages was in Google on 2026-12-25, and published articles describe tests that
+# no one ran (docs/BLOG-PIPELINE.md). Restore the cron only when the owner asks.
 on:
-  schedule:
-    - cron: '30 5 * * *' # 05:30 UTC daily — before the 06:00 content refresh
   workflow_dispatch: {}
 
 env:
