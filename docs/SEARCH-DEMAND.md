@@ -14,7 +14,7 @@ many do, and no volume figures are given here because we have no source for any.
 | ai avatar dubai, ai video agency dubai, ai video company in dubai | UAE | yes | /guides/ai-avatar-video-cost-dubai, /ai-avatar | Good: few local pages give prices |
 | nfc business card dubai price, metal nfc business card dubai, video business cards price | UAE | yes | /guides/video-business-card-dubai, /print-that-talks | Fair: shops compete, few compare |
 | best claude skills for marketing, claude skills for seo, claude skills for marketing agency | US | yes | next | Hard but wide: many variants |
-| best claude skills not for coding, best claude skills for students | US | yes | next | Good |
+| best claude skills not for coding, best claude skills for students | US | yes | /guides/claude-skills-not-for-coding | Good |
 | claude skills vs plugins, vs projects, vs agents | US | yes | next | Fair |
 | n8n ai agent template free, n8n ai agent example github, n8n ai agent for whatsapp | US | yes | /templates, one page next | Fair |
 | codex skills not showing up, codex skills how to install | US | yes | /guides/codex-skills-not-showing-up | Good |
