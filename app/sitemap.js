@@ -41,7 +41,7 @@ import { GUIDE_LIST } from '../lib/guides'
 
 // Static, indexable routes
 const STATIC_ROUTES = [
-  '', '/skills', '/deals', '/partner', '/packs', '/playbooks', '/personas', '/builder', '/build-for-me',
+  '', '/skills', '/deals', '/packs', '/playbooks', '/personas', '/builder', '/build-for-me',
   '/templates',
   ...Object.keys(TEMPLATES).map((slug) => `/templates/${slug}`),
   '/tools',
@@ -68,7 +68,7 @@ const STATIC_ROUTES = [
   '/learn/mcp', '/learn/creators', '/learn/security', '/learn/resources',
   '/about', '/docs', '/help', '/enterprise', '/pricing', '/grade', '/cx-scan',
   '/privacy', '/terms',
-  // Left out on purpose: sign-up and form pages (/join, /upload, /submit,
+  // Left out on purpose: sign-up and form pages (/partner, /join, /upload, /submit,
   // /members, /community, /problems, /discover, /founder-launch). They stay live
   // and linked, but nobody searches for them.
   // Standalone landing pages served from public/sites/ (see LANDING_PAGES in

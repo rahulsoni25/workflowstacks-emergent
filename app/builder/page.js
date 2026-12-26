@@ -1328,7 +1328,21 @@ function BuilderPageInner() {
 
 export default function BuilderPage() {
   return (
-    <Suspense fallback={null}>
+    // The fallback is what crawlers and slow phones get in the HTML, so it says
+    // what the page is. It used to be null: an indexable page with no words on it.
+    <Suspense fallback={
+      <div className="container mx-auto max-w-3xl px-4 py-16">
+        <h1 className="text-4xl font-bold text-white">Build an AI agent, no code</h1>
+        <p className="mt-4 text-text-secondary">
+          Describe the job in plain words. The builder suggests open-source skills from the catalog, you choose which
+          ones to use, and it writes one blueprint that you paste into Claude, ChatGPT or Gemini. It is free.
+        </p>
+        <p className="mt-4 text-text-secondary">
+          Not sure where to start? <Link href="/packs">Starter packs</Link> open here with the skills already chosen, and{' '}
+          <Link href="/templates">workflow templates</Link> run on their own in n8n.
+        </p>
+      </div>
+    }>
       <BuilderPageInner />
     </Suspense>
   )

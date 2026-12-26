@@ -1,6 +1,7 @@
 import SkillsCatalogClient from './SkillsCatalogClient'
 import Link from 'next/link'
 import { SITE_URL as BASE } from '@/lib/site-url'
+import { getGatedSkills } from '@/lib/gated-skills'
 
 export const metadata = {
   title: 'Marketplace — AI Agents, Skills & MCP Servers | WorkflowStacks',
@@ -57,7 +58,7 @@ function trim(s) {
 }
 
 export default async function SkillsPage() {
-  const { skills: raw, total, hasMore } = await getSkills()
+  const [{ skills: raw, total, hasMore }, guides] = await Promise.all([getSkills(), getGatedSkills()])
   const skills = raw.map(trim)
   const itemList = {
     '@context': 'https://schema.org',
@@ -82,6 +83,19 @@ export default async function SkillsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
       <SkillsCatalogClient initialSkills={skills} initialTotal={total} initialHasMore={hasMore} pageSize={PAGE_SIZE} />
+      {guides.length > 0 && (
+        <section aria-labelledby="full-guides" className="container mx-auto max-w-6xl px-4 pb-12">
+          <h2 id="full-guides" className="mb-2 text-xl font-bold text-white">Skills with a full guide</h2>
+          <p className="mb-4 text-sm text-text-muted">What each one does, how to start, an example and what to watch for.</p>
+          <ul className="flex list-none flex-wrap gap-2 p-0">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/skills/${g.slug}`} className="inline-block rounded-md border border-[#323A3C] px-3 py-1.5 text-sm text-text-secondary hover:border-[#C6F24E] hover:text-white">{g.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {pages > 1 && (
         <nav aria-label="Browse the whole catalog" className="container mx-auto px-4 pb-16 max-w-6xl">
           <p className="text-sm text-text-muted mb-3">

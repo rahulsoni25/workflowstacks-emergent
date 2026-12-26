@@ -5,11 +5,13 @@ import { breadcrumbSchema } from '@/lib/schema'
 import { TYPE_CATEGORIES, FOR_CATEGORIES } from '@/lib/skill-display'
 import NewsletterSignup from '@/components/NewsletterSignup'
 import RankedSection from '@/components/RankedSection'
+import { isAiRelevant } from '@/lib/skill-relevance'
+import { getGatedSkills } from '@/lib/gated-skills'
 
 // Programmatic "best of" roundups, one per catalog category. They rank for
 // "best <category> …" queries, link 20+ skill pages each (the crawl found
 // most skill pages hanging off a single link), and carry the signup form.
-// Rendered on first request and refreshed daily, like skill pages.
+// Rendered on first request and refreshed weekly, like skill pages.
 export const revalidate = 604800
 export const dynamicParams = true
 export function generateStaticParams() { return [] }
@@ -36,7 +38,7 @@ export async function generateMetadata({ params }) {
   if (!label) return { title: 'Not found | WorkflowStacks' }
   return {
     title: `Best ${label} AI skills (${monthYear()}) — ranked by GitHub stars | WorkflowStacks`,
-    description: `The best open-source ${label.toLowerCase()} on WorkflowStacks, ranked by GitHub stars, plus the ones gaining the most stars this week and what’s new. Updated daily from the GitHub API.`,
+    description: `The best open-source ${label.toLowerCase()} on WorkflowStacks, ranked by GitHub stars, plus the ones gaining the most stars this week and what’s new. Star counts come from the GitHub API.`,
     alternates: { canonical: `/best/${params.category}` },
   }
 }
@@ -46,14 +48,17 @@ export default async function BestCategoryPage({ params }) {
   const label = LABELS[category]
   if (!label) notFound()
 
-  const [list, hotData] = await Promise.all([
-    getJson(`/api/skills?category=${encodeURIComponent(category)}&sort=popular&limit=20`),
+  // The stored category is unreliable: the Linux kernel is filed as an agent and
+  // was #3 on "Best Agents" until 2026-12-26. Fetch more than we show and keep
+  // only repos that are about AI by their own topics and description.
+  const [list, hotData, guides] = await Promise.all([
+    getJson(`/api/skills?category=${encodeURIComponent(category)}&sort=popular&limit=60`),
     getJson(`/api/hot?category=${encodeURIComponent(category)}`),
+    getGatedSkills({ category }),
   ])
-  const top = (list?.skills || []).filter((s) => !s.dead_repo)
-  const hot = (hotData?.hot || []).slice(0, 5)
-  const rising = (hotData?.rising || []).slice(0, 5)
-  const total = list?.total || top.length
+  const top = (list?.skills || []).filter((s) => !s.dead_repo && isAiRelevant(s)).slice(0, 20)
+  const hot = (hotData?.hot || []).filter((s) => isAiRelevant(s)).slice(0, 5)
+  const rising = (hotData?.rising || []).filter((s) => isAiRelevant(s)).slice(0, 5)
 
   const crumbs = breadcrumbSchema([
     { name: 'Home', path: '/' },
@@ -82,8 +87,7 @@ export default async function BestCategoryPage({ params }) {
           </div>
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-text-primary">Best {label} AI skills</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-text-muted">
-            {total ? `${Number(total).toLocaleString('en-US')} open-source ${label.toLowerCase()} in the catalog, ` : `Open-source ${label.toLowerCase()}, `}
-            ranked by GitHub stars and refreshed daily. The Hot section uses stars gained in the last 7 days, so newer repos can appear there before they reach the top list.
+            Open-source {label.toLowerCase()} that are about AI by their own description, ranked by GitHub stars and refreshed weekly. The Hot section uses stars gained in the last 7 days, so newer repos can appear there before they reach the top list.
           </p>
         </header>
 
@@ -97,6 +101,19 @@ export default async function BestCategoryPage({ params }) {
               rank
               empty="No published skills in this category yet."
             />
+            {guides.length > 0 && (
+              <section>
+                <h2 className="m-0 text-2xl font-bold tracking-tight text-text-primary">With a full guide</h2>
+                <p className="mt-2 text-sm text-text-muted">What it does, how to start, an example and what to watch for.</p>
+                <ul className="mt-3 flex list-none flex-wrap gap-2 p-0">
+                  {guides.map((g) => (
+                    <li key={g.slug}>
+                      <Link href={`/skills/${g.slug}`} className="inline-block rounded-md border border-[#323A3C] px-3 py-1.5 text-sm text-text-secondary no-underline hover:border-[#C6F24E] hover:text-white">{g.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             <RankedSection title={`🌱 New in ${label}`} hint="Added in the last 30 days" items={rising} />
           </div>
           <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">

@@ -25,7 +25,7 @@ export async function GET() {
   <channel>
     <title>The WorkflowStacks Journal</title>
     <link>${SITE_URL}/blog</link>
-    <description>Hands-on guides to n8n workflows, MCP servers, Claude Code and open-source AI agents.</description>
+    <description>Guides to n8n workflows, MCP servers, Claude Code and open-source AI agents.</description>
     <language>en</language>
 ${items}
   </channel>
