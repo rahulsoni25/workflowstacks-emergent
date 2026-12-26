@@ -234,6 +234,17 @@ row is still in the report and its CSVs. Rows are sent after the response
 (Vercel's `waitUntil`, `afterResponse` in `lib/talk.js`), so the sheet never
 delays the video.
 
+## Hologram mode (preview)
+
+A card with `hologram: true` (set through the codes API; the admin page has no
+switch yet) shows the video with a glow and scan lines and adds **See me in
+your room**, which puts the camera picture behind it. It is a screen overlay,
+not anchored AR. Film against pure black: the page blends black away with
+`mix-blend-mode: screen`, so no transparent video is needed. The camera starts
+only after a tap and nothing is recorded or sent. `/t/:code` allows the camera
+in `next.config.js`; every other page blocks it. No extra requests to the
+site. Sample: `HOLO01`, with a silent drawn stand-in clip.
+
 ## Hosting videos on workflowstacks.com (current setup)
 
 Until R2 is set up, client videos are files in this repo:

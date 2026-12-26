@@ -57,6 +57,31 @@ const HEADERS = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
 }
 
+// Styles for hologram mode, sent only to cards with `hologram` on. The video
+// is filmed on pure black and blended with `screen`, so the black drops out
+// over the glow, or over the camera picture, with no transparent video file.
+const HOLO_CSS = `.holo .stage{max-height:calc(100dvh - 330px);isolation:isolate;background:radial-gradient(ellipse 70% 12% at 50% 93%,rgba(44,229,212,.55),transparent 70%),radial-gradient(ellipse at 50% 45%,#0d3a40,#020607 75%);box-shadow:0 0 0 1px rgba(44,229,212,.35),0 0 45px rgba(44,229,212,.22)}
+.holo video#v{position:relative;z-index:1;background:transparent;mix-blend-mode:screen}
+.holo .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(150,255,244,.09) 0 1px,transparent 1px 4px)}
+.holo .over,.holo .end{z-index:2}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.room{margin-top:12px;width:100%;max-width:460px;min-height:52px;border-radius:999px;border:1px solid var(--acc);background:none;color:var(--acc);font:800 16px system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;cursor:pointer}
+.room[aria-pressed=true]{background:var(--acc);color:#05201d}
+.room:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.holo video#v{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}}`
+
+// Camera view for hologram cards. The picture stays on the phone: it is only
+// shown behind the video, never recorded or sent. No request to this site.
+const HOLO_JS = (t) => `(function(){var b=document.getElementById('room'),m=document.getElementById('roommsg'),v=document.getElementById('v'),o=document.getElementById('o'),stream=null,cam=null,busy=false,T=${js({ on: t.roomOn, off: t.roomOff, fail: t.roomFail })};
+function off(){if(stream)stream.getTracks().forEach(function(x){x.stop()});stream=null;if(cam)cam.remove();cam=null;b.setAttribute('aria-pressed','false');b.textContent=T.on}
+function fail(){off();m.textContent=T.fail;m.hidden=false}
+b.addEventListener('click',function(){if(stream){off();return}if(busy)return;m.hidden=true;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){fail();return}
+ busy=true;if(!o.hidden)o.click();
+ navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(s){busy=false;stream=s;cam=document.createElement('video');cam.id='cam';cam.muted=true;cam.setAttribute('playsinline','');cam.srcObject=s;v.parentNode.insertBefore(cam,v);var p=cam.play();if(p&&p.catch)p.catch(function(){});
+  b.setAttribute('aria-pressed','true');b.textContent=T.off;v.parentNode.scrollIntoView({behavior:'smooth',block:'start'})}).catch(function(){busy=false;fail()})});
+addEventListener('pagehide',off);document.addEventListener('visibilitychange',function(){if(document.hidden)off()})})();`
+
 // Generic line icons (not brand logos), 24×24, drawn with currentColor.
 const ICONS = {
   save: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M19 8v6M16 11h6"/>',
@@ -184,6 +209,7 @@ const STRINGS = {
     swapped: (n) => `Thank you! Saving ${n}'s contact…`,
     scanTitle: (n) => `Share your details with ${n}`, scanSub: (n) => `So ${n} can save you and follow up. The video plays next.`,
     scanSend: 'Send & watch', scanSkip: 'Skip and watch', close: 'Close',
+    roomOn: 'See me in your room', roomOff: 'Close camera', roomFail: 'The camera could not be opened. Allow camera access and try again.', roomPrivacy: 'The camera view stays on your phone: nothing is recorded or sent.',
     menu: 'Menu', menuJump: 'Menu ↓', book: 'Book a table', guestList: 'Join our guest list for offers', menuAsk: 'Ask the chef',
     tags: { veg: 'Vegetarian', vegan: 'Vegan', gf: 'Gluten-free', spicy: 'Spicy', nuts: 'Contains nuts', dairy: 'Contains dairy', popular: 'Popular', chef: 'Chef\'s pick', new: 'New' },
     filters: { veg: 'Vegetarian', vegan: 'Vegan', gf: 'Gluten-free', nonuts: 'No nuts' }, filterLabel: 'Show only',
@@ -221,6 +247,7 @@ const STRINGS = {
     swapped: (n) => `شكراً لك! جارٍ حفظ جهة اتصال ${n}…`,
     scanTitle: (n) => `شارك بياناتك مع ${n}`, scanSub: (n) => `ليحفظك ${n} ويتابع معك. سيبدأ الفيديو بعد ذلك.`,
     scanSend: 'أرسل وشاهد', scanSkip: 'تخطَّ وشاهد', close: 'إغلاق',
+    roomOn: 'شاهدني في غرفتك', roomOff: 'أغلق الكاميرا', roomFail: 'تعذّر فتح الكاميرا. اسمح بالوصول إلى الكاميرا وحاول مرة أخرى.', roomPrivacy: 'صورة الكاميرا تبقى على هاتفك: لا يُسجَّل أو يُرسل شيء.',
     menu: 'القائمة', menuJump: 'القائمة ↓', book: 'احجز طاولة', guestList: 'انضم إلى قائمة ضيوفنا للعروض', menuAsk: 'اسأل الشيف',
     tags: { veg: 'نباتي', vegan: 'نباتي صرف', gf: 'خالٍ من الغلوتين', spicy: 'حار', nuts: 'يحتوي على مكسرات', dairy: 'يحتوي على ألبان', popular: 'الأكثر طلباً', chef: 'اختيار الشيف', new: 'جديد' },
     filters: { veg: 'نباتي', vegan: 'نباتي صرف', gf: 'خالٍ من الغلوتين', nonuts: 'بدون مكسرات' }, filterLabel: 'اعرض فقط',
@@ -309,6 +336,8 @@ export async function GET(request, { params }) {
   const menu = menuFor(card, lang)
   const isMenu = menu.length > 0
   const product = productFor(card)
+  // Hologram mode is for talking cards, not menus.
+  const holo = Boolean(card.hologram) && !isMenu
   const dishClips = menu.some((x) => x.items.some((i) => i.video))
   const label = (a) => (a === 'reply' && seen.replied ? t.replyAgain : isMenu && a === 'whatsapp' ? t.book : t[a])
   const tile = (a) => `<a class="act${a === 'reply' ? ' hot' : ''}" data-a="${a}" href="${esc(go(a))}" rel="noopener"${a === 'save' ? '' : ' target="_blank"'}>${icon(a)}<span>${esc(label(a))}</span></a>`
@@ -439,11 +468,12 @@ ${qa.length ? ASK_CSS : ''}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 ${sheet || isMenu ? SHEET_CSS : ''}
 ${isMenu ? MENU_CSS : ''}
+${holo ? HOLO_CSS : ''}
 .over:focus-visible,.lang:focus-visible,.cta:focus-visible,.act:focus-visible,.soc:focus-visible,.again:focus-visible,.lead summary:focus-visible,.send:focus-visible,.lead input:focus-visible,.lead textarea:focus-visible{outline:3px solid #fff;outline-offset:3px}
 footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--soft);font-size:12.5px;max-width:460px}
 footer a{color:var(--soft)}
 @media (prefers-reduced-motion:no-preference){.btn{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.04)}}}
-</style></head><body>
+</style></head><body${holo ? ' class="holo"' : ''}>
 <header><h1>${esc(title)}</h1>${isMenu ? `<span class="hl"><a class="lang" href="#menu">${esc(t.menuJump)}</a>` : ''}${hasOther ? `<a class="lang" href="${esc(switchHref)}" lang="${other}">${esc(t.switchTo)}</a>` : ''}${isMenu ? '</span>' : ''}</header>
 ${card.note ? `<p class="note">${esc(card.note)}</p>` : ''}
 <div class="stage">
@@ -455,6 +485,7 @@ ${hello}
 ${actions.length ? `<div class="end" id="end" hidden><h2>${esc(t.thanksWatching)}</h2><nav class="acts" aria-label="${esc(title)}">${actions.map(tile).join('')}</nav><button class="again" id="again" type="button">${esc(t.again)}</button></div>` : ''}
 </div>
 ${dishClips ? `<button class="again dback" id="dback" type="button" hidden>${esc(t.dishBack)}</button>` : ''}
+${holo ? `<button class="room" id="room" type="button" aria-pressed="false">${esc(t.roomOn)}</button><p class="rhint" id="roommsg" role="status" hidden></p>` : ''}
 ${tiles}
 ${replyHint}
 ${menuHtml}
@@ -472,7 +503,7 @@ ${lead ? `<details class="lead" id="lead"><summary>${esc(isMenu ? t.guestList : 
 <button class="send" type="submit">${esc(t.send)}</button>
 </form><p class="msg" id="lm" role="status" aria-live="polite"></p></details>` : ''}
 ${sheet}
-<footer><p>${esc(t.privacy)} ${esc(t.privacyVisit)}${lead ? ` ${esc(t.privacyLead)}` : ''}</p><p><a href="${esc(product.url)}?src=player"><bdi>${esc(product.name)}</bdi></a> ${esc(t.by)} <bdi>${esc(BRAND.owner)}</bdi> · ${esc(t.powered)} <a href="${esc(BRAND.poweredByUrl)}" target="_blank" rel="noopener"><bdi>${esc(BRAND.poweredBy)}</bdi></a></p></footer>
+<footer><p>${esc(t.privacy)} ${esc(t.privacyVisit)}${holo ? ` ${esc(t.roomPrivacy)}` : ''}${lead ? ` ${esc(t.privacyLead)}` : ''}</p><p><a href="${esc(product.url)}?src=player"><bdi>${esc(product.name)}</bdi></a> ${esc(t.by)} <bdi>${esc(BRAND.owner)}</bdi> · ${esc(t.powered)} <a href="${esc(BRAND.poweredByUrl)}" target="_blank" rel="noopener"><bdi>${esc(BRAND.poweredBy)}</bdi></a></p></footer>
 <script>
 (function(){var v=document.getElementById('v'),o=document.getElementById('o'),e=document.getElementById('end');
 var GO=${js(goBase)},Q=${js(goQs)},TRACK=${!preview},played=false,watched=false,cur=-1,gate=null;
@@ -574,6 +605,7 @@ sf.addEventListener('submit',function(ev){ev.preventDefault();var body=check(sf,
  post(body,function(j){remember();sm('done',j.preview?T.preview:T.swapped);if(just)setTimeout(function(){location.href=just.href},900)},function(er){sb.disabled=false;sm('err',T[er]||T.fail)})});
 })();
 </script>
+${holo ? `<script>${HOLO_JS(t)}</script>` : ''}
 </body></html>`
   return new Response(html, { status: 200, headers: setCookie ? { ...HEADERS, 'Set-Cookie': setCookie } : HEADERS })
 }

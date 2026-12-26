@@ -173,6 +173,14 @@ const nextConfig = {
         ],
       },
       {
+        // Hologram cards' "See me in your room" opens the camera, after a tap.
+        // Only the card pages; a later rule wins for the same header.
+        source: "/t/:code",
+        headers: [
+          { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), browsing-topics=()" },
+        ],
+      },
+      {
         // CORS only on the API, not the whole site. The catalog is a public
         // read API (and /docs promises POST /api/agent-templates), so the
         // origin stays open unless CORS_ORIGINS narrows it — but nothing

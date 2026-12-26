@@ -60,6 +60,8 @@ function fieldsFrom(body) {
   if ('menu' in body) f.menu = { en: cleanMenuText(body.menu?.en), ar: cleanMenuText(body.menu?.ar) }
   if ('currency' in body) f.currency = clip(body.currency, 6).toUpperCase()
   if ('note' in body) f.note = clip(body.note, 240)
+  // Hologram mode: glow styling and the camera view (app/t/[code]/route.js).
+  if ('hologram' in body) f.hologram = Boolean(body.hologram)
   return f
 }
 
