@@ -33,18 +33,43 @@ jobs:
       - name: Public API sample
         run: |
           python3 - <<'PY'
-          import json,urllib.request
+          import urllib.request,urllib.error,re,concurrent.futures as cf
           B='https://workflowstacks.com'
-          def g(u): return json.load(urllib.request.urlopen(urllib.request.Request(B+u,headers={'User-Agent':'Mozilla/5.0 (compatible; site-owner-check)'}),timeout=40))
-          first=True
-          for c in ['ai-agent','claude-skill','mcp-server','prompt','automation','multi-agent','marketing','sales','analytics','support','design','devtools','saas-starter','computer-use','voice-ai','agent-memory','ai-evals','local-ai']:
-              try: d=g('/api/skills?category=%s&sort=popular&limit=40'%c)
-              except Exception as e: print('ERR',c,e); continue
-              if first: print('KEYS',sorted(d['skills'][0].keys())); first=False
-              for s in d['skills']: print('@K',json.dumps({k:s.get(k) for k in ['category','slug','name','title_human','description','github_topics','github_stars','rewrite_score','dead_repo']}|{'ug':len(json.dumps(s.get('use_guide') or ''))}))
-          for u in ['https://fluodigital.com/meet','https://www.fluodigital.com/meet','https://fluodigital.com/']:
-              import urllib.error
-              try: r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130'}),timeout=30); print('@U',u,r.status,r.geturl(),r.read()[:200])
-              except urllib.error.HTTPError as e: print('@U',u,e.code)
-              except Exception as e: print('@U',u,e)
+          class NR(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a): return None
+          op=urllib.request.build_opener(NR)
+          def g(u):
+              for t in range(2):
+                  try:
+                      r=op.open(urllib.request.Request(B+u if u.startswith('/') else u,headers={'User-Agent':'Mozilla/5.0 (compatible; site-owner-check)'}),timeout=40)
+                      return r.status,r.read().decode('utf8','replace'),r.headers
+                  except urllib.error.HTTPError as e:
+                      if e.code<500 or t: return e.code,'',e.headers
+                  except Exception as e:
+                      if t: return 0,str(e),{}
+          WH=['ai-support-ticket-auto-reply', 'blog-to-linkedin-x-n8n', 'claude-code-auto-reply', 'claude-code-github-mcp', 'claude-code-shopify-reviews', 'claude-code-support-agent', 'cold-email-n8n-workflow', 'customer-feedback-summarizer-n8n-workflow', 'lead-qualification-auto-booking', 'n8n-runway-automation', 'no-code-ai-support-chatbot', 'score-leads-icp-fit', 'seo-brief-n8n-claude', 'seo-content-briefs-claude-code-rank-tracker', 'shopify-review-replies-claude', 'shopify-review-reply-n8n-claude', 'weekly-investor-update', 'best-mcp-servers-claude-desktop']
+          sm=re.findall(r'<loc>([^<]+)</loc>',g('/sitemap.xml')[1]); print('@SITEMAP',len(sm))
+          print('@SM_WITHHELD',[u for u in sm if any(u.endswith('/blog/'+w) for w in WH)],'partner',[u for u in sm if u.endswith('/partner')])
+          with cf.ThreadPoolExecutor(12) as ex:
+              for w,r in zip(WH,ex.map(lambda w:g('/blog/'+w),WH)): print('@W',w,r[0])
+              pages=list(ex.map(g,sm))
+          bad=0; links={}
+          for u,(s,h,_) in zip(sm,pages):
+              p=u.replace(B,'') or '/'
+              can=re.search(r'rel="canonical" href="([^"]+)"',h); no=re.search(r'name="robots" content="[^"]*noindex',h)
+              iss=[]
+              if s!=200: iss.append(s)
+              if no: iss.append('noindex')
+              if can and can.group(1).rstrip('/')!=u.rstrip('/'): iss.append('canon '+can.group(1))
+              if not can: iss.append('no canonical')
+              for t in ['2,000+','fluodigital.com/meet','aggregateRating','support@workflowstacks.com','github.com/workflowstacks"']:
+                  if t in h: iss.append('HAS '+t)
+              if iss: bad+=1; print('@BAD',p,iss)
+              for l in set(re.findall(r'href="(/[^"#?]*)',h)): links.setdefault(l,p)
+          print('@CHECKED',len(sm),'bad',bad)
+          smp={u.replace(B,'') or '/' for u in sm}
+          lk=[w for w in WH if '/blog/'+w in links]; print('@LINKS_TO_WITHHELD',lk)
+          print('@ORPHAN_SKILLS',[p for p in smp if p.startswith('/skills/') and p not in links][:10])
+          for u in ['/automate/ai-review-responder','/automate/meeting-notes-to-email','/automate/automated-marketing-reports','/automate/content-repurposing-automation','/automate/bulk-product-descriptions-shopify','/mcp/puppeteer','/partner','/blog','/llms.txt','/robots.txt']:
+              s,h,hd=g(u); print('@R',u,s,hd.get('location'),'noindex' if 'noindex' in h[:9000] else '')
           PY
