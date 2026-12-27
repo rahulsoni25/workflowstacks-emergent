@@ -243,7 +243,7 @@ not anchored AR. Film against pure black: the page blends black away with
 `mix-blend-mode: screen`, so no transparent video is needed. The camera starts
 only after a tap and nothing is recorded or sent. `/t/:code` allows the camera
 in `next.config.js`; every other page blocks it. No extra requests to the
-site. Sample: `HOLO01`, with a silent drawn stand-in clip.
+site. Sample: `HOLO01`, with a silent clip from the FluoDigital film, cut out onto black.
 
 ## Hosting videos on workflowstacks.com (current setup)
 

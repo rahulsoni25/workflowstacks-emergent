@@ -64,7 +64,8 @@ const HOLO_CSS = `.holo .stage{max-height:calc(100dvh - 330px);isolation:isolate
 .holo video#v{position:relative;z-index:1;background:transparent;mix-blend-mode:screen}
 .holo .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(150,255,244,.09) 0 1px,transparent 1px 4px)}
 .holo .over,.holo .end{z-index:2}
-#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45)}
+.holo #cam~video#v{scale:.8;transform-origin:50% 100%}
 .room{margin-top:12px;width:100%;max-width:460px;min-height:52px;border-radius:999px;border:1px solid var(--acc);background:none;color:var(--acc);font:800 16px system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;cursor:pointer}
 .room[aria-pressed=true]{background:var(--acc);color:#05201d}
 .room:focus-visible{outline:3px solid #fff;outline-offset:3px}
