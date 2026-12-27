@@ -1,20 +1,20 @@
-# WorkflowStacks daily numbers, 2026-12-26
+# WorkflowStacks daily numbers, 2026-12-27
 
 Goal: 10,000 visits a month.
 
 | Number | Value | Source and dates |
 |---|---|---|
 | Visits, 28 days | not connected | Google Analytics needs GA4_PROPERTY_ID (docs/DAILY-NUMBERS.md) |
-| Google clicks, 28 days | 4 (+0 vs 2026-12-25) | Search Console, 2026-11-27 to 2026-12-24 |
-| Google impressions, 28 days | 28 (+0 vs 2026-12-25) | Search Console, 2026-11-27 to 2026-12-24 |
-| Google clicks / impressions, 7 days | 1 / 7 | Search Console, 2026-12-18 to 2026-12-24 |
-| Our own pages in Google | 1 of 185 (+0 vs 2026-12-25) | Search Console URL inspection, today |
+| Google clicks, 28 days | 3 (-1 vs 2026-12-26) | Search Console, 2026-11-28 to 2026-12-25 |
+| Google impressions, 28 days | 24 (-4 vs 2026-12-26) | Search Console, 2026-11-28 to 2026-12-25 |
+| Google clicks / impressions, 7 days | 1 / 6 | Search Console, 2026-12-19 to 2026-12-25 |
+| Our own pages in Google | 1 of 162 (+0 vs 2026-12-26) | Search Console URL inspection, today |
 | Skill pages in Google (sample) | 0 of 40 | Search Console URL inspection, today, a different 40 each day |
 | Bing | not connected | needs the BING_WEBMASTER_API_KEY secret (docs/DAILY-NUMBERS.md) |
-| Sitemap | 266 URLs (185 our own, 81 skill pages) | live sitemap.xml |
+| Sitemap | 239 URLs (162 our own, 77 skill pages) | live sitemap.xml |
 
-Newly in Google since 2026-12-25: none.
-Dropped since 2026-12-25: none.
+Newly in Google since 2026-12-26: none.
+Dropped since 2026-12-26: none.
 
 ## Key pages
 
@@ -35,8 +35,8 @@ Dropped since 2026-12-25: none.
 | /templates | no | Crawled - currently not indexed | 2026-12-07 |
 | /automate | no | Crawled - currently not indexed | 2026-12-07 |
 | /blog | no | Crawled - currently not indexed | 2026-12-07 |
-| /guides | no | Discovered - currently not indexed | never |
-| /guides/claude-skills-not-working | no | URL is unknown to Google | never |
+| /guides | no | URL is unknown to Google | never |
+| /guides/claude-skills-not-working | no | Discovered - currently not indexed | never |
 | /guides/antigravity-skills | no | Discovered - currently not indexed | never |
 | /guides/codex-skills-not-showing-up | no | URL is unknown to Google | never |
 | /guides/n8n-ai-agent-not-calling-tools | no | Discovered - currently not indexed | never |
@@ -47,15 +47,15 @@ Dropped since 2026-12-25: none.
 
 | Section | In Google | Checked |
 |---|---|---|
-| /blog | 0 | 26 |
 | /best | 0 | 19 |
-| /automate | 0 | 17 |
-| /mcp | 0 | 13 |
 | /templates | 0 | 13 |
 | /newsletter | 0 | 13 |
+| /mcp | 0 | 12 |
+| /automate | 0 | 12 |
 | /for | 0 | 10 |
+| /blog | 0 | 9 |
+| /guides | 0 | 8 |
 | /learn | 0 | 8 |
-| /guides | 0 | 7 |
 | /commands | 0 | 7 |
 | /case-studies | 0 | 6 |
 | /packs | 0 | 5 |
@@ -70,7 +70,6 @@ Dropped since 2026-12-25: none.
 | /skills | 0 | 1 |
 | /hot | 0 | 1 |
 | /deals | 0 | 1 |
-| /partner | 0 | 1 |
 | /builder | 0 | 1 |
 | /build-for-me | 0 | 1 |
 | /tools | 0 | 1 |
@@ -92,9 +91,9 @@ Dropped since 2026-12-25: none.
 | Google says | Our own pages | Skill pages sampled |
 |---|---|---|
 | Submitted and indexed | 1 | 0 |
-| URL is unknown to Google | 137 | 17 |
-| Crawled - currently not indexed | 42 | 23 |
-| Discovered - currently not indexed | 4 | 0 |
+| URL is unknown to Google | 116 | 23 |
+| Crawled - currently not indexed | 40 | 15 |
+| Discovered - currently not indexed | 4 | 2 |
 | Duplicate without user-selected canonical | 1 | 0 |
 
 ## Searches that showed the site, 28 days
@@ -105,15 +104,13 @@ Search Console returned no rows. It hides queries that very few people typed.
 
 | Page | Clicks | Impressions | Average position |
 |---|---|---|---|
-| / | 4 | 28 | 10.4 |
-| /skills/facebook-ads-analyzer | 0 | 2 | 3 |
+| / | 3 | 24 | 9.6 |
 
 ## Countries, 28 days
 
 | Country | Clicks | Impressions | Average position |
 |---|---|---|---|
-| ind | 4 | 8 | 3.8 |
-| are | 0 | 2 | 1 |
+| ind | 3 | 7 | 4 |
 | arg | 0 | 1 | 61 |
 | bra | 0 | 1 | 1 |
 | fra | 0 | 1 | 3 |
