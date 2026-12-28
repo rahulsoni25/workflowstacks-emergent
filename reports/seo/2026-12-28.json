@@ -1,0 +1,2324 @@
+{
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T14:13:14.386Z",
+  "previous_report": "2026-12-21.json",
+  "gsc": {
+    "week": {
+      "window": {
+        "startDate": "2026-12-20",
+        "endDate": "2026-12-26"
+      },
+      "clicks": 1,
+      "impressions": 8,
+      "ctr": 12.5,
+      "position": 2.1,
+      "change_pct": {
+        "clicks": null,
+        "impressions": 100,
+        "ctr": null,
+        "position": 34.6
+      }
+    },
+    "month": {
+      "window": {
+        "startDate": "2026-11-29",
+        "endDate": "2026-12-26"
+      },
+      "clicks": 3,
+      "impressions": 26,
+      "ctr": 11.54,
+      "position": 9,
+      "change_pct": {
+        "clicks": 50,
+        "impressions": -21.2,
+        "ctr": 90.4,
+        "position": 70.4
+      }
+    },
+    "daily_28": [
+      {
+        "date": "2026-11-29",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 25
+      },
+      {
+        "date": "2026-11-30",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-01",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-02",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-03",
+        "clicks": 1,
+        "impressions": 3,
+        "ctr": 33.33,
+        "position": 15
+      },
+      {
+        "date": "2026-12-04",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 24
+      },
+      {
+        "date": "2026-12-05",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-12-06",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "date": "2026-12-07",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-08",
+        "clicks": 1,
+        "impressions": 1,
+        "ctr": 100,
+        "position": 2
+      },
+      {
+        "date": "2026-12-09",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "date": "2026-12-10",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-11",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-12",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-13",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-14",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-15",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-16",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-17",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 3.7
+      },
+      {
+        "date": "2026-12-18",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "date": "2026-12-19",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-20",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 1.7
+      },
+      {
+        "date": "2026-12-21",
+        "clicks": 1,
+        "impressions": 1,
+        "ctr": 100,
+        "position": 1
+      },
+      {
+        "date": "2026-12-22",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 3.5
+      },
+      {
+        "date": "2026-12-23",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-24",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-25",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-26",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 2
+      }
+    ],
+    "sections_7d": [
+      [
+        "/",
+        {
+          "clicks": 1,
+          "impressions": 8
+        }
+      ]
+    ],
+    "sections_28d": [
+      [
+        "/",
+        {
+          "clicks": 3,
+          "impressions": 26
+        }
+      ]
+    ],
+    "top_queries_7d": [],
+    "top_pages_7d": [
+      {
+        "key": "https://workflowstacks.com/",
+        "clicks": 1,
+        "impressions": 8,
+        "ctr": 12.5,
+        "position": 2.1
+      }
+    ],
+    "top_pages_28d": [
+      {
+        "key": "https://workflowstacks.com/",
+        "clicks": 3,
+        "impressions": 26,
+        "ctr": 11.54,
+        "position": 9
+      }
+    ]
+  },
+  "crawl": {
+    "pages_crawled": 400,
+    "depth_distribution": {
+      "0": 1,
+      "1": 65,
+      "2": 334
+    },
+    "max_depth": 2,
+    "non_200_linked": [],
+    "weak_inbound": [
+      {
+        "url": "/t/MENU01",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/sites/talking-menus/menu-a4-print.pdf",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/sites/talking-menus/table-card-print.pdf",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/freedomain",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/tradingagents-cn",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/newpipe",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/slick",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/clipboard-js",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/lux",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/podman",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/hyprland",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/web-check",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/eips",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/wagtail",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/bips",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/slidingmenu",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/orb-slam2",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/watchtower",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/chartdb",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/cocoapods",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/nofx",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/pytube",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/orb-slam3",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/libretranslate",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/awesome-ai-security",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/awesome-aigc-image-video-detection",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/facebook-ads-analyzer",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/skills/page/54",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/bundles/ecommerce-pro-pack",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/partner",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/microsoft",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/tc39",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/google",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/googleads",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/agricidaniel",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/nvidia",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/langchain-ai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/moonshotai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/databricks",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/sergebulaev",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/looker-open-source",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/hkuds",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/apache",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/themesberg",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/adafruit",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/vllm-project",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/agentscope-ai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/tencent",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/apify",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/facebook",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/influxdata",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/nvidia-nemo",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/zubair-trabzada",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/samuraigpt",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/mikepenz",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/nang-dev",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/bytedance",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/obsproject",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/vercel-labs",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/vercel",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/crewaiinc",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/fujiwarachoki",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/juspay",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/obsidianmd",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/modelscope",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/jnmetacode",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/datawhalechina",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/irinabuht12-oss",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/rust-lang",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/nvidia-ai-blueprints",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/agentify-sh",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/google-marketing-solutions",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/dcc-mcp",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/aryia-behroziuan",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/takaakit",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/tiktok",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/openclaw",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/nousresearch",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/huggingface",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/nextlevelbuilder",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/browser-use",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/ggml-org",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/google-gemini",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/pathwaycom",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/nexu-io",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/sickn33",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/nanmicoder",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/alibaba",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/ansible",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/openai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/1panel-dev",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/wei-shaw",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/moeru-ai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/mudler",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/vectifyai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/volcengine",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/seleniumhq",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/sgl-project",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/jitsi",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/scrapegraphai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/kkkkhazix",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/dataease",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/zhouxiaoka",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/coleam00",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/ekkolearnai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/steipete",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/appium",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/googleapis",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/evermind-ai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/imagemagick",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/linkedin",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/iflytek",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/shopify",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/anthropics",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/xorbitsai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/rockbenben",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/adrianhajdin",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/simonlin1212",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/builderz-labs",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/blockrunai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/oomol-lab",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/jeremylongshore",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/yaojingang",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/puikinsh",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/ibm",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/e2b-dev",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/ottomated",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/tailadmin",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/serge-sans-paille",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/agent-field",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/fivetaku",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/aaron-he-zhu",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/leoyeai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/kaelio",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/ggozad",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/antonioribeiro",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/nexscope-ai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/mugnavo",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/datadrivenconstruction",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/intel",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/nicobailon",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/typewhisper",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/jetbrains",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/automattic",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/crisng95",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/agent-sh",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/modu-ai",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/sbroenne",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/shaikhsajid1111",
+        "inbound": 1,
+        "depth": 2
+      },
+      {
+        "url": "/creators/evotecit",
+        "inbound": 1,
+        "depth": 2
+      }
+    ],
+    "uuid_urls_linked": [],
+    "sections": [
+      [
+        "/skills",
+        165
+      ],
+      [
+        "/creators",
+        121
+      ],
+      [
+        "/best",
+        19
+      ],
+      [
+        "/mcp",
+        12
+      ],
+      [
+        "/for",
+        10
+      ],
+      [
+        "/guides",
+        8
+      ],
+      [
+        "/learn",
+        6
+      ],
+      [
+        "/personas",
+        5
+      ],
+      [
+        "/packs",
+        5
+      ],
+      [
+        "/playbooks",
+        5
+      ],
+      [
+        "/bundles",
+        5
+      ],
+      [
+        "/templates",
+        3
+      ],
+      [
+        "/ai-avatar",
+        2
+      ],
+      [
+        "/sites",
+        2
+      ],
+      [
+        "/",
+        1
+      ],
+      [
+        "/print-that-talks",
+        1
+      ],
+      [
+        "/talking-menus",
+        1
+      ],
+      [
+        "/hot",
+        1
+      ],
+      [
+        "/collections",
+        1
+      ],
+      [
+        "/grade",
+        1
+      ],
+      [
+        "/cx-scan",
+        1
+      ],
+      [
+        "/tools",
+        1
+      ],
+      [
+        "/automate",
+        1
+      ],
+      [
+        "/deals",
+        1
+      ],
+      [
+        "/blog",
+        1
+      ],
+      [
+        "/pricing",
+        1
+      ],
+      [
+        "/builder",
+        1
+      ],
+      [
+        "/build-for-me",
+        1
+      ],
+      [
+        "/help",
+        1
+      ],
+      [
+        "/submit",
+        1
+      ],
+      [
+        "/kits",
+        1
+      ],
+      [
+        "/commands",
+        1
+      ],
+      [
+        "/newsletter",
+        1
+      ],
+      [
+        "/discover",
+        1
+      ],
+      [
+        "/library",
+        1
+      ],
+      [
+        "/problems",
+        1
+      ],
+      [
+        "/community",
+        1
+      ],
+      [
+        "/members",
+        1
+      ],
+      [
+        "/about",
+        1
+      ],
+      [
+        "/enterprise",
+        1
+      ],
+      [
+        "/case-studies",
+        1
+      ],
+      [
+        "/docs",
+        1
+      ],
+      [
+        "/terms",
+        1
+      ],
+      [
+        "/privacy",
+        1
+      ],
+      [
+        "/t",
+        1
+      ],
+      [
+        "/partner",
+        1
+      ]
+    ],
+    "skills_index_anchor_count": 125,
+    "skills_page2_status": 200,
+    "skills_page2_anchor_count": 48,
+    "homepage_skill_links": [
+      "cliproxyapi",
+      "applied-ml",
+      "nemoclaw",
+      "speech",
+      "gemini-cli",
+      "claude-seo",
+      "larp",
+      "ui-ux-pro-max-skill",
+      "rea",
+      "agent-reach",
+      "ecc"
+    ],
+    "schema_by_section": {
+      "/": {
+        "sample": "/",
+        "types": [
+          "Answer",
+          "EntryPoint",
+          "FAQPage",
+          "Offer",
+          "Organization",
+          "Question",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/ai-avatar": {
+        "sample": "/ai-avatar",
+        "types": [
+          "Answer",
+          "Audience",
+          "BreadcrumbList",
+          "City",
+          "ContactPoint",
+          "FAQPage",
+          "ImageObject",
+          "ListItem",
+          "Offer",
+          "OfferCatalog",
+          "Organization",
+          "Person",
+          "Place",
+          "PostalAddress",
+          "QuantitativeValue",
+          "Question",
+          "Service",
+          "UnitPriceSpecification",
+          "VideoObject",
+          "WebPage",
+          "WebSite"
+        ]
+      },
+      "/print-that-talks": {
+        "sample": "/print-that-talks",
+        "types": [
+          "Answer",
+          "City",
+          "FAQPage",
+          "ImageObject",
+          "Offer",
+          "Organization",
+          "Question",
+          "Service",
+          "UnitPriceSpecification",
+          "WebPage"
+        ]
+      },
+      "/talking-menus": {
+        "sample": "/talking-menus",
+        "types": [
+          "Answer",
+          "Brand",
+          "City",
+          "FAQPage",
+          "ImageObject",
+          "Organization",
+          "Question",
+          "Service",
+          "WebPage"
+        ]
+      },
+      "/skills": {
+        "sample": "/skills",
+        "types": [
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/for": {
+        "sample": "/for",
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/hot": {
+        "sample": "/hot",
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/mcp": {
+        "sample": "/mcp",
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/creators": {
+        "sample": "/creators",
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/collections": {
+        "sample": "/collections",
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/grade": {
+        "sample": "/grade",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/cx-scan": {
+        "sample": "/cx-scan",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/tools": {
+        "sample": "/tools",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/templates": {
+        "sample": "/templates",
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/automate": {
+        "sample": "/automate",
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/deals": {
+        "sample": "/deals",
+        "types": [
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "Product",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/guides": {
+        "sample": "/guides",
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/blog": {
+        "sample": "/blog",
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/learn": {
+        "sample": "/learn/how-it-works",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/pricing": {
+        "sample": "/pricing",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/builder": {
+        "sample": "/builder",
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "/build-for-me": {
+        "sample": "/build-for-me",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/help": {
+        "sample": "/help",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/submit": {
+        "sample": "/submit",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/kits": {
+        "sample": "/kits",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/commands": {
+        "sample": "/commands",
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/best": {
+        "sample": "/best",
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/newsletter": {
+        "sample": "/newsletter",
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/discover": {
+        "sample": "/discover",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/personas": {
+        "sample": "/personas",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/packs": {
+        "sample": "/packs",
+        "types": [
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/playbooks": {
+        "sample": "/playbooks",
+        "types": [
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/library": {
+        "sample": "/library",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/problems": {
+        "sample": "/problems",
+        "types": [
+          "EntryPoint",
+          "ItemList",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/community": {
+        "sample": "/community",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/members": {
+        "sample": "/members",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/about": {
+        "sample": "/about",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/enterprise": {
+        "sample": "/enterprise",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/docs": {
+        "sample": "/docs",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/terms": {
+        "sample": "/terms",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/privacy": {
+        "sample": "/privacy",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/bundles": {
+        "sample": "/bundles/lead-finder",
+        "types": [
+          "Brand",
+          "BreadcrumbList",
+          "EntryPoint",
+          "ListItem",
+          "Offer",
+          "Organization",
+          "Product",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      },
+      "/partner": {
+        "sample": "/partner",
+        "types": [
+          "EntryPoint",
+          "Offer",
+          "Organization",
+          "SearchAction",
+          "Service",
+          "WebSite"
+        ]
+      }
+    }
+  },
+  "sitemap": {
+    "count": 239,
+    "uuid_urls": 0,
+    "by_section": {
+      "/": 1,
+      "/skills": 78,
+      "/deals": 1,
+      "/packs": 5,
+      "/playbooks": 5,
+      "/personas": 5,
+      "/builder": 1,
+      "/build-for-me": 1,
+      "/templates": 13,
+      "/tools": 1,
+      "/bundles": 5,
+      "/collections": 1,
+      "/automate": 12,
+      "/kits": 2,
+      "/mcp": 12,
+      "/commands": 7,
+      "/guides": 8,
+      "/blog": 9,
+      "/hot": 1,
+      "/newsletter": 13,
+      "/best": 19,
+      "/creators": 1,
+      "/for": 10,
+      "/learn": 8,
+      "/about": 1,
+      "/docs": 1,
+      "/help": 1,
+      "/enterprise": 1,
+      "/pricing": 1,
+      "/grade": 1,
+      "/cx-scan": 1,
+      "/privacy": 1,
+      "/terms": 1,
+      "/ai-avatar": 2,
+      "/print-that-talks": 1,
+      "/talking-menus": 1,
+      "/case-studies": 6,
+      "/catalogue": 1
+    },
+    "has_pagination": 0
+  },
+  "llms_top10": [
+    "litellm",
+    "caveman",
+    "milvus",
+    "browser-use",
+    "last30days-skill",
+    "flowise",
+    "cliproxyapi",
+    "cherry-studio",
+    "langflow",
+    "gpt4free"
+  ],
+  "inspect": {
+    "/": {
+      "verdict": "PASS",
+      "coverage": "Submitted and indexed",
+      "last_crawl": "2026-12-15T11:50:36Z",
+      "indexing_state": "INDEXING_ALLOWED",
+      "canonical_google": "https://workflowstacks.com/",
+      "robots": "ALLOWED"
+    },
+    "/ai-avatar": {
+      "verdict": "NEUTRAL",
+      "coverage": "URL is unknown to Google",
+      "last_crawl": null,
+      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+      "canonical_google": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+    },
+    "/ai-avatar/use-cases": {
+      "verdict": "NEUTRAL",
+      "coverage": "URL is unknown to Google",
+      "last_crawl": null,
+      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+      "canonical_google": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+    },
+    "/print-that-talks": {
+      "verdict": "NEUTRAL",
+      "coverage": "URL is unknown to Google",
+      "last_crawl": null,
+      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+      "canonical_google": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+    },
+    "/talking-menus": {
+      "verdict": "NEUTRAL",
+      "coverage": "URL is unknown to Google",
+      "last_crawl": null,
+      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+      "canonical_google": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+    },
+    "/skills": {
+      "verdict": "NEUTRAL",
+      "coverage": "Crawled - currently not indexed",
+      "last_crawl": "2026-12-07T11:36:43Z",
+      "indexing_state": "INDEXING_ALLOWED",
+      "canonical_google": "https://workflowstacks.com/skills",
+      "robots": "ALLOWED"
+    },
+    "/skills/page/2": {
+      "verdict": "NEUTRAL",
+      "coverage": "URL is unknown to Google",
+      "last_crawl": null,
+      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+      "canonical_google": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+    },
+    "/templates/cold-email-personalizer": {
+      "verdict": "NEUTRAL",
+      "coverage": "Crawled - currently not indexed",
+      "last_crawl": "2026-07-25T16:04:26Z",
+      "indexing_state": "INDEXING_ALLOWED",
+      "canonical_google": "https://workflowstacks.com/templates/cold-email-personalizer",
+      "robots": "ALLOWED"
+    },
+    "/automate/triage-your-inbox": {
+      "verdict": "NEUTRAL",
+      "coverage": "Crawled - currently not indexed",
+      "last_crawl": "2026-07-23T20:42:17Z",
+      "indexing_state": "INDEXING_ALLOWED",
+      "canonical_google": "https://workflowstacks.com/automate/triage-your-inbox",
+      "robots": "ALLOWED"
+    },
+    "/mcp/filesystem": {
+      "verdict": "NEUTRAL",
+      "coverage": "Crawled - currently not indexed",
+      "last_crawl": "2026-08-18T16:57:13Z",
+      "indexing_state": "INDEXING_ALLOWED",
+      "canonical_google": "https://workflowstacks.com/mcp/filesystem",
+      "robots": "ALLOWED"
+    },
+    "/bundles/lead-finder": {
+      "verdict": "NEUTRAL",
+      "coverage": "URL is unknown to Google",
+      "last_crawl": null,
+      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+      "canonical_google": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+    },
+    "/blog/best-mcp-servers-claude-desktop": {
+      "verdict": "NEUTRAL",
+      "coverage": "URL is unknown to Google",
+      "last_crawl": null,
+      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+      "canonical_google": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+    },
+    "/skills/ogcode": {
+      "verdict": "NEUTRAL",
+      "coverage": "Crawled - currently not indexed",
+      "last_crawl": "2026-07-26T23:58:57Z",
+      "indexing_state": "INDEXING_ALLOWED",
+      "canonical_google": "https://workflowstacks.com/skills/ogcode",
+      "robots": "ALLOWED"
+    },
+    "/skills/browser-use": {
+      "verdict": "NEUTRAL",
+      "coverage": "URL is unknown to Google",
+      "last_crawl": null,
+      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+      "canonical_google": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+    },
+    "/collections": {
+      "verdict": "NEUTRAL",
+      "coverage": "URL is unknown to Google",
+      "last_crawl": null,
+      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+      "canonical_google": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+    }
+  },
+  "audit": {
+    "score": 9.3,
+    "high_failures": 0
+  },
+  "cwv": {
+    "/": {
+      "mobile": {
+        "source": "lighthouse",
+        "score": 96,
+        "lab": {
+          "lcp_ms": 2595,
+          "cls": 0,
+          "tbt_ms": 85,
+          "fcp_ms": 1786,
+          "ttfb_ms": 20,
+          "speed_index_ms": 1786
+        },
+        "field": null
+      },
+      "desktop": {
+        "source": "lighthouse",
+        "score": 100,
+        "lab": {
+          "lcp_ms": 597,
+          "cls": 0,
+          "tbt_ms": 0,
+          "fcp_ms": 531,
+          "ttfb_ms": 17,
+          "speed_index_ms": 531
+        },
+        "field": null
+      }
+    },
+    "/skills": {
+      "mobile": {
+        "source": "lighthouse",
+        "score": 91,
+        "lab": {
+          "lcp_ms": 3146,
+          "cls": 0,
+          "tbt_ms": 41,
+          "fcp_ms": 2365,
+          "ttfb_ms": 20,
+          "speed_index_ms": 2365
+        },
+        "field": null
+      },
+      "desktop": {
+        "source": "lighthouse",
+        "score": 100,
+        "lab": {
+          "lcp_ms": 628,
+          "cls": 0,
+          "tbt_ms": 0,
+          "fcp_ms": 563,
+          "ttfb_ms": 17,
+          "speed_index_ms": 593
+        },
+        "field": null
+      }
+    },
+    "/skills/ogcode": {
+      "mobile": {
+        "source": "lighthouse",
+        "score": 95,
+        "lab": {
+          "lcp_ms": 2828,
+          "cls": 0,
+          "tbt_ms": 55,
+          "fcp_ms": 1738,
+          "ttfb_ms": 20,
+          "speed_index_ms": 1738
+        },
+        "field": null
+      },
+      "desktop": {
+        "source": "lighthouse",
+        "score": 100,
+        "lab": {
+          "lcp_ms": 736,
+          "cls": 0,
+          "tbt_ms": 0,
+          "fcp_ms": 513,
+          "ttfb_ms": 17,
+          "speed_index_ms": 562
+        },
+        "field": null
+      }
+    },
+    "/skills/page/2": {
+      "mobile": {
+        "source": "lighthouse",
+        "score": 97,
+        "lab": {
+          "lcp_ms": 2420,
+          "cls": 0,
+          "tbt_ms": 22,
+          "fcp_ms": 1769,
+          "ttfb_ms": 20,
+          "speed_index_ms": 1769
+        },
+        "field": null
+      }
+    },
+    "/templates/cold-email-personalizer": {
+      "mobile": {
+        "source": "lighthouse",
+        "score": 96,
+        "lab": {
+          "lcp_ms": 2369,
+          "cls": 0.066,
+          "tbt_ms": 57,
+          "fcp_ms": 1838,
+          "ttfb_ms": 17,
+          "speed_index_ms": 1838
+        },
+        "field": null
+      }
+    },
+    "/automate/triage-your-inbox": {
+      "mobile": {
+        "source": "lighthouse",
+        "score": 96,
+        "lab": {
+          "lcp_ms": 2503,
+          "cls": 0,
+          "tbt_ms": 15,
+          "fcp_ms": 1736,
+          "ttfb_ms": 17,
+          "speed_index_ms": 1736
+        },
+        "field": null
+      }
+    },
+    "/mcp/filesystem": {
+      "mobile": {
+        "source": "lighthouse",
+        "score": 96,
+        "lab": {
+          "lcp_ms": 2525,
+          "cls": 0,
+          "tbt_ms": 14,
+          "fcp_ms": 1731,
+          "ttfb_ms": 17,
+          "speed_index_ms": 1731
+        },
+        "field": null
+      }
+    },
+    "/blog/seo-brief-n8n-claude": {
+      "mobile": {
+        "source": "lighthouse",
+        "score": null,
+        "lab": {
+          "lcp_ms": null,
+          "cls": null,
+          "tbt_ms": null,
+          "fcp_ms": null,
+          "ttfb_ms": null,
+          "speed_index_ms": null
+        },
+        "field": null
+      }
+    },
+    "/collections": {
+      "mobile": {
+        "source": "lighthouse",
+        "score": 96,
+        "lab": {
+          "lcp_ms": 2542,
+          "cls": 0,
+          "tbt_ms": 18,
+          "fcp_ms": 1762,
+          "ttfb_ms": 17,
+          "speed_index_ms": 1762
+        },
+        "field": null
+      }
+    }
+  },
+  "blog": {
+    "published_last_7d": [],
+    "last_published": {
+      "slug": "no-code-ai-support-chatbot",
+      "at": "2026-10-18T07:00:00.000Z"
+    },
+    "held": [
+      {
+        "slug": "weekly-investor-update-n8n",
+        "score": 6
+      },
+      {
+        "slug": "meeting-no-show-reducer-workflow-n8n",
+        "score": 5
+      },
+      {
+        "slug": "inbox-triage-n8n",
+        "score": 6.7
+      },
+      {
+        "slug": "n8n-product-description-automation",
+        "score": 6.5
+      },
+      {
+        "slug": "n8n-abandoned-cart",
+        "score": 6
+      },
+      {
+        "slug": "cluster-feature-requests",
+        "score": 4
+      },
+      {
+        "slug": "facebook-ads-n8n-claude",
+        "score": 6
+      },
+      {
+        "slug": "claude-code-auto-reply-tickets",
+        "score": 6
+      },
+      {
+        "slug": "facebook-ad-copy-claude-code",
+        "score": 6.2
+      },
+      {
+        "slug": "seo-brief-n8n-rank-tracker",
+        "score": 5
+      },
+      {
+        "slug": "n8n-ticket-triage",
+        "score": 5.8
+      },
+      {
+        "slug": "claude-code-github-bot",
+        "score": null
+      },
+      {
+        "slug": "shopify-review-sentiment",
+        "score": 5
+      },
+      {
+        "slug": "n8n-lead-qualification",
+        "score": 6
+      },
+      {
+        "slug": "n8n-lead-qualification-auto-schedule",
+        "score": null
+      },
+      {
+        "slug": "meeting-notes-n8n",
+        "score": null
+      },
+      {
+        "slug": "shopify-review-reply-claude",
+        "score": null
+      },
+      {
+        "slug": "shopify-review-automation",
+        "score": 5.6
+      },
+      {
+        "slug": "cold-email-automation-claude",
+        "score": 6
+      },
+      {
+        "slug": "cold-email-n8n-guide",
+        "score": 6.5
+      },
+      {
+        "slug": "blog-to-linkedin-x",
+        "score": null
+      },
+      {
+        "slug": "content-repurposer-blog-linkedin-x",
+        "score": 6
+      },
+      {
+        "slug": "auto-reply-shopify-reviews-n8n",
+        "score": 7
+      }
+    ],
+    "in_flight": [
+      {
+        "slug": "linkedin-lead-scraper-n8n",
+        "status": "styled"
+      }
+    ],
+    "recent_judge_scores": [
+      {
+        "slug": "weekly-investor-update-n8n",
+        "score": 6,
+        "status": "held"
+      },
+      {
+        "slug": "meeting-no-show-reducer-workflow-n8n",
+        "score": 5,
+        "status": "held"
+      },
+      {
+        "slug": "no-code-ai-support-chatbot",
+        "score": 7,
+        "status": "published"
+      },
+      {
+        "slug": "inbox-triage-n8n",
+        "score": 6.7,
+        "status": "held"
+      },
+      {
+        "slug": "n8n-product-description-automation",
+        "score": 6.5,
+        "status": "held"
+      }
+    ],
+    "counts": {
+      "held": 23,
+      "styled": 1,
+      "published": 25
+    },
+    "providers": {
+      "openrouter": true,
+      "groq": true,
+      "anthropic": false,
+      "gemini": false
+    },
+    "daily_runs_last_7": [
+      {
+        "at": "2026-12-25T12:30:07Z",
+        "conclusion": "failure"
+      },
+      {
+        "at": "2026-12-24T12:43:32Z",
+        "conclusion": "failure"
+      },
+      {
+        "at": "2026-12-23T12:35:22Z",
+        "conclusion": "failure"
+      },
+      {
+        "at": "2026-12-22T12:54:28Z",
+        "conclusion": "success"
+      },
+      {
+        "at": "2026-12-21T13:25:51Z",
+        "conclusion": "failure"
+      },
+      {
+        "at": "2026-12-20T11:01:25Z",
+        "conclusion": "failure"
+      },
+      {
+        "at": "2026-12-19T10:56:12Z",
+        "conclusion": "failure"
+      }
+    ]
+  }
+}
