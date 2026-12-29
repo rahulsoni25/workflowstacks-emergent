@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react'
 
 const KIND_LABEL = {
   template: 'Free n8n template',
-  mcp: 'Verified MCP config',
+  mcp: 'MCP server setup',
   bundle: 'Premium tool',
   outcome: 'Automation guide',
   skills: 'Open-source catalog',

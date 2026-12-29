@@ -53,7 +53,8 @@ export default async function BlogPost({ params }) {
     description: post.meta_description || post.excerpt,
     url: `/blog/${post.slug}`,
     publishedAt: post.published_at,
-    modifiedAt: correction?.date || post.refreshed_at,
+    // Whichever is later: a rewrite can follow a correction.
+    modifiedAt: [correction?.date, post.refreshed_at].filter(Boolean).sort().pop(),
     author,
     keywords: [post.seo?.primary, ...(post.seo?.secondary || [])].filter(Boolean),
   })

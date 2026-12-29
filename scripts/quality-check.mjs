@@ -13,6 +13,7 @@ const need = (ok, msg) => { if (!ok) problems.push(msg) }
 const { OUTCOMES, MERGED_OUTCOMES } = await load('lib/outcomes.js')
 const { MCP_SERVERS } = await load('lib/mcp-servers.js')
 const { WITHHELD_SLUGS, CORRECTIONS } = await load('lib/blog/withheld.js')
+const { REWRITES } = await load('lib/blog/rewrites.js')
 const nextConfig = read('next.config.js')
 
 // One page per template, and every merged page redirects to a page that exists.
@@ -34,6 +35,21 @@ for (const s of Object.values(MCP_SERVERS)) {
 const store = read('lib/blog/store.js')
 need((store.match(/\.\.\.WITHHELD_SLUGS/g) || []).length === 2 && store.includes('WITHHELD_SLUGS.has(slug)'), 'lib/blog/store.js: a public query can show a withheld article')
 for (const slug of Object.keys(CORRECTIONS)) need(!WITHHELD_SLUGS.has(slug), `${slug}: corrected and withheld at once`)
+
+// A rewritten article is live, its JSON parses, and it uses the same setups as /mcp.
+for (const [slug, r] of Object.entries(REWRITES)) {
+  need(!WITHHELD_SLUGS.has(slug), `${slug}: rewritten and withheld at once`)
+  need(r.meta_title.length <= 60 && r.meta_description.length <= 160, `${slug}: search title or description too long`)
+  for (const [, code] of r.body_md.matchAll(/```json\n([\s\S]*?)```/g)) {
+    let parsed
+    try { parsed = JSON.parse(code.trim().startsWith('{') ? code : `{${code}}`) } catch { need(false, `${slug}: a JSON block does not parse`); continue }
+    for (const [name, c] of Object.entries(parsed.mcpServers || parsed)) {
+      const ours = MCP_SERVERS[name]?.config
+      need(ours && ours.command === c.command && ours.args.every((a) => c.args.includes(a) || a.startsWith('/path')), `${slug}: the ${name} setup differs from lib/mcp-servers.js`)
+    }
+  }
+  for (const [, id] of r.body_md.matchAll(/\]\(\/mcp\/([a-z0-9-]+)\)/g)) need(MCP_SERVERS[id], `${slug}: links to /mcp/${id}, which does not exist`)
+}
 
 if (process.argv.includes('--npm')) {
   for (const s of Object.values(MCP_SERVERS)) {
