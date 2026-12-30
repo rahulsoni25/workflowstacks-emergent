@@ -12,7 +12,7 @@ export const revalidate = 21600
 export const metadata = {
   title: 'The WorkflowStacks Journal — n8n, MCP & AI agent guides',
   description:
-    'Hands-on guides to n8n workflows, MCP servers for Claude Desktop, Claude Code and open-source AI agents, each checked against the workflow files and repos it covers.',
+    'Guides to n8n workflows, MCP servers for Claude Desktop, Claude Code and open-source AI agents, with links to the workflow files and documentation behind them.',
   alternates: { canonical: '/blog' },
 }
 
@@ -32,8 +32,8 @@ export default async function BlogIndex({ searchParams }) {
         <header className="max-w-2xl">
           <h1 className="text-4xl font-bold tracking-tight text-text-primary">The WorkflowStacks Journal</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-text-muted">
-            What we built, tested and verified this week — n8n workflows, MCP configs, Claude Code, and the
-            open-source agent repos worth your time. Every claim is checked against the actual files.
+            Guides to n8n workflows, MCP configs, Claude Code and open-source agents. Each one links to the
+            workflow files and documentation it was written from.
           </p>
         </header>
 
@@ -57,7 +57,7 @@ export default async function BlogIndex({ searchParams }) {
 
         {items.length === 0 ? (
           <div className="mt-16 rounded-xl border border-[#262B2D] bg-[#101314] p-10 text-center text-text-muted">
-            No articles here yet — new ones publish daily.{' '}
+            No articles on this topic yet.{' '}
             <Link href="/templates" className="text-[#C6F24E] no-underline">Browse the free templates</Link> in the meantime.
           </div>
         ) : (

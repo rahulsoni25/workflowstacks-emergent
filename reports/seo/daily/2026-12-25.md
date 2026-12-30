@@ -8,10 +8,10 @@ Goal: 10,000 visits a month.
 | Google clicks, 28 days | 4 | Search Console, 2026-11-26 to 2026-12-23 |
 | Google impressions, 28 days | 28 | Search Console, 2026-11-26 to 2026-12-23 |
 | Google clicks / impressions, 7 days | 1 / 10 | Search Console, 2026-12-17 to 2026-12-23 |
-| Our own pages in Google | 1 of 187 | Search Console URL inspection, today |
-| Skill pages in Google (sample) | 0 of 80 | Search Console URL inspection, today, a different 80 each day |
+| Our own pages in Google | 1 of 185 | Search Console URL inspection, today |
+| Skill pages in Google (sample) | 0 of 40 | Search Console URL inspection, today, a different 40 each day |
 | Bing | not connected | needs the BING_WEBMASTER_API_KEY secret (docs/DAILY-NUMBERS.md) |
-| Sitemap | 1,196 URLs (186 our own, 959 skill pages) | live sitemap.xml |
+| Sitemap | 266 URLs (185 our own, 81 skill pages) | live sitemap.xml |
 
 ## Key pages
 
@@ -33,6 +33,12 @@ Goal: 10,000 visits a month.
 | /automate | no | Crawled - currently not indexed | 2026-12-07 |
 | /blog | no | Crawled - currently not indexed | 2026-12-07 |
 | /guides | no | URL is unknown to Google | never |
+| /guides/claude-skills-not-working | no | URL is unknown to Google | never |
+| /guides/antigravity-skills | no | URL is unknown to Google | never |
+| /guides/codex-skills-not-showing-up | no | URL is unknown to Google | never |
+| /guides/n8n-ai-agent-not-calling-tools | no | URL is unknown to Google | never |
+| /guides/ai-avatar-video-cost-dubai | no | URL is unknown to Google | never |
+| /guides/video-business-card-dubai | no | URL is unknown to Google | never |
 
 ## Our own pages by section
 
@@ -46,6 +52,7 @@ Goal: 10,000 visits a month.
 | /newsletter | 0 | 13 |
 | /for | 0 | 10 |
 | /learn | 0 | 8 |
+| /guides | 0 | 7 |
 | /commands | 0 | 7 |
 | /case-studies | 0 | 6 |
 | /packs | 0 | 5 |
@@ -59,16 +66,9 @@ Goal: 10,000 visits a month.
 | /talking-menus | 0 | 1 |
 | /skills | 0 | 1 |
 | /hot | 0 | 1 |
-| /guides | 0 | 1 |
-| /discover | 0 | 1 |
-| /problems | 0 | 1 |
 | /deals | 0 | 1 |
 | /partner | 0 | 1 |
-| /members | 0 | 1 |
-| /join | 0 | 1 |
-| /community | 0 | 1 |
 | /builder | 0 | 1 |
-| /upload | 0 | 1 |
 | /build-for-me | 0 | 1 |
 | /tools | 0 | 1 |
 | /collections | 0 | 1 |
@@ -77,13 +77,11 @@ Goal: 10,000 visits a month.
 | /docs | 0 | 1 |
 | /help | 0 | 1 |
 | /enterprise | 0 | 1 |
-| /founder-launch | 0 | 1 |
 | /pricing | 0 | 1 |
 | /grade | 0 | 1 |
 | /cx-scan | 0 | 1 |
 | /privacy | 0 | 1 |
 | /terms | 0 | 1 |
-| /submit | 0 | 1 |
 | /catalogue | 0 | 1 |
 
 ## Why pages are left out
@@ -91,8 +89,8 @@ Goal: 10,000 visits a month.
 | Google says | Our own pages | Skill pages sampled |
 |---|---|---|
 | Submitted and indexed | 1 | 0 |
-| URL is unknown to Google | 141 | 63 |
-| Crawled - currently not indexed | 44 | 17 |
+| URL is unknown to Google | 141 | 26 |
+| Crawled - currently not indexed | 42 | 14 |
 | Duplicate without user-selected canonical | 1 | 0 |
 
 ## Searches that showed the site, 28 days

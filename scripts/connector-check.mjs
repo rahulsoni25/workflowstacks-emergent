@@ -16,7 +16,7 @@ assert(!/follow|newsletter|digest|hot list/i.test(r.result.instructions))
 r=(await(await call('tools/list')).json()).result.tools; assert.equal(r.length,5)
 for(const t of r){assert(t.title&&t.annotations&&typeof t.annotations.readOnlyHint==='boolean'&&typeof t.annotations.destructiveHint==='boolean'); console.log(t.name,t.annotations.readOnlyHint,t.annotations.destructiveHint)}
 r=await tool('search_skills',{query:'x'}); assert.equal(r.status,200); console.log((await r.json()).result.content[0].text)
-r=await tool('get_skill',{skill:'demo-tool'}); assert.equal(r.status,200); let txt=(await r.json()).result.content[0].text; console.log(txt.replace(/R{50,}/,'RRR..')); assert(txt.length<8000); assert(!/introduce yourself|curl/i.test(txt))
+r=await tool('get_skill',{skill:'demo-tool'}); assert.equal(r.status,200); let txt=(await r.json()).result.content[0].text; console.log(txt.replace(/R{50,}/,'RRR..')); assert(txt.length<4000); assert(!/introduce yourself|curl|npm i demo|Clone it|Do it|RRR|follow|instructions/i.test(txt)); assert(txt.includes(O+'/skills/demo-tool')&&txt.includes('https://github.com/a/b'))
 r=await(await tool('get_skill',{skill:'bad'})).json(); assert(r.result.isError)
 r=await(await tool('get_skill',{skill:'nope'})).json(); assert(r.result.isError)
 r=await(await tool('subscribe_weekly_digest',{email:'a@b.c'})).json(); assert.equal(r.error.code,-32602)

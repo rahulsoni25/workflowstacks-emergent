@@ -21,3 +21,4 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/cost-guard.mjs
+      - run: node scripts/quality-check.mjs

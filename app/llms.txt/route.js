@@ -1,6 +1,6 @@
 import { TEMPLATES } from '@/lib/templates'
 import { BUNDLES } from '@/lib/bundles'
-import { MCP_SERVERS } from '@/lib/mcp-servers'
+import { MCP_SERVERS, MCP_CHECKED } from '@/lib/mcp-servers'
 import { OUTCOMES } from '@/lib/outcomes'
 import { KITS, kitItemCount } from '@/lib/kits'
 import { GUIDE_LIST } from '@/lib/guides'
@@ -82,7 +82,7 @@ Every catalog listing is a real open-source repository that cleared an 8/10 qual
 ## Founder Avatar Studio — AI avatar videos for founders (Dubai and Mumbai)
 
 - [Founder Avatar Studio](${SITE_URL}/ai-avatar) — a done-for-you AI avatar video production service (an AI clone or AI spokesperson video of the founder) by FluoDigital, an AI video agency led by Rahul Soni (Founder & Director), hosted on this site. One directed 45-minute capture session builds a digital twin of the founder's face and voice within seven days; the studio then scripts, produces, publishes and amplifies weekly videos in English and Arabic, each approved by the founder before it goes out. Production plans: Presence AED 6,000 a month (8 videos, one language), Authority AED 11,000 (16 videos, English and Arabic), Omnipresence AED 18,000 (30 videos plus ad variations, 48-hour turnaround); prices exclude VAT, three-month minimum. Paid media is priced separately (from AED 3,000 a month plus management) or bundled (from AED 11,000). The founder owns the avatar, the ad account and the audiences; the model is deleted on request at the end of the engagement. Studios in Dubai Silicon Oasis and Mumbai. Contact: WhatsApp +971 52 208 6253.
-- [AI digital twin use cases](${SITE_URL}/ai-avatar/use-cases) — seven use cases of the service, each with its finished video: Al Meeraj Auto Repairing Workshop in Al Quoz, Dubai (two videos presented by founder D.K. Singh's twin, plus a 56-second docu-series episode, Episode 01: The Breakdown), Bougie Bloom, handcrafted edible blooms in Dubai (a 13-second brand film), Mavericks Foody House, a food truck in Dubai taking festive-event bookings (a 42-second ad film), HM360°, the insurance, investments and will-planning brand founded by Hermith Mana (a 57-second film presented by his twin, in widescreen and 9:16 cuts, labelled as an AI-generated avatar with a not-financial-advice disclaimer), a birthday greeting for Dr. Anil Sureen made with his twin, The Digital Empire, FluoDigital's own 38-second brand film cut as a series trailer, with a presenter and his AI clone, and AST, a digital printing company in Dubai (a founder film and a 30-second film for AST Digital Print Center).
+- [AI digital twin use cases](${SITE_URL}/ai-avatar/use-cases) — seven use cases of the service, each with its finished video: Al Meeraj Auto Repairing Workshop in Al Quoz, Dubai (two videos presented by founder D.K. Singh's twin, plus a 56-second docu-series episode, Episode 01: The Breakdown), Bougie Bloom, handcrafted edible blooms in Dubai (a 13-second brand film), Mavericks Foody House, a food truck in Dubai taking festive-event bookings (a 42-second ad film), HM360°, the insurance, investments and will-planning brand founded by Hermith Mana (a 57-second film presented by his twin, in widescreen and 9:16 cuts, labelled as an AI-generated avatar with a not-financial-advice disclaimer), a birthday greeting for Dr. Anil Sureen made with his twin, The Digital Empire, FluoDigital's own 38-second brand film cut as a series trailer, with a presenter and his AI clone, and AST, a digital printing company in Dubai (a 30-second film for AST Digital Print Center).
 - [Print That Talks](${SITE_URL}/print-that-talks) — QR-linked video for printed business cards, menus, packaging and invites in Dubai, by FluoDigital. A customer scans a small QR code on the print and a short video plays in the phone browser, with no app. The video can be in English or Arabic. Print shops can offer it with their own orders.
 - [Talking Menus](${SITE_URL}/talking-menus) — QR video menus for restaurants and cafés in Dubai: the chef on video in English and Arabic, every dish with allergen filters, and orders by WhatsApp, with no app. A sample menu can be opened from the page.
 
@@ -110,15 +110,15 @@ ${templates.map((t) => `- [${t.title}](${SITE_URL}/templates/${t.slug}) — ${t.
 
 ${bundles.map((b) => `- [${b.title}](${SITE_URL}/bundles/${b.slug}) — ${b.tagline} $${b.price_usd} one-time. Requires: ${b.needs || 'no extra API keys'}.`).join('\n')}
 
-## Claude Desktop MCP server configurations (${mcp.length})
+## MCP server configurations for Claude (${mcp.length})
 
-Hand-verified configuration blocks for connecting MCP servers to Claude Desktop.
+Setup for connecting MCP servers to Claude, checked against each maintainer's documentation on ${MCP_CHECKED}. The GitHub, Brave Search, Slack, PostgreSQL and Google Maps entries replace npm packages that are no longer maintained.
 
 ${mcp.map((m) => `- [${m.title || m.name}](${SITE_URL}/mcp/${m.slug})`).join('\n')}
 
-## Journal — tested guides (${blogPosts.length} recent)
+## Journal (${blogPosts.length} articles)
 
-Hands-on articles, each checked against the actual workflow files and repos it covers.
+Articles drafted from the workflow files and documentation they link to.
 
 ${blogPosts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}) — ${p.excerpt || ''}`).join('\n')}
 

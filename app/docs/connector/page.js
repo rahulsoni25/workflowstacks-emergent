@@ -13,7 +13,7 @@ const ENDPOINT = `${SITE_URL}/api/mcp`
 
 const TOOLS = [
   ['search_skills', 'Searches the catalog by task or topic. Returns up to 20 matches.', 'No', 'Reads only'],
-  ['get_skill', 'Returns the guide for one listing: what it does, setup notes, a README excerpt and the source link.', 'No', 'Reads only'],
+  ['get_skill', 'Returns a short summary of one listing: what it does, known limits, setup time and cost, and links to its setup guide and source code.', 'No', 'Reads only'],
   ['list_my_skills', 'Lists the listings you have saved.', 'Yes', 'Reads only'],
   ['install_skill', 'Saves a listing to your library. It is a bookmark: nothing is installed on your computer.', 'Yes', 'Adds to your library'],
   ['uninstall_skill', 'Removes a listing from your library.', 'Yes', 'Removes from your library'],
@@ -21,7 +21,7 @@ const TOOLS = [
 
 const PROMPTS = [
   ['Search WorkflowStacks for open-source tools that work with n8n workflows and compare the top three.', 'Uses search_skills. No sign-in.'],
-  ['Read the WorkflowStacks guide for the best match and tell me what I need before I can set it up.', 'Uses get_skill. No sign-in.'],
+  ['Tell me more about the best match: what it does, its limits, and where I can read the setup guide.', 'Uses get_skill. No sign-in.'],
   ['Save that listing to my WorkflowStacks library.', 'Uses install_skill. Asks you to sign in the first time.'],
   ['What have I saved in WorkflowStacks? Remove the ones I no longer need after checking with me.', 'Uses list_my_skills and uninstall_skill.'],
 ]
@@ -32,8 +32,8 @@ const PROBLEMS = [
   ['It asks me to sign in again', 'A connection that has not been used for 30 days ends. Connect again in the same browser and your library is still there.'],
   ['My library is empty after I connected', 'The library belongs to the browser you signed in with, not to a name or email address. Connect from the browser where you saved the listings. Clearing cookies there starts a new, empty library.'],
   ['A search finds nothing', 'Use fewer and plainer words, such as "transcription" in place of a full sentence, or leave out the category.'],
-  ['A guide is not available', 'The listing did not pass our automated safety review, so its text is withheld.'],
-  ['My app refuses to sign in', 'Sign-in currently works with Claude apps, Claude Code, Antigravity and apps that return to an address on your own computer. Search and guides need no sign-in in any app.'],
+  ['A summary is not available', 'The listing did not pass our automated safety review, so its text is withheld.'],
+  ['My app refuses to sign in', 'Sign-in currently works with Claude apps, Claude Code, Antigravity and apps that return to an address on your own computer. Search and summaries need no sign-in in any app.'],
 ]
 
 const H2 = ({ id, children }) => <h2 id={id} className="mt-12 text-2xl font-bold text-text-primary">{children}</h2>
@@ -56,7 +56,7 @@ export default function ConnectorDocsPage() {
         </nav>
         <h1 className="mt-6 text-4xl font-bold tracking-tight text-text-primary">Use WorkflowStacks inside your AI assistant</h1>
         <p className="mt-3">
-          The WorkflowStacks connector is an MCP server. It lets an assistant such as Claude search our catalog of open-source AI tools and read the guide for any listing. It is free. Searching needs no sign-in, and saving listings to your own library does.
+          The WorkflowStacks connector is an MCP server. It lets an assistant such as Claude search our catalog of open-source AI tools and read a short summary of any listing. It is free. Searching needs no sign-in, and saving listings to your own library does.
         </p>
         <p className="mt-4">The address, for any app that accepts a remote MCP server:</p>
         <Code>{ENDPOINT}</Code>
@@ -96,7 +96,7 @@ export default function ConnectorDocsPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-4">Guides quote text from the projects themselves. The connector marks it as reference text. Read a project&apos;s own README before you run any command from it.</p>
+        <p className="mt-4">The connector does not send setup guides, README text or skill files into your conversation. It gives you the link, so you can read the guide and decide. Read a project&apos;s own README before you run any command from it.</p>
 
         <H2 id="prompts">Example prompts</H2>
         <ul className="mt-4 list-none space-y-4 p-0">

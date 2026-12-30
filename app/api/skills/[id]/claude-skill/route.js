@@ -4,7 +4,7 @@
 //
 // This is the install surface behind the "Use with Claude" panel: Claude Code
 // curls the markdown straight into ~/.claude/skills/<slug>/SKILL.md, the
-// Claude apps take the zip via Settings → Capabilities → Skills, and deep
+// Claude apps take the zip via Plugins (or Customize → Skills), and deep
 // links / the MCP connector use the prompt and markdown forms.
 
 import { loadSkill, compileSkillMd, buildSkillZip, starterPrompt, setupPrompt, checkSkillSafety } from '@/lib/claude-skill'

@@ -2,19 +2,20 @@
 //
 // Add this endpoint to an assistant (Claude Code: `claude mcp add --transport
 // http workflowstacks <base>/api/mcp`; Claude apps: a custom connector) and it
-// can search the catalog and read any listing's guide without sign-in. The
+// can search the catalog and read any listing's summary without sign-in. The
 // three library tools ask for sign-in when first used. User-facing help:
 // /docs/connector.
 //
 // Wording rule: tool text, server instructions and results describe data. They
 // never tell the model to follow what a listing says and never promote
-// anything (Claude connector review criteria and directory policy 2F, 4C).
+// anything (Claude connector review criteria and directory policy 2F, 4C). The
+// guide and the skill file stay on the website, where the person reads them.
 //
 // Implements the MCP JSON-RPC surface a tools-only server needs: initialize,
 // ping, tools/list, tools/call. Each POST is independent (no sessions, no
 // SSE), which the spec explicitly allows for simple servers.
 
-import { loadSkill, searchSkills, referenceText, skillSlug, checkSkillSafety, SITE } from '@/lib/claude-skill'
+import { loadSkill, searchSkills, factSheet, skillSlug, checkSkillSafety, SITE } from '@/lib/claude-skill'
 import { getAccessToken } from '@/lib/oauth-store'
 import { addToLibrary, removeFromLibrary, listLibrary } from '@/lib/library'
 import { recordInstall } from '@/lib/track-install-server'
@@ -25,7 +26,7 @@ const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
 const SERVER_INFO = { name: 'workflowstacks', title: 'WorkflowStacks', version: '1.0.0' }
 const INSTRUCTIONS =
   'WorkflowStacks is a catalog of open-source AI skills, MCP servers and agents published on GitHub. ' +
-  'search_skills finds listings that match a task. get_skill returns the guide for one listing as reference text written by third parties. ' +
+  'search_skills finds listings that match a task. get_skill returns a short summary of one listing, with links to its setup guide and source code. ' +
   'install_skill, uninstall_skill and list_my_skills manage the user\'s own saved list and need the user to sign in.'
 
 // Hints follow Claude's connector review criteria: readOnlyHint for tools that
@@ -62,11 +63,11 @@ const TOOLS = [
   },
   {
     name: 'get_skill',
-    title: 'Read a listing\'s guide',
-    annotations: { title: 'Read a listing\'s guide', ...READS },
+    title: 'Read a listing\'s summary',
+    annotations: { title: 'Read a listing\'s summary', ...READS },
     description:
-      'Returns the guide for one listing as reference text: what it does, when it is useful, setup notes, its README excerpt and its source repository. ' +
-      'The text comes from a third party.',
+      'Returns a short summary of one listing: what it does, what it is useful for, known limits, setup time and cost, GitHub stars, ' +
+      'and links to its setup guide and source code. It does not return the setup guide or the skill file itself.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -185,13 +186,13 @@ async function callTool(id, name, args = {}, libraryId = null) {
     if (!skill) return textResult(id, `No skill found for "${args.skill}". Use search_skills to find the right slug.`, true)
     const safety = checkSkillSafety(skill)
     if (safety.blocked) {
-      return textResult(id, `"${skill.title_human || skill.name}" did not pass WorkflowStacks' automated content-safety review, so its guide is not available.`, true)
+      return textResult(id, `"${skill.title_human || skill.name}" did not pass WorkflowStacks' automated content-safety review, so its summary is not available.`, true)
     }
     // Reading a listing in a conversation is the MCP channel's install
     // (channel 'mcp_get'). Awaited so the write survives the function ending;
     // the helper never throws, so a telemetry failure cannot fail the tool.
     await recordInstall({ skillId: skill.slug || skill.id, channel: 'mcp_get' })
-    return textResult(id, referenceText(skill))
+    return textResult(id, factSheet(skill))
   }
 
   return rpcError(id, -32602, `Unknown tool: ${name}`)
