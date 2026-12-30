@@ -1,20 +1,20 @@
-# WorkflowStacks daily numbers, 2026-12-29
+# WorkflowStacks daily numbers, 2026-12-30
 
 Goal: 10,000 visits a month.
 
 | Number | Value | Source and dates |
 |---|---|---|
 | Visits, 28 days | not connected | Google Analytics needs GA4_PROPERTY_ID (docs/DAILY-NUMBERS.md) |
-| Google clicks, 28 days | 3 (+0 vs 2026-12-28) | Search Console, 2026-11-30 to 2026-12-27 |
-| Google impressions, 28 days | 23 (-3 vs 2026-12-28) | Search Console, 2026-11-30 to 2026-12-27 |
-| Google clicks / impressions, 7 days | 1 / 5 | Search Console, 2026-12-21 to 2026-12-27 |
-| Our own pages in Google | 1 of 163 (+0 vs 2026-12-28) | Search Console URL inspection, today |
+| Google clicks, 28 days | 3 (+0 vs 2026-12-29) | Search Console, 2026-12-01 to 2026-12-28 |
+| Google impressions, 28 days | 24 (+1 vs 2026-12-29) | Search Console, 2026-12-01 to 2026-12-28 |
+| Google clicks / impressions, 7 days | 0 / 5 | Search Console, 2026-12-22 to 2026-12-28 |
+| Our own pages in Google | 1 of 163 (+0 vs 2026-12-29) | Search Console URL inspection, today |
 | Skill pages in Google (sample) | 0 of 40 | Search Console URL inspection, today, a different 40 each day |
 | Bing | not connected | needs the BING_WEBMASTER_API_KEY secret (docs/DAILY-NUMBERS.md) |
 | Sitemap | 240 URLs (163 our own, 77 skill pages) | live sitemap.xml |
 
-Newly in Google since 2026-12-28: none.
-Dropped since 2026-12-28: none.
+Newly in Google since 2026-12-29: none.
+Dropped since 2026-12-29: none.
 
 ## Key pages
 
@@ -91,8 +91,8 @@ Dropped since 2026-12-28: none.
 | Google says | Our own pages | Skill pages sampled |
 |---|---|---|
 | Submitted and indexed | 1 | 0 |
-| URL is unknown to Google | 121 | 26 |
-| Crawled - currently not indexed | 40 | 14 |
+| URL is unknown to Google | 121 | 17 |
+| Crawled - currently not indexed | 40 | 23 |
 | Duplicate without user-selected canonical | 1 | 0 |
 
 ## Searches that showed the site, 28 days
@@ -103,7 +103,7 @@ Search Console returned no rows. It hides queries that very few people typed.
 
 | Page | Clicks | Impressions | Average position |
 |---|---|---|---|
-| / | 3 | 23 | 6.9 |
+| / | 3 | 24 | 6.7 |
 
 ## Countries, 28 days
 
@@ -115,4 +115,4 @@ Search Console returned no rows. It hides queries that very few people typed.
 | hkg | 0 | 2 | 2 |
 | ken | 0 | 1 | 29 |
 | twn | 0 | 2 | 5.5 |
-| usa | 0 | 8 | 3 |
+| usa | 0 | 9 | 2.8 |
