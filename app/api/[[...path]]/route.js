@@ -1,7 +1,7 @@
 import { MongoClient } from 'mongodb';
 import { v4 as uuidv4 } from 'uuid';
 import { isSpamRepo, classifyContentType, TOOLS_ONLY } from '../../../lib/catalog-gates';
-import { tokenize as tokenizeSearch } from '../../../lib/search-tokens';
+import { parseSearch, matchAny, matchLabels, rankSkills, RANK_PROJECTION } from '../../../lib/search-rank';
 import { rateLimit } from '../../../lib/rate-limit';
 import { TEMPLATES, matchTemplate } from '../../../lib/templates';
 import { screenSubmission } from '../../../lib/content-safety';
@@ -1066,20 +1066,12 @@ export async function GET(request) {
         query.is_premium = { $ne: true };
       }
       if (search) {
-        // Per-token matching across the fields a visitor actually thinks in.
-        // Previously the ENTIRE phrase was one regex over name/description, so
-        // any ordinary multi-word query ("scrape websites") returned nothing
-        // while its single tokens ("scraper") matched — the marketplace search
-        // box, the MCP connector and the builder all hit this path. OR across
-        // tokens and fields guarantees recall; the existing trending/stars
-        // sort keeps the best matches on top (same shape as /api/search-skills).
-        const tokens = tokenizeSearch(search);
-        const fields = ['name', 'title_human', 'description', 'description_human', 'category', 'github_topics'];
-        if (tokens.length) {
-          query.$or = tokens.flatMap((t) => {
-            const re = escapeRegex(t);
-            return fields.map((f) => ({ [f]: { $regex: re, $options: 'i' } }));
-          });
+        // Per-word matching across the fields a visitor actually thinks in, so
+        // "scrape websites" finds scrapers. Wide on purpose; the order comes
+        // from rankSkills() below (see lib/search-rank.js).
+        const parsed = parseSearch(search);
+        if (parsed.words.length) {
+          query.$or = matchAny(parsed);
         } else {
           // Short/noise-only queries ("ai", "go") keep the old whole-phrase match.
           const searchSafe = escapeRegex(search);
@@ -1165,33 +1157,25 @@ export async function GET(request) {
           quality: { rewrite_score: -1, github_stars: -1 },
         };
         const sortSpec = SORT_SPECS[sortKey] || SORT_SPECS.trending;
-        const searchTokens = search ? tokenizeSearch(search) : [];
-        if (searchTokens.length >= 1) {
-          // The OR-across-tokens query buys recall, but sorting the matches
-          // by stars alone let one common token ("automation") drown the one
-          // that carried the intent ("n8n"): a live audit of "n8n automation"
-          // got a trading bot and a Docker updater. Re-rank a bounded window
-          // by how many distinct tokens each doc matches (name/title/slug
-          // count most), then fall back to the requested sort.
-          const window = Math.min(offset + limit + 150, 400);
-          const [candidates, count] = await Promise.all([
-            col.find(query, { projection: LIST_PROJECTION }).sort(sortSpec).limit(window).toArray(),
+        const parsed = search ? parseSearch(search) : { words: [] };
+        if (parsed.words.length) {
+          // Two bounded fetches: the wide match in the requested order, and the
+          // listings whose name, category or topics carry a telling word, which
+          // the wide one can cut off ("n8n automation" kept one n8n listing).
+          // Only the fields ranking reads are fetched here, and always the same
+          // number of rows, so page two continues page one.
+          const POOL = 500;
+          const [wide, labelled, count] = await Promise.all([
+            col.find(query, { projection: RANK_PROJECTION }).sort(sortSpec).limit(POOL).toArray(),
+            col.find({ $and: [query, { $or: matchLabels(parsed) }] }, { projection: RANK_PROJECTION }).sort({ github_stars: -1 }).limit(POOL).toArray(),
             col.countDocuments(query),
           ]);
-          const scored = candidates.map((s, idx) => {
-            const strong = `${s.name || ''} ${s.title_human || ''} ${s.slug || ''}`.toLowerCase();
-            const mid = `${s.category || ''} ${(s.github_topics || []).join(' ')}`.toLowerCase();
-            const weak = `${s.description || ''} ${s.description_human || ''}`.toLowerCase();
-            let matched = 0, weight = 0;
-            for (const t of searchTokens) {
-              const inStrong = strong.includes(t), inMid = mid.includes(t), inWeak = weak.includes(t);
-              if (inStrong || inMid || inWeak) matched++;
-              weight += inStrong ? 3 : inMid ? 2 : inWeak ? 1 : 0;
-            }
-            return { s, matched, weight, idx };
-          });
-          scored.sort((a, b) => b.matched - a.matched || b.weight - a.weight || a.idx - b.idx);
-          skills = scored.slice(offset, offset + limit).map((x) => x.s);
+          const rows = [...new Map([...wide, ...labelled].map((s) => [String(s._id), s])).values()];
+          const useStars = !sortKey || sortKey === 'trending' || sortKey === 'popular';
+          const page = rankSkills(rows, parsed, { useStars }).slice(offset, offset + limit).map((s) => s._id);
+          const full = await col.find({ _id: { $in: page } }, { projection: LIST_PROJECTION }).toArray();
+          const byId = new Map(full.map((s) => [String(s._id), s]));
+          skills = page.map((id) => byId.get(String(id))).filter(Boolean);
           total = count;
         } else {
           [skills, total] = await Promise.all([
@@ -1201,7 +1185,7 @@ export async function GET(request) {
         }
       }
 
-      return Response.json({ skills: applyFallback(skills), total, hasMore: offset + skills.length < total });
+      return Response.json({ skills: applyFallback(skills), total, hasMore: skills.length > 0 && offset + skills.length < total });
     }
 
     // Get skill by slug or ID
