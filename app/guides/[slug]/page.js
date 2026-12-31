@@ -42,6 +42,18 @@ export default function GuidePage({ params }) {
     author: { '@type': 'Organization', name: 'WorkflowStacks', url: SITE_URL },
     citation: g.sources.map((s) => s.url),
   }
+  // Only for guides that publish their own data as a file.
+  const dataset = g.dataset && {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: g.dataset.name,
+    description: g.dataset.description,
+    url: `${SITE_URL}${url}`,
+    datePublished: g.published,
+    isAccessibleForFree: true,
+    creator: { '@type': 'Organization', name: 'WorkflowStacks', url: SITE_URL },
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${g.dataset.file}` }],
+  }
   const crumbs = breadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: 'Guides', path: '/guides' },
@@ -52,6 +64,7 @@ export default function GuidePage({ params }) {
     <div className="min-h-screen bg-[#0A0C0D]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+      {dataset && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dataset) }} />}
       <div className="container mx-auto px-4 py-10">
         <nav aria-label="Breadcrumb" className="text-[12.5px]">
           <Link href="/guides" className="text-text-muted no-underline hover:text-text-primary">← All guides</Link>
